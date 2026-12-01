@@ -5060,12 +5060,16 @@ body {
   gap: 1.2rem;
   margin: 1.2rem 0 0.5rem;
 }
-.news-year-label {
+.news-year-bar .news-year-label {
+  font-family: inherit;
   font-size: 0.85rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: #666;
+  max-width: none;
+  margin: 0;
+  padding: 0;
 }
 .news-year {
   background: none;
