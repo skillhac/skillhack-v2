@@ -6166,3 +6166,20 @@ body {
 /* ---- Gallery: tighter spacing between photos ---- */
 .gallery-stack { column-gap: 0.5rem; }
 .gallery-stack img { margin-bottom: 0.5rem; border-radius: 12px; }
+
+/* ---- Social strip: "Follow for more" bar with counts ---- */
+.social-strip-icons { align-items: stretch; gap: 6px; padding: 8px; background: rgba(0,0,0,0.88); border-radius: 18px; box-shadow: 0 6px 20px rgba(0,0,0,0.3); min-width: 190px; }
+.social-strip-head { color: rgba(255,255,255,0.6); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 2px 8px 4px; }
+.social-strip .social-strip-icons a { width: auto; height: auto; justify-content: flex-start; gap: 10px; padding: 7px 10px; border-radius: 12px; background: transparent; box-shadow: none; color: #fff; font-size: 0.82rem; font-weight: 600; }
+.social-strip .social-strip-icons a:hover { transform: none; background: rgba(255,255,255,0.1); }
+.social-strip .social-strip-icons a svg { width: 18px; height: 18px; color: var(--yellow); }
+.ss-label { flex: 1; }
+.ss-count { color: var(--yellow); font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 768px) {
+  .social-strip .social-strip-icons a { width: auto; height: auto; }
+  .social-strip .social-strip-icons a svg { width: 18px; height: 18px; }
+  .social-strip-icons { min-width: 176px; }
+}
+
+.social-strip-icons { left: auto; right: 0; transform-origin: bottom right; }
+.social-strip.align-left .social-strip-icons { left: 0; right: auto; }
