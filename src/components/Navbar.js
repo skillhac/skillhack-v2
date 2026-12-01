@@ -19,7 +19,9 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       if (navbarRef.current) {
-        navbarRef.current.style.top = window.scrollY > 60 ? "6px" : "16px";
+        const scrolled = window.scrollY > 60;
+        navbarRef.current.style.top = scrolled ? "6px" : "16px";
+        navbarRef.current.classList.toggle("scrolled", scrolled);
       }
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -48,17 +50,6 @@ export default function Navbar() {
           <li><Link href={getSectionHref("#gallery")} onPointerEnter={hoverNav(getSectionHref("#gallery"))}>Gallery</Link></li>
           <li><Link href="/news" onPointerEnter={hoverNav("/news")}>News</Link></li>
         </ul>
-        <Link href="/skydive" className="btn-fund nav-cta nav-learn" onPointerEnter={hoverNav("/skydive")}>
-          Overcome Your Fear
-        </Link>
-        <a 
-          href="https://buymeacoffee.com/skillhace" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="btn-fund nav-cta"
-        >
-          Fuel my dream
-        </a>
         <button
           className="hamburger"
           id="hamburger"
@@ -71,25 +62,29 @@ export default function Navbar() {
           <span style={mobileOpen ? { transform: "rotate(-45deg) translate(5px, -5px)" } : {}}></span>
         </button>
       </nav>
+      <nav className="nav-inner nav-inner-2" aria-label="Actions">
+        <Link href="/skydive" className="btn-fund nav2-pill" onPointerEnter={hoverNav("/skydive")}>
+          For Your Fear
+        </Link>
+        <a href="mailto:skillhac@gmail.com?subject=Speaking%20booking" className="btn-fund nav2-pill nav2-center">
+          Book Now
+        </a>
+        <a
+          href="https://buymeacoffee.com/skillhace"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-fund nav2-pill"
+        >
+          Fuel my dream
+        </a>
+      </nav>
       <div className={`nav-mobile${mobileOpen ? " open" : ""}`} id="navMobile">
         <ul>
-          <li><Link href="/" onClick={closeMenu}>Home</Link></li>
-          <li><Link href="/learn" onClick={closeMenu}>Learn</Link></li>
-          <li><Link href="/skydive" onClick={closeMenu}>Overcome Your Fear</Link></li>
+          <li><Link href="/learn" onClick={closeMenu}>Learn with me</Link></li>
           <li><Link href="/journey" onClick={closeMenu}>Journey</Link></li>
+          <li><Link href="/" onClick={closeMenu}>Home</Link></li>
           <li><Link href={getSectionHref("#gallery")} onClick={closeMenu}>Gallery</Link></li>
           <li><Link href="/news" onClick={closeMenu}>News</Link></li>
-          <li>
-            <a 
-              href="https://buymeacoffee.com/skillhace" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="btn-fund" 
-              onClick={closeMenu}
-            >
-              Fuel my dream
-            </a>
-          </li>
         </ul>
       </div>
     </header>
