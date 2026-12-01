@@ -42,14 +42,14 @@ export default function Navbar() {
       <nav className="nav-inner">
         <Link href="/" className="nav-logo nav-logo-mobile" aria-label="Home"><img src="/images/let-him-fly-logo.png" alt="Let Him Fly" className="nav-logo-badge" /></Link>
         <ul className="nav-links">
-          <li><Link href="/learn" onPointerEnter={hoverNav("/learn")}>Learn</Link></li>
+          <li><Link href="/learn" onPointerEnter={hoverNav("/learn")}>Learn with me</Link></li>
           <li><Link href="/journey" onPointerEnter={hoverNav("/journey")}>Journey</Link></li>
           <li className="nav-logo-item"><Link href="/" className="nav-logo" aria-label="Home" onPointerEnter={hoverNav("/")}><img src="/images/let-him-fly-logo.png" alt="Let Him Fly" className="nav-logo-badge" /></Link></li>
           <li><Link href={getSectionHref("#gallery")} onPointerEnter={hoverNav(getSectionHref("#gallery"))}>Gallery</Link></li>
           <li><Link href="/news" onPointerEnter={hoverNav("/news")}>News</Link></li>
         </ul>
         <Link href="/learn" className="btn-fund nav-cta nav-learn" onPointerEnter={hoverNav("/learn")}>
-          Learn
+          Learn with me
         </Link>
         <a 
           href="https://buymeacoffee.com/skillhace" 
@@ -74,7 +74,7 @@ export default function Navbar() {
       <div className={`nav-mobile${mobileOpen ? " open" : ""}`} id="navMobile">
         <ul>
           <li><Link href="/" onClick={closeMenu}>Home</Link></li>
-          <li><Link href="/learn" onClick={closeMenu}>Learn</Link></li>
+          <li><Link href="/learn" onClick={closeMenu}>Learn with me</Link></li>
           <li><Link href="/journey" onClick={closeMenu}>Journey</Link></li>
           <li><Link href={getSectionHref("#gallery")} onClick={closeMenu}>Gallery</Link></li>
           <li><Link href="/news" onClick={closeMenu}>News</Link></li>
