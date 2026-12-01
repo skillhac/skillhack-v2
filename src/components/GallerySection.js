@@ -25,7 +25,6 @@ export default function GallerySection() {
     { src: "/images/gallery/running .jpg", alt: "Syam Kumar S S running on a track at dusk" },
     { src: "/images/gallery/scuba diving .JPG", alt: "Syam Kumar S S scuba diving" },
     { src: "/images/gallery/skating .jpg", alt: "Syam Kumar S S skateboarding" },
-    { src: "/images/gallery/skydiving .JPG", alt: "Syam Kumar S S in freefall" },
     { src: "/images/gallery/skydiving helmet .JPG", alt: "Syam Kumar S S walking with his skydiving helmet" },
     { src: "/images/gallery/syam with his mother .jpg", alt: "Syam Kumar S S with his mother" },
     { src: "/images/gallery/with skydiving rig.JPG", alt: "Syam Kumar S S wearing a skydiving rig" },

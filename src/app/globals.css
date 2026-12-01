@@ -2848,8 +2848,7 @@ img {
   margin-top: auto;
   padding-bottom: 0;
   position: relative;
-  bottom: -20px;
-  /* Pull it towards the very edge */
+  bottom: 0;
   word-break: keep-all;
   white-space: nowrap;
 }
@@ -2862,7 +2861,7 @@ img {
   .footer-huge-text {
     font-size: clamp(40px, 18vw, 120px);
     margin-top: 2rem;
-    bottom: -10px;
+    bottom: 0;
     white-space: normal;
   }
 }
@@ -6032,5 +6031,73 @@ body {
     transform: none;
     font-size: 0.88rem;
     padding: 0.5rem 0.7rem;
+  }
+}
+
+
+/* =====================================================
+   AUDIT LEGIBILITY PASS (Dec 2026, owner-approved)
+   Soft dark frosted backdrop behind the floating nav so
+   links and action pills stay readable on light pages.
+===================================================== */
+@media (min-width: 641px) {
+  .nav-inner {
+    background: rgba(18, 18, 18, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  #navbar:hover .nav-inner,
+  #navbar:focus-within .nav-inner {
+    background: rgba(18, 18, 18, 0.93);
+  }
+}
+
+.nav-inner-2 {
+  background: rgba(18, 18, 18, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--radius-pill);
+}
+
+/* Hero subtitle: keep readable over bright video frames */
+.hero-subtitle {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+}
+
+/* Fuel my dream: quiet hover note on desktop (pointer hover only;
+   touch devices simply never see it) */
+.nav-inner-2 a[href*="buymeacoffee"] {
+  position: relative;
+}
+.nav-inner-2 a[href*="buymeacoffee"]::after {
+  content: "From a hospital bed to the sky: self-funded and aiming for a world record at Munich 2027. Every gift fuels the flight.";
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 240px;
+  padding: 0.6rem 0.85rem;
+  background: rgba(18, 18, 18, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  pointer-events: none;
+  z-index: 1001;
+}
+@media (hover: hover) and (min-width: 641px) {
+  .nav-inner-2 a[href*="buymeacoffee"]:hover::after,
+  .nav-inner-2 a[href*="buymeacoffee"]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
   }
 }

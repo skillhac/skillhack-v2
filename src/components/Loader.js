@@ -28,7 +28,7 @@ export default function Loader() {
       }, 1000);
 
       return () => clearTimeout(unmountTimeout);
-    }, 2400);
+    }, 1000);
 
     return () => {
       clearTimeout(timeout);

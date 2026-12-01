@@ -1,6 +1,9 @@
-import NewsExplorer from '@/components/NewsExplorer';
+import { newsData } from '@/data/newsData';
+import { NewsCard } from '@/components/NewsExplorer';
 
 export default function NewsSection() {
+  const highlights = newsData.filter((item) => item.featured);
+
   return (
     <section id="news" className="news-section">
       <div
@@ -10,9 +13,16 @@ export default function NewsSection() {
         In The News
       </div>
 
-      <NewsExplorer />
+      <div className="news-grid news-page-grid">
+        {highlights.map((item, i) => (
+          <NewsCard item={item} key={i} />
+        ))}
+      </div>
 
       <div className="news-actions text-center mt-12 mb-8 flex gap-4 justify-center">
+        <a href="/news/">
+          <button className="btn-outline-dark">See all coverage</button>
+        </a>
         <a
           href="https://buymeacoffee.com/skillhace"
           target="_blank"

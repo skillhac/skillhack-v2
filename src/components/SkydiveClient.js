@@ -120,7 +120,6 @@ export default function SkydiveClient() {
               >
                 <input type="hidden" name="_subject" value="Overcome Your Fear booking inquiry" />
                 <input type="hidden" name="_next" value="https://skillhac.com/skydive/?booked=1" />
-                <input type="hidden" name="_captcha" value="false" />
                 <input type="text" name="_honey" style={{ display: "none" }} />
 
                 <label className="skydive-field">

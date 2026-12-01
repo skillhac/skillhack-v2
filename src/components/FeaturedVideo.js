@@ -1,7 +1,5 @@
 "use client";
 
-import { useRef } from "react";
-
 const stats = [
   { label: "Surgeries", value: "16" },
   { label: "Years of", highlight: "Dialysis", value: "3" },
@@ -11,22 +9,6 @@ const stats = [
 ];
 
 export default function FeaturedVideo() {
-  const videoRef = useRef(null);
-  const wrapRef = useRef(null);
-
-  const togglePlay = () => {
-    const video = videoRef.current;
-    const wrap = wrapRef.current;
-    if (!video || !wrap) return;
-    if (video.paused) {
-      video.play();
-      wrap.classList.add("playing");
-    } else {
-      video.pause();
-      wrap.classList.remove("playing");
-    }
-  };
-
   return (
     <>
       {/* Stats ticker bar */}
@@ -56,20 +38,16 @@ export default function FeaturedVideo() {
         </div>
       </div>
 
-      {/* Featured video */}
+      {/* Featured still (replaces the featured video, same section look) */}
       <section className="featured-video-section">
-        <div className="featured-video-wrap" ref={wrapRef} onClick={togglePlay}>
-          <video
-            ref={videoRef}
+        <div className="featured-video-wrap">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             className="featured-video-player"
-            src="/videos/featured.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            poster="/images/featured-poster.jpg"
-            preload="metadata"
-          ></video>
+            src="/images/featured-poster.jpg"
+            alt="Syam Kumar S S"
+            loading="lazy"
+          />
         </div>
       </section>
     </>

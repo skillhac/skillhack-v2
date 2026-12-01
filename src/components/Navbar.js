@@ -44,7 +44,7 @@ export default function Navbar() {
       <nav className="nav-inner">
         <Link href="/" className="nav-logo nav-logo-mobile" aria-label="Home"><img src="/images/let-him-fly-logo.png" alt="Let Him Fly" className="nav-logo-badge" /></Link>
         <ul className="nav-links">
-          <li><Link href="/learn" onPointerEnter={hoverNav("/learn")}>Learn</Link></li>
+          <li><Link href="/learn" onPointerEnter={hoverNav("/learn")}>Learn with me</Link></li>
           <li><Link href="/journey" onPointerEnter={hoverNav("/journey")}>Journey</Link></li>
           <li className="nav-logo-item"><Link href="/" className="nav-logo" aria-label="Home" onPointerEnter={hoverNav("/")}><img src="/images/let-him-fly-logo.png" alt="Let Him Fly" className="nav-logo-badge" /></Link></li>
           <li><Link href={getSectionHref("#gallery")} onPointerEnter={hoverNav(getSectionHref("#gallery"))}>Gallery</Link></li>
