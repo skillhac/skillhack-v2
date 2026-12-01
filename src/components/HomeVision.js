@@ -19,7 +19,7 @@ export default function HomeVision() {
 
 
       <div className="mission-intro" style={{ maxWidth: '1100px', margin: '0 auto 3rem', padding: '0 1.5rem', position: 'relative', zIndex: 5 }}>
-        <h2 className="hero-handwritten" style={{ textAlign: 'center', fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', marginBottom: '2rem' }}>Climb the ladder</h2>
+        <h2 className="hero-handwritten" style={{ position: 'relative', top: 'auto', left: 'auto', transform: 'none', width: '100%', textAlign: 'center', fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', marginBottom: '2rem' }}>Climb the ladder</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.2rem', textAlign: 'left' }}>
           <div style={{ border: '1px solid rgba(0,0,0,0.14)', borderRadius: '14px', padding: '1.3rem 1.2rem' }}>
             <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--yellow)' }}>1</div>
