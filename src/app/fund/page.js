@@ -1,4 +1,4 @@
-export const metadata = { title: 'Support Skillhac' };
+export const metadata = { title: 'Support Skillhac', robots: { index: false, follow: true } };
 
 export default function Fund() {
   return (

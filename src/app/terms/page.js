@@ -1,8 +1,11 @@
+import { seo } from "@/lib/seo";
 import Footer from "@/components/Footer";
 
-export const metadata = {
-  title: "Terms and Conditions | Syam Kumar",
-};
+export const metadata = seo({
+  title: "Terms and Conditions | Syam Kumar S S",
+  description: "Terms and conditions for skillhac.com: bookings, programme enrolment, payments and use of this website.",
+  path: "/terms/",
+});
 
 export default function TermsPage() {
   return (

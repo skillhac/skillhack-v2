@@ -1,14 +1,10 @@
-export const metadata = {
+import { seo } from "@/lib/seo";
+export const metadata = seo({
   title: "In the News | Syam Kumar S S",
   description:
     "Press coverage of Syam Kumar S S, India's first para skydiver: articles, interviews, talks and video stories from 2018 to today.",
-  openGraph: {
-    title: "In the News | Syam Kumar S S",
-    description:
-      "Articles, interviews, talks and video stories about India's first para skydiver.",
-    url: "https://skillhac.com/news",
-  },
-};
+  path: "/news/",
+});
 
 import Footer from "@/components/Footer";
 import NewsExplorer from "@/components/NewsExplorer";

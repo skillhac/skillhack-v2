@@ -27,6 +27,7 @@ export const metadata = {
   description:
     "Syam Kumar S S is India's first para skydiver, a world record holder and TEDx speaker. Born with spina bifida, he survived 16 surgeries and a kidney transplant. Now he is preparing to fly a wingsuit from 41,000 ft on a prosthetic leg.",
   metadataBase: new URL("https://skillhac.com"),
+  alternates: { canonical: "https://skillhac.com/" },
   openGraph: {
     title: "Syam Kumar S S | India's First Para Skydiver",
     description:
