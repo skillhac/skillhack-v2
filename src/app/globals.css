@@ -5318,3 +5318,83 @@ body {
   line-height: 1.55;
   text-align: left;
 }
+
+/* =====================================================
+   WITNESS invisible boxes: My Mission / Achievements
+   Transparent by default, yellow reveal on hover/tap,
+   dot marker hidden until hover, text always black.
+===================================================== */
+.witness-box {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  padding: 1.8rem 1.6rem;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.witness-box:hover,
+.witness-box.witness-box-open {
+  background: #f5c400;
+  border-color: #f5c400;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16);
+}
+
+.witness-box:hover .witness-mission-highlight,
+.witness-box.witness-box-open .witness-mission-highlight {
+  color: #000000;
+}
+
+.witness-box:hover .witness-mission-item,
+.witness-box.witness-box-open .witness-mission-item,
+.witness-box:hover .witness-col-title,
+.witness-box.witness-box-open .witness-col-title {
+  color: #000000;
+}
+
+.witness-dot {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #000000;
+  opacity: 0;
+  margin-bottom: 0.9rem;
+  transition: opacity 0.2s ease;
+}
+
+.witness-box:hover .witness-dot,
+.witness-box.witness-box-open .witness-dot {
+  opacity: 1;
+}
+
+.witness-box:hover .btn-fund-dream-sm,
+.witness-box.witness-box-open .btn-fund-dream-sm {
+  background: #000000;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.witness-box:hover .btn-read-story,
+.witness-box.witness-box-open .btn-read-story {
+  background: transparent;
+  color: #000000;
+  border-color: #000000;
+}
+
+.witness-box:hover .btn-read-story:hover,
+.witness-box.witness-box-open .btn-read-story:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .witness-box {
+    padding: 1.4rem 1.2rem;
+  }
+
+  .witness-box .witness-dot {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

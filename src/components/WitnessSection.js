@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 
 export default function WitnessSection() {
@@ -13,7 +15,8 @@ export default function WitnessSection() {
       <div className="witness-body">
 
         {/* Left Column: My Mission */}
-        <div className="witness-left">
+        <div className="witness-box witness-left" onClick={(e) => e.currentTarget.classList.toggle("witness-box-open")}>
+          <span className="witness-dot" aria-hidden="true"></span>
           <h3 className="witness-col-title">My Mission</h3>
           <div className="witness-mission-list">
             <div className="witness-mission-item">
@@ -65,7 +68,8 @@ export default function WitnessSection() {
         </div>
 
         {/* Right Column: Achievements */}
-        <div className="witness-right">
+        <div className="witness-box witness-right" onClick={(e) => e.currentTarget.classList.toggle("witness-box-open")}>
+          <span className="witness-dot" aria-hidden="true"></span>
           <h3 className="witness-col-title">Achievements</h3>
           <div className="witness-mission-list">
             <div className="witness-mission-item">
@@ -75,7 +79,7 @@ export default function WitnessSection() {
               <span className="witness-mission-highlight">2</span> World Records
             </div>
             <div className="witness-mission-item">
-              <span className="witness-mission-highlight">B-License</span> Skydiver
+              <span className="witness-mission-highlight">B License</span> Skydiver
             </div>
             <div className="witness-mission-item">
               <span className="witness-mission-highlight">TEDx</span> Speaker
