@@ -5051,29 +5051,3 @@ body {
   }
 }
 
-/* Dark-theme news wall on the home page news section */
-.news-section .news-cat-box {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-.news-section .news-cat-box:hover,
-.news-section .news-cat-box.active {
-  border-color: var(--yellow);
-  background: rgba(255, 211, 19, 0.14);
-}
-.news-section .news-cat-name { color: #fff; }
-.news-section .news-cat-years {
-  background: #141414;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-}
-.news-section .news-cat-years-label { color: rgba(255, 255, 255, 0.55); }
-.news-section .news-pill {
-  border-color: rgba(255, 255, 255, 0.75);
-  color: #fff;
-  padding: 0.3rem 0.8rem;
-  font-size: 0.85rem;
-}
-.news-section .news-pill:hover,
-.news-section .news-pill.active { background: var(--yellow); color: #000; border-color: var(--yellow); }
-.news-section .news-year-header { border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
-.news-section .news-year-count { color: rgba(255, 255, 255, 0.6); }
