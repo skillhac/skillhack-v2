@@ -39,7 +39,7 @@ export default function GallerySection() {
           src="/images/new/skydiving-freefall.jpg"
           alt="Syam Kumar in freefall on a solo skydive"
           className="gallery-main"
-          style={{ objectPosition: 'center 60%' }}
+          style={{ objectPosition: 'center 30%' }}
           loading="lazy"
         />
       </div>
