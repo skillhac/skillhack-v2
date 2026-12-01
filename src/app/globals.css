@@ -4787,3 +4787,55 @@ body {
   border-radius: 14px;
   display: block;
 }
+
+/* Ladder hover reveal cards */
+.ladder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.2rem;
+  text-align: left;
+}
+.ladder-card {
+  border: 1px solid rgba(0,0,0,0.14);
+  border-radius: 14px;
+  padding: 1.3rem 1.2rem;
+  cursor: pointer;
+  outline: none;
+  transition: box-shadow 0.25s ease;
+}
+.ladder-card:hover, .ladder-card:focus-within, .ladder-card:focus {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+}
+.ladder-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+}
+.ladder-num {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--yellow);
+}
+.ladder-title {
+  font-size: 1.25rem;
+  margin: 0;
+}
+.ladder-detail {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.45s ease, opacity 0.35s ease, margin 0.35s ease;
+  margin-top: 0;
+}
+.ladder-card:hover .ladder-detail,
+.ladder-card:focus-within .ladder-detail,
+.ladder-card:focus .ladder-detail {
+  max-height: 500px;
+  opacity: 1;
+  margin-top: 0.8rem;
+}
+.ladder-detail p {
+  font-size: 0.98rem;
+  line-height: 1.75;
+  margin: 0 0 0.55rem;
+}

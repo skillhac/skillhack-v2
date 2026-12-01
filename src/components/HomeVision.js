@@ -20,44 +20,47 @@ export default function HomeVision() {
 
       <div className="mission-intro" style={{ maxWidth: '1100px', margin: '0 auto 3rem', padding: '0 1.5rem', position: 'relative', zIndex: 5 }}>
         <h2 className="hero-handwritten" style={{ position: 'relative', top: 'auto', left: 'auto', transform: 'none', width: '100%', textAlign: 'center', fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', marginBottom: '2rem' }}>Climb the ladder</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.2rem', textAlign: 'left' }}>
-          <div style={{ border: '1px solid rgba(0,0,0,0.14)', borderRadius: '14px', padding: '1.3rem 1.2rem' }}>
-            <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--yellow)' }}>1</div>
-            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.6rem' }}>Skydiving progression</h3>
-            <p style={{ fontSize: '0.98rem', lineHeight: 1.75 }}>
-              B license done, 100+ jumps. Next: C license, then D license.
-            </p>
-            <details style={{ marginTop: '0.5rem' }}>
-              <summary style={{ cursor: 'pointer', fontSize: '0.92rem', fontWeight: 600, color: 'var(--yellow)' }}>view more</summary>
-              <ul style={{ listStyle: 'none', padding: 0, fontSize: '0.95rem', lineHeight: 1.75, marginTop: '0.5rem' }}>
-                <li>Wind tunnel training</li>
-                <li>Canopy training and canopy spiraling jumps</li>
-              </ul>
-              <p style={{ fontSize: '0.9rem', opacity: 0.8, marginTop: '0.6rem' }}>This is the jump support the mission needs first.</p>
-            </details>
+        <div className="ladder-grid">
+          <div className="ladder-card" tabIndex={0}>
+            <div className="ladder-card-head">
+              <span className="ladder-num">1</span>
+              <h3 className="ladder-title">Skydiving Progressions</h3>
+            </div>
+            <div className="ladder-detail">
+              <p>B license done, 100+ jumps. Next: C license, then D license.</p>
+              <p>Wind tunnel training. Canopy training and canopy spiraling jumps.</p>
+              <p>This is the jump support the mission needs first.</p>
+            </div>
           </div>
-          <div style={{ border: '1px solid rgba(0,0,0,0.14)', borderRadius: '14px', padding: '1.3rem 1.2rem' }}>
-            <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--yellow)' }}>2</div>
-            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.6rem' }}>Wing research and development</h3>
-            <ul style={{ listStyle: 'none', padding: 0, fontSize: '0.98rem', lineHeight: 1.75 }}>
-              <li>The engineered prosthetic leg completes in January</li>
-              <li>Wind tunnel R&amp;D with Squirrel, who already support the mission</li>
-              <li>The plan: a tie up with Ontario Tech ACE, Canada&apos;s climatic aerodynamic wind tunnel, where wingsuit world record research happens</li>
-            </ul>
+          <div className="ladder-card" tabIndex={0}>
+            <div className="ladder-card-head">
+              <span className="ladder-num">2</span>
+              <h3 className="ladder-title">Wingsuit Research</h3>
+            </div>
+            <div className="ladder-detail">
+              <p>The engineered prosthetic leg completes in January.</p>
+              <p>Wind tunnel research and development with Squirrel, who already support the mission.</p>
+              <p>The plan: a tie up with Ontario Tech ACE, Canada&apos;s climatic aerodynamic wind tunnel, where wingsuit world record research happens.</p>
+            </div>
           </div>
-          <div style={{ border: '1px solid rgba(0,0,0,0.14)', borderRadius: '14px', padding: '1.3rem 1.2rem' }}>
-            <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--yellow)' }}>3</div>
-            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.6rem' }}>Convince the world</h3>
-            <p style={{ fontSize: '0.98rem', lineHeight: 1.75 }}>
-              With these wings, prove that a body like his can fly a wingsuit from 41,000 ft. Documented, measured, undeniable.
-            </p>
+          <div className="ladder-card" tabIndex={0}>
+            <div className="ladder-card-head">
+              <span className="ladder-num">3</span>
+              <h3 className="ladder-title">Convince the World</h3>
+            </div>
+            <div className="ladder-detail">
+              <p>With these wings, prove that a body like his can fly a wingsuit from 41,000 ft. Documented, measured, undeniable.</p>
+            </div>
           </div>
-          <div style={{ border: '1px solid rgba(0,0,0,0.14)', borderRadius: '14px', padding: '1.3rem 1.2rem' }}>
-            <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--yellow)' }}>4</div>
-            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.6rem' }}>Space</h3>
-            <p style={{ fontSize: '0.98rem', lineHeight: 1.75 }}>
-              Build the team and the science. When a person like him jumps from the edge of space, the data itself becomes research that helps everyone who comes after. More than 700 people have been to space. Only three have jumped from the edge of it. He intends to become the fourth.
-            </p>
+          <div className="ladder-card" tabIndex={0}>
+            <div className="ladder-card-head">
+              <span className="ladder-num">4</span>
+              <h3 className="ladder-title">Space</h3>
+            </div>
+            <div className="ladder-detail">
+              <p>Build the team and the science. When a person like him jumps from the edge of space, the data itself becomes research that helps everyone who comes after.</p>
+              <p>More than 700 people have been to space. Only three have jumped from the edge of it. He intends to become the fourth.</p>
+            </div>
           </div>
         </div>
       </div>
