@@ -5479,3 +5479,22 @@ body {
     max-width: 340px;
   }
 }
+
+/* Testimonials heading + collapse pattern (same as STEP BY STEP) */
+.video-testimonials-title {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  margin-bottom: 0.9rem;
+  cursor: pointer;
+}
+
+/* Soft dissolve at the bottom edge of the A Life Above Limits photo */
+.witness-photo-container {
+  -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 99%);
+  mask-image: linear-gradient(to bottom, black 78%, transparent 99%);
+}
