@@ -13,29 +13,28 @@ export default function AboutTimeline() {
       text: (
         <>
           <p>
-            Syam Kumar S.S. was born in Kattakkada, Kerala, with a body that doctors
-            knew would face extraordinary odds.
+            I was born in Kattakkada, Kerala, with a body that doctors knew would face
+            extraordinary odds.
           </p>
           <p>
-            He entered life with multiple congenital conditions: spina bifida
+            I entered life with multiple congenital conditions: spina bifida
             (myelomeningocele), congenital scoliosis, neurogenic bladder, a duplex renal
             system resulting in three kidneys, and a severely underdeveloped right leg. At
-            just nineteen days old, emergency surgery was required after urinary
-            retention threatened fatal toxin buildup.
+            just nineteen days old, I needed emergency surgery after urinary retention
+            threatened fatal toxin buildup.
           </p>
           <p>
-            Childhood unfolded between hospitals and operating rooms. By the age of five he
-            had learned Clean Intermittent Catheterisation (CIC) to manage bladder
-            function and protect his kidneys. At eight years old, the malformed and severely
-            underdeveloped right leg was amputated, and he has moved on a prosthesis ever since.
+            My childhood unfolded between hospitals and operating rooms. By the age of five I
+            had learned Clean Intermittent Catheterisation (CIC) to manage my bladder and
+            protect my kidneys. At eight, the malformed and severely underdeveloped right
+            leg was amputated, and I have moved on a prosthesis ever since.
           </p>
           <p>
-            Sixteen major surgeries would follow across his childhood and youth. They reached
-            from his spine to his kidneys: the emergency operation at nineteen days
-            old, the amputation of his right leg, bladder augmentation and the excision
-            of an undescended testis in 2016, the removal of his failed right kidney
-            and ureter, and the transplant itself. Survival was achieved early.
-            Certainty never was.
+            Sixteen major surgeries would follow across my childhood and youth. They reached
+            from my spine to my kidneys: the emergency operation at nineteen days
+            old, the amputation of my right leg, bladder augmentation and the excision
+            of an undescended testis in 2016, the removal of my failed right kidney
+            and ureter, and the transplant itself. Survival came early. Certainty never did.
           </p>
         </>
       ),
@@ -48,19 +47,18 @@ export default function AboutTimeline() {
         <>
           <p>
             Adolescence brought both isolation and physical strain. Walking with one
-            biological limb while managing spinal complications demanded constant
-            effort, while bullying and medical challenges made school life difficult.
+            biological leg while managing spinal complications demanded constant
+            effort, and bullying and medical challenges made school life difficult.
           </p>
           <p>
             At the same time, doctors began warning of progressive kidney failure.
           </p>
           <p>
-            Cycling entered his life almost accidentally. Bought using disability pension
-            savings and maintained through skills he taught himself, the bicycle became a
-            form of freedom.
+            Cycling entered my life almost accidentally. Bought with my disability pension
+            savings and maintained with skills I taught myself, the bicycle became freedom.
           </p>
           <p>
-            In 2019, during the Save Alappad protest, he rode roughly 230 kilometers in 12
+            In 2019, during the Save Alappad protest, I rode roughly 230 kilometers in 12
             hours, despite internal bleeding caused by catheter trauma.
           </p>
           <p>
@@ -79,41 +77,41 @@ export default function AboutTimeline() {
       text: (
         <>
           <p>
-            By sixteen, Syam&apos;s kidney function had dropped below 25 percent. Surgeries
+            By sixteen, my kidney function had dropped below 25 percent. Surgeries
             followed, including bladder augmentation and the excision of a right
             undescended testis at St. John's Hospital, Bengaluru, in 2016, as doctors
-            prepared him for eventual dialysis.
+            prepared me for eventual dialysis.
           </p>
           <p>
-            In 2020, he attempted a solo cycling journey of more than 1,000 kilometers
-            across Kerala. The ride ended in Kannur, where his body collapsed into full
+            In 2020, I attempted a solo cycling journey of more than 1,000 kilometers
+            across Kerala. The ride ended in Kannur, where my body collapsed into full
             kidney failure.
           </p>
-          <p>In October 2021, his failed and infected right kidney and ureter were removed. Dialysis began the same year, through a fistula in his right arm, and he spent three years on hemodialysis.</p>
+          <p>In October 2021, my failed and infected right kidney and ureter were removed. Dialysis began the same year, through a fistula in my right arm, and I spent three years on hemodialysis.</p>
           <p>
-            On 30 September 2022 came his sixteenth major surgery, a kidney transplant
-            with his mother as donor, at KIMS Health, Thiruvananthapuram, under
+            On 30 September 2022 came my sixteenth major surgery, a kidney transplant
+            with my mother as donor, at KIMS Health, Thiruvananthapuram, under
             nephrologist Dr. Satish B. The procedure succeeded, introducing lifelong
             immunosuppression but restoring the possibility of movement.
           </p>
-          <p>He used it immediately.</p>
+          <p>I used it immediately.</p>
           <p>
-            His first attempt in Thailand showed the problem: six jumps in, his
+            My first attempt in Thailand showed the problem: six jumps in, my
             instructors saw that without feedback sensation from a prosthetic leg,
             control in freefall suffered. Andy Pine, chief instructor at Skydive
-            Thailand, pointed him to the wind tunnel. He trained in a tunnel in
+            Thailand, pointed me to the wind tunnel. I trained in a tunnel in
             Hyderabad, went back, and completed a solo skydive from 13,000 ft. The feat earned recognition from the
             International Book of Records, including youngest solo amputee skydiver from
             13,000 ft and youngest paragliding pilot with a prosthetic leg.
           </p>
-          <p>By 2024 he developed a one leg freefall method, skydiving without a prosthetic.</p>
+          <p>By 2024 I developed a one leg freefall method, skydiving without a prosthetic.</p>
           <p>
-            The method did not exist before him, so his instructors had to invent it
-            as they went: new exit technique, a mandatory backflip solved by flipping
-            straight from the aircraft door on his final checkout dive, and landings
-            taught without a second leg to absorb them. By jump 32 he was standing
-            his landings up. Jonneke van Dooran, his instructor through AFF and the
-            A license, watched him progress until he was flying better than most
+            The method did not exist before me, so my instructors had to invent it
+            as we went: new exit technique, a mandatory backflip solved by flipping
+            straight from the aircraft door on my final checkout dive, and landings
+            taught without a second leg to absorb them. By jump 32 I was standing
+            my landings up. Jonneke van Dooran, my instructor through AFF and the
+            A license, watched me progress until I was flying better than most
             fully able bodied skydivers.
           </p>
           <p>The sky was no longer a boundary.</p>
@@ -124,29 +122,29 @@ export default function AboutTimeline() {
     },
     {
       num: 4,
-      title: "Where He Stands Today",
+      title: "Where I Stand Today",
       text: (
         <>
           <p>
-            Today, Syam has completed 100+ skydives and holds a USPA B license, with C
+            Today I have completed 100+ skydives and hold a USPA B license, with C
             and D licenses next. Wind tunnel training, canopy work and canopy spiraling
-            jumps fill his calendar, because every rating brings the bigger mission
+            jumps fill my calendar, because every rating brings the bigger mission
             closer.
           </p>
           <p>
-            His nephrologist at KIMS Health certified him in June 2025 as fit to continue skydives at higher altitudes, and he was the
+            My nephrologist at KIMS Health certified me in June 2025 as fit to continue skydives at higher altitudes, and I was the
             only Asian athlete selected for the 2026 International Indoor Para Skydiving
-            World Series in France. He has stood on the TEDx stage, and 65.9K people
+            World Series in France. I have stood on the TEDx stage, and 65.9K people
             follow the journey on Instagram.
           </p>
           <p>
-            In his workshop, the mission becomes hardware. His own team is building a
+            In my workshop, the mission becomes hardware. My own team is building a
             wingsuit prosthetic leg, engineered for flight rather than walking, and it
             completes in January 2027. A motocross impact leg is in development beside it.
           </p>
           <p>
-            Why he does it: for everyone living with a chronic illness, and especially
-            for those on dialysis who fear transplantation. If a body like his can fly
+            Why I do it: for everyone living with a chronic illness, and especially
+            for those on dialysis who fear transplantation. If a body like mine can fly
             higher than any body ever has, then no diagnosis is a ceiling.
           </p>
         </>
@@ -159,7 +157,7 @@ export default function AboutTimeline() {
       text: (
         <>
           <p>
-            First, Munich. In March 2027 he competes at the 1st World Championships of
+            First, Munich. In March 2027 I compete at the 1st World Championships of
             Para Skydiving, carrying the mission onto the sport&apos;s biggest stage.
           </p>
           <p>
@@ -173,7 +171,7 @@ export default function AboutTimeline() {
           </p>
           <p>
             Along the way, a cinematic cliff jump in Norway on the motocross impact leg
-            will put the proof on film: undeniable evidence that a body like his can go
+            will put the proof on film: undeniable evidence that a body like mine can go
             where the sport said no body could.
           </p>
           <p>
@@ -192,11 +190,11 @@ export default function AboutTimeline() {
           <p>And then, space.</p>
           <p>
             More than 700 people have been to space. Only three have jumped from the
-            edge of it. Syam intends to become the fourth, and the first with a body
-            like his.
+            edge of it. I intend to become the fourth, and the first with a body
+            like mine.
           </p>
           <p>
-            When a person like him jumps from the edge of space, the data itself becomes
+            When a person like me jumps from the edge of space, the data itself becomes
             research that helps everyone who comes after.
           </p>
           <p>What began as a fight for survival has evolved into something larger.</p>
