@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-// Hidden until the owner confirms the YouTube channel is his.
-const SHOW_YOUTUBE = false;
+// YouTube row enabled: owner confirmed the channel.
+const SHOW_YOUTUBE = true;
 const STORAGE_KEY = "sk-strip-pos";
 const DRAG_THRESHOLD = 6;
 const EDGE_MARGIN = 6;

@@ -68,6 +68,7 @@ const personJsonLd = {
   jobTitle: "Para Skydiver",
   nationality: "Indian",
   sameAs: [
+    "https://www.youtube.com/@skillhac",
     "https://www.instagram.com/skillhac/",
     "https://www.linkedin.com/in/syam-kumar-s-s-016279266",
     "https://tedxkanke.com/events/anEraofAI.html",
