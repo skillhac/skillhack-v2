@@ -98,8 +98,11 @@ export default function AboutTimeline() {
           </p>
           <p>He used it immediately.</p>
           <p>
-            In 2023 he trained in a wind tunnel in Hyderabad before completing a solo
-            skydive from 13,000 ft in Thailand. The feat earned recognition from the
+            His first attempt in Thailand showed the problem: six jumps in, his
+            instructors saw that without feedback sensation from a prosthetic leg,
+            control in freefall suffered. Andy Pine, chief instructor at Skydive
+            Thailand, pointed him to the wind tunnel. He trained in a tunnel in
+            Hyderabad, went back, and completed a solo skydive from 13,000 ft. The feat earned recognition from the
             International Book of Records, including youngest solo amputee skydiver from
             13,000 ft and youngest paragliding pilot with a prosthetic leg.
           </p>
