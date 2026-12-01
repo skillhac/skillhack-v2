@@ -5493,8 +5493,13 @@ body {
   cursor: pointer;
 }
 
-/* Soft dissolve at the bottom edge of the A Life Above Limits photo */
+/* Soft dissolve at the bottom edge of the A Life Above Limits photo and map */
 .witness-photo-container {
   -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 99%);
   mask-image: linear-gradient(to bottom, black 78%, transparent 99%);
+}
+
+.kerala-map-container {
+  -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 98%);
+  mask-image: linear-gradient(to bottom, black 72%, transparent 98%);
 }
