@@ -20,6 +20,7 @@ export default function SocialStrip() {
   const [dragging, setDragging] = useState(false);
   const stripRef = useRef(null);
   const drag = useRef({ active: false, moved: false, startX: 0, startY: 0, baseX: 0, baseY: 0 });
+  const suppressClick = useRef(false);
 
   useEffect(() => {
     try {
@@ -71,13 +72,20 @@ export default function SocialStrip() {
     if (d.moved) {
       d.moved = false;
       setDragging(false);
+      suppressClick.current = true; // swallow the click that follows a drag
       setPos((p) => {
         if (p) {
           try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
         }
         return p;
       });
-      return; // suppress the click after a drag
+    }
+  };
+
+  const onClick = () => {
+    if (suppressClick.current) {
+      suppressClick.current = false;
+      return;
     }
     setOpen((o) => !o);
   };
@@ -102,6 +110,7 @@ export default function SocialStrip() {
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
+        onClick={onClick}
         onPointerCancel={() => { drag.current.active = false; setDragging(false); }}
       >
         SK
