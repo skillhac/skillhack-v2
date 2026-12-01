@@ -177,6 +177,10 @@ export default function SkydiveClient() {
                   {sending ? "Sending..." : "Book now"}
                 </button>
 
+                {sending && (
+                  <p className="skydive-sending" role="status">Sending your message. This can take up to a minute, please keep this page open.</p>
+                )}
+
                 {failed && (
                   <div className="skydive-error" role="alert">
                     <p><strong>Sorry, your message did not go through.</strong> Nothing you typed is lost. Please try Book Now again, or reach me directly:</p>

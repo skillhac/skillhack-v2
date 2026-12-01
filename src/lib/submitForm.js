@@ -11,7 +11,7 @@ export async function submitForm(formEl, subject) {
   data._template = "table";
   if (data._honey) return { ok: true }; // bot filled the hidden field: pretend success, send nothing
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 20000);
+  const timer = setTimeout(() => ctrl.abort(), 120000);
   try {
     const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
       method: "POST",
