@@ -11,14 +11,19 @@ export default function HomeVision() {
       <h2 className="hero-handwritten home-vision-title">My Vision</h2>
 
       <p className="about-vision-intro" style={{ maxWidth: '760px', margin: '0 auto 2.5rem' }}>
-        Why I do this: for everyone living with a chronic illness, and especially for
-        those on dialysis who fear kidney transplantation. I live with myelomeningocele,
-        a neurogenic bladder, and life after nephroureterectomy. 16 surgeries shaped
-        this body. If a body like mine can
-        fly higher than any body ever has, then no diagnosis is a ceiling. That proof
-        must reach the whole world. The mission is already underway: the 1st World
-        Championships in Munich in March 2027, a wingsuit jump from 41,000 ft, and one
-        day, space.
+        My vision is simple. I want to fly higher than anyone ever has, and I want the
+        whole world to see it.
+        <br /><br />
+        I live with myelomeningocele, a neurogenic bladder, and life after
+        nephroureterectomy. Sixteen surgeries shaped this body. I know what a diagnosis
+        does. It tells you your life has a limit.
+        <br /><br />
+        I jump to prove it does not. This is for everyone living with a chronic
+        illness, and especially for those on dialysis who fear a kidney transplant. If
+        a body like mine can fly at 41,000 ft, then no illness is a ceiling.
+        <br /><br />
+        The mission is already moving: the 1st World Championships in Munich in March
+        2027, a wingsuit jump from 41,000 ft, and one day, space.
       </p>
 
 
