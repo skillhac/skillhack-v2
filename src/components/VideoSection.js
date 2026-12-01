@@ -52,11 +52,19 @@ export default function VideoSection() {
       <section id="journey" className="video-section">
         <div className="video-section-blend"></div>
         <div className="video-section-content">
-          <h2 className="hero-handwritten video-testimonials-title" onClick={() => setShowAll(!showAll)}>Testimonials</h2>
+          <div onMouseEnter={() => setShowAll(true)} onMouseLeave={() => setShowAll(false)}>
+          <button
+            type="button"
+            className={`hero-handwritten testimonials-toggle${showAll ? " toggle-open" : ""}`}
+            onClick={() => setShowAll(!showAll)}
+            aria-expanded={showAll}
+          >
+            <span className="witness-dot" aria-hidden="true"></span>
+            Testimonials
+          </button>
           <p className="video-intro-text">
             The doctors and instructors who have seen this journey up close, in their own words.
           </p>
-          <div onMouseEnter={() => setShowAll(true)} onMouseLeave={() => setShowAll(false)}>
           {showAll && <div className="video-grid">
               {videos.map((video, index) => (
                 <div

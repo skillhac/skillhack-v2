@@ -5480,17 +5480,42 @@ body {
   }
 }
 
-/* Testimonials heading + collapse pattern (same as STEP BY STEP) */
-.video-testimonials-title {
+/* Testimonials invisible toggle button: no chrome by default,
+   yellow reveal + dot marker on hover, expands the cards */
+.testimonials-toggle {
   position: relative;
   top: auto;
   left: auto;
   transform: none;
-  width: 100%;
-  text-align: center;
-  font-size: clamp(2rem, 4.5vw, 3rem);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  padding: 0.9rem 2.4rem;
   margin-bottom: 0.9rem;
   cursor: pointer;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  color: #000000;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.testimonials-toggle:hover,
+.testimonials-toggle.toggle-open {
+  background: #f5c400;
+  border-color: #f5c400;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16);
+  color: #000000;
+}
+
+.testimonials-toggle .witness-dot {
+  margin: 0 0 0.5rem;
+}
+
+.testimonials-toggle:hover .witness-dot,
+.testimonials-toggle.toggle-open .witness-dot {
+  opacity: 1;
 }
 
 /* Soft dissolve at the bottom edge of the A Life Above Limits photo and map */
