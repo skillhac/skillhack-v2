@@ -41,6 +41,22 @@ export default function Navbar() {
 
   return (
     <header id="navbar" ref={navbarRef}>
+      <nav className="nav-inner-2" aria-label="Actions">
+        <Link href="/skydive" className="btn-fund nav2-pill" onPointerEnter={hoverNav("/skydive")}>
+          For Your Fear
+        </Link>
+        <Link href="/speaking" className="btn-fund nav2-pill nav2-center" onPointerEnter={hoverNav("/speaking")}>
+          Book Now
+        </Link>
+        <a
+          href="https://buymeacoffee.com/skillhace"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-fund nav2-pill"
+        >
+          Fuel my dream
+        </a>
+      </nav>
       <nav className="nav-inner">
         <Link href="/" className="nav-logo nav-logo-mobile" aria-label="Home"><img src="/images/let-him-fly-logo.png" alt="Let Him Fly" className="nav-logo-badge" /></Link>
         <ul className="nav-links">
@@ -61,22 +77,6 @@ export default function Navbar() {
           <span style={mobileOpen ? { opacity: 0 } : {}}></span>
           <span style={mobileOpen ? { transform: "rotate(-45deg) translate(5px, -5px)" } : {}}></span>
         </button>
-      </nav>
-      <nav className="nav-inner-2" aria-label="Actions">
-        <Link href="/skydive" className="btn-fund nav2-pill" onPointerEnter={hoverNav("/skydive")}>
-          For Your Fear
-        </Link>
-        <Link href="/speaking" className="btn-fund nav2-pill nav2-center" onPointerEnter={hoverNav("/speaking")}>
-          Book Now
-        </Link>
-        <a
-          href="https://buymeacoffee.com/skillhace"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-fund nav2-pill"
-        >
-          Fuel my dream
-        </a>
       </nav>
       <div className={`nav-mobile${mobileOpen ? " open" : ""}`} id="navMobile">
         <ul>

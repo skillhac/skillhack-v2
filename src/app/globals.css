@@ -5874,7 +5874,7 @@ body {
 
 /* ---- Second action bar ---- */
 .nav-inner-2 {
-  margin-top: 8px;
+  margin-bottom: 8px;
   justify-content: space-between;
   gap: 0.6rem;
   padding: 0.45rem 0.9rem;
@@ -5900,13 +5900,13 @@ body {
 }
 
 /* ---- Scroll behavior: links bar dissolves, action bar grows ---- */
-#navbar .nav-inner:first-of-type {
+#navbar .nav-inner {
   transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease,
     opacity 0.4s ease, max-height 0.45s ease, padding 0.45s ease, margin 0.45s ease, transform 0.45s ease;
   max-height: 80px;
   overflow: hidden;
 }
-#navbar.scrolled .nav-inner:first-of-type {
+#navbar.scrolled .nav-inner {
   opacity: 0;
   max-height: 0;
   padding-top: 0;
