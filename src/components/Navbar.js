@@ -62,7 +62,7 @@ export default function Navbar() {
           <span style={mobileOpen ? { transform: "rotate(-45deg) translate(5px, -5px)" } : {}}></span>
         </button>
       </nav>
-      <nav className="nav-inner nav-inner-2" aria-label="Actions">
+      <nav className="nav-inner-2" aria-label="Actions">
         <Link href="/skydive" className="btn-fund nav2-pill" onPointerEnter={hoverNav("/skydive")}>
           For Your Fear
         </Link>
