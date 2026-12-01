@@ -49,7 +49,7 @@ export default function Navbar() {
           <li><Link href="/news" onPointerEnter={hoverNav("/news")}>News</Link></li>
         </ul>
         <Link href="/skydive" className="btn-fund nav-cta nav-learn" onPointerEnter={hoverNav("/skydive")}>
-          Overcome Instinctive Fear
+          Overcome Your Fear
         </Link>
         <a 
           href="https://buymeacoffee.com/skillhace" 
@@ -75,7 +75,7 @@ export default function Navbar() {
         <ul>
           <li><Link href="/" onClick={closeMenu}>Home</Link></li>
           <li><Link href="/learn" onClick={closeMenu}>Learn</Link></li>
-          <li><Link href="/skydive" onClick={closeMenu}>Overcome Instinctive Fear</Link></li>
+          <li><Link href="/skydive" onClick={closeMenu}>Overcome Your Fear</Link></li>
           <li><Link href="/journey" onClick={closeMenu}>Journey</Link></li>
           <li><Link href={getSectionHref("#gallery")} onClick={closeMenu}>Gallery</Link></li>
           <li><Link href="/news" onClick={closeMenu}>News</Link></li>

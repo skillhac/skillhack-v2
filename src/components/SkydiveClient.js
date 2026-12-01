@@ -25,7 +25,7 @@ export default function SkydiveClient() {
               Come fly with me
             </span>
             <h1 className="skydive-hero-title">
-              Overcome Instinctive Fear
+              Overcome Your Fear
               <span className="skydive-h1-sub">A Luxury Skydiving Course in India</span>
             </h1>
             <p className="skydive-hero-intro">
@@ -45,7 +45,7 @@ export default function SkydiveClient() {
           <div className="container skydive-narrow">
             <h2 className="skydive-heading">The programme</h2>
             <p className="skydive-text">
-              Overcome Instinctive Fear is an exclusive skydiving and personal development
+              Overcome Your Fear is an exclusive skydiving and personal development
               programme. This is a full skydiving licensing course, not a tandem
               jump. You train with me, you earn your own skydiving licence, and you
               become a skydiver in your own right.
@@ -118,7 +118,7 @@ export default function SkydiveClient() {
                 action="https://formsubmit.co/skillhac@gmail.com"
                 method="POST"
               >
-                <input type="hidden" name="_subject" value="Overcome Instinctive Fear booking inquiry" />
+                <input type="hidden" name="_subject" value="Overcome Your Fear booking inquiry" />
                 <input type="hidden" name="_next" value="https://skillhac.com/skydive/?booked=1" />
                 <input type="hidden" name="_captcha" value="false" />
                 <input type="text" name="_honey" style={{ display: "none" }} />
