@@ -87,19 +87,47 @@ export default function MissionSection() {
 
   return (
     <>
-      <div className="mission-intro" style={{ maxWidth: '820px', margin: '0 auto', padding: '0 1.5rem 3rem', textAlign: 'left', position: 'relative', zIndex: 5 }}>
-        <h2 className="hero-handwritten" style={{ textAlign: 'center', fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', marginBottom: '1.5rem' }}>The Ladder</h2>
-        <p style={{ fontSize: '1.1rem', lineHeight: 1.8, marginBottom: '1.2rem', textAlign: 'center' }}>
-          Right now: qualifying for the 1st World Championships in Munich (March 15 to 20, 2027,
-          registration through my Indian federation opens January) and building the wingsuit
-          prosthetic leg for a 41,000 ft jump. After that: space.
+      <div className="mission-intro" style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 1.5rem 3.5rem', position: 'relative', zIndex: 5 }}>
+        <h2 className="hero-handwritten" style={{ textAlign: 'center', fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', marginBottom: '0.8rem' }}>Climb the ladder</h2>
+        <p style={{ textAlign: 'center', fontSize: '1.1rem', lineHeight: 1.7, marginBottom: '2.2rem', maxWidth: '720px', marginLeft: 'auto', marginRight: 'auto' }}>
+          Right now: qualifying for the 1st World Championships in Munich (March 15 to 20, 2027, registration through my Indian federation opens January). The path after that is four clear steps.
         </p>
-        <ol style={{ fontSize: '1.05rem', lineHeight: 1.8, paddingLeft: '1.4rem', display: 'grid', gap: '0.9rem' }}>
-          <li><strong>Earn the licenses.</strong> More than 100 jumps logged and canopy training underway. From his B license toward C and D, because wingsuit flying demands the higher licenses first.</li>
-          <li><strong>Build the wing.</strong> Research and development of the hand controlled prosthetic leg with his own team. Squirrel, one of the world&apos;s leading wingsuit makers, has already voiced support, and wind tunnel validation comes next.</li>
-          <li><strong>Fly 41,000 ft.</strong> The wingsuit jump itself, at the edge of where aerospace begins.</li>
-          <li><strong>Jump from space.</strong> Once the world is convinced. More than 700 people have been to space. Only three have ever jumped from the edge of it: Joseph Kittinger, Felix Baumgartner and Alan Eustace. Syam intends to become the fourth.</li>
-        </ol>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.2rem', textAlign: 'left' }}>
+          <div style={{ border: '1px solid rgba(255,255,255,0.25)', borderRadius: '14px', padding: '1.3rem 1.2rem' }}>
+            <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--yellow)' }}>01</div>
+            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.6rem' }}>Skydiving progression</h3>
+            <ul style={{ listStyle: 'none', padding: 0, fontSize: '0.98rem', lineHeight: 1.75 }}>
+              <li>B license: done, 100+ jumps</li>
+              <li>Next: C license, then D license</li>
+              <li>Wind tunnel training</li>
+              <li>Canopy training and canopy spiraling jumps</li>
+            </ul>
+            <p style={{ fontSize: '0.9rem', opacity: 0.8, marginTop: '0.6rem' }}>This is the jump support the mission needs first.</p>
+          </div>
+          <div style={{ border: '1px solid rgba(255,255,255,0.25)', borderRadius: '14px', padding: '1.3rem 1.2rem' }}>
+            <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--yellow)' }}>02</div>
+            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.6rem' }}>Wing research and development</h3>
+            <ul style={{ listStyle: 'none', padding: 0, fontSize: '0.98rem', lineHeight: 1.75 }}>
+              <li>The engineered prosthetic leg completes in January</li>
+              <li>Wind tunnel R&amp;D with Squirrel, who already support the mission</li>
+              <li>The plan: a tie up with Ontario Tech ACE, Canada&apos;s climatic wind tunnel</li>
+            </ul>
+          </div>
+          <div style={{ border: '1px solid rgba(255,255,255,0.25)', borderRadius: '14px', padding: '1.3rem 1.2rem' }}>
+            <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--yellow)' }}>03</div>
+            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.6rem' }}>Convince the world</h3>
+            <p style={{ fontSize: '0.98rem', lineHeight: 1.75 }}>
+              With these wings, prove that a body like his can fly a wingsuit from 41,000 ft. Documented, measured, undeniable.
+            </p>
+          </div>
+          <div style={{ border: '1px solid rgba(255,255,255,0.25)', borderRadius: '14px', padding: '1.3rem 1.2rem' }}>
+            <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--yellow)' }}>04</div>
+            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.6rem' }}>Space</h3>
+            <p style={{ fontSize: '0.98rem', lineHeight: 1.75 }}>
+              Build the team and the science. When a person like him jumps from the edge of space, the data itself becomes research that helps everyone who comes after. More than 700 people have been to space. Only three have jumped from the edge of it. He intends to become the fourth.
+            </p>
+          </div>
+        </div>
       </div>
       <section id="mission" className="mission-section mission-section-scroll" ref={sectionRef}>
         <div className="mission-bg-text-framer" aria-hidden="false">
