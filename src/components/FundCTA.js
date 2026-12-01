@@ -14,7 +14,7 @@ export default function FundCTA() {
           rel="noopener noreferrer" 
           className="btn-fund fund-btn"
         >
-          ☕ Fuel my dream
+          Fuel my dream
         </a>
         <a 
           href="https://buymeacoffee.com/skillhace" 
@@ -23,7 +23,7 @@ export default function FundCTA() {
           className="btn-outline-dark fund-btn"
           style={{ marginLeft: '0.75rem' }}
         >
-          🚀 Support the journey
+          Support the journey
         </a>
       </div>
     </section>

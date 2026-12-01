@@ -39,7 +39,7 @@ export default function AboutHero() {
             rel="noopener noreferrer" 
             className="btn-fund about-hero-btn"
           >
-            ☕ Fuel my dream
+            Fuel my dream
           </a>
           <a 
             href="https://buymeacoffee.com/skillhace" 
@@ -48,7 +48,7 @@ export default function AboutHero() {
             className="btn-outline-dark about-hero-btn"
             style={{ marginLeft: '0.75rem' }}
           >
-            🚀 Support the journey
+            Support the journey
           </a>
         </div>
 

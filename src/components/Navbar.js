@@ -50,7 +50,7 @@ export default function Navbar() {
           rel="noopener noreferrer" 
           className="btn-fund nav-cta"
         >
-          ☕ Fuel my dream
+          Fuel my dream
         </a>
         <button
           className="hamburger"
@@ -81,7 +81,7 @@ export default function Navbar() {
               className="btn-fund" 
               onClick={closeMenu}
             >
-              ☕ Fuel my dream
+              Fuel my dream
             </a>
           </li>
         </ul>

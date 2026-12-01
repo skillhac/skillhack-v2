@@ -35,7 +35,7 @@ export default function FundPage() {
             className="donate-cta"
             style={{ display: 'inline-block', textDecoration: 'none' }}
           >
-            ☕ Fuel my dream <span className="arrow">→</span>
+            Fuel my dream <span className="arrow">→</span>
           </a>
 
           <p style={{ marginTop: '1.1rem', fontSize: '0.98rem', opacity: 0.85 }}>
