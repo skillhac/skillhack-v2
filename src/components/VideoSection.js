@@ -54,18 +54,7 @@ export default function VideoSection() {
           <p className="video-intro-text">
             The doctors and instructors who have seen this journey up close, in their own words.
           </p>
-          <div className="video-layout">
-            <div className="witness-center video-motif">
-              <div className="kerala-map-container">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="kerala-map-img" src="/images/vector.png" alt="Kerala state outline map" />
-              </div>
-              <div className="witness-photo-container">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="witness-photo" src="/images/highlight-image.png" alt="Syam Kumar" loading="lazy" />
-              </div>
-            </div>
-            <div className="video-grid">
+          <div className="video-grid">
               {videos.map((video, index) => (
                 <div
                   key={index}
@@ -99,7 +88,6 @@ export default function VideoSection() {
                   </p>
                 </div>
               ))}
-            </div>
           </div>
         </div>
       </section>
