@@ -36,7 +36,8 @@ export default function HeroSection() {
           muted
           loop
           playsInline
-          preload="auto"
+            poster="/images/hero-bg-poster.jpg"
+          preload="metadata"
           ref={heroVideoRef}
         ></video>
       </div>
