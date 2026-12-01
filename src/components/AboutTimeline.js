@@ -62,6 +62,11 @@ export default function AboutTimeline() {
             hours, despite internal bleeding caused by catheter trauma.
           </p>
           <p>
+            There was never money for the life I wanted, so I built it myself. Clay
+            modelling and swimming were the first escapes. I taught myself to repair
+            and adapt my own equipment, because buying new was never an option.
+          </p>
+          <p>
             Calisthenics and Kalaripayattu followed, building a level of strength and
             balance that most athletes never reach.
           </p>

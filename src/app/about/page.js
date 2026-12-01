@@ -27,12 +27,14 @@ export default function AboutPage() {
         <section id="licenses" style={{ maxWidth: '900px', margin: '0 auto', padding: '3rem 1.5rem 4rem' }}>
           <h2 className="hero-handwritten" style={{ textAlign: 'center', fontSize: 'clamp(2rem, 4.5vw, 3rem)', marginBottom: '0.6rem' }}>Licenses and Proofs</h2>
           <p style={{ textAlign: 'center', fontSize: '1.05rem', lineHeight: 1.7, marginBottom: '2rem' }}>
-            Licensed skydiver with the United States Parachute Association and trained paragliding pilot with the Billing Paragliding Association (Bir Billing, January 2024).
+            Licensed skydiver with the United States Parachute Association and trained paragliding pilot with the Billing Paragliding Association (Bir Billing, January 2024). Certified fit for high altitude skydives by my nephrologist at KIMS Health after the transplant.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
             {[
               { src: '/images/new/uspa-license.jpg', alt: 'USPA skydiving license of Syam Kumar', label: 'USPA Skydiving License' },
               { src: '/images/new/paragliding-license.jpg', alt: 'Paragliding pilot certificate of Syam Kumar', label: 'Paragliding Pilot Certificate' },
+              { src: '/images/new/high-altitude-fitness-cert.png', alt: 'KIMS medical fitness certificate clearing Syam Kumar for high altitude skydives after kidney transplant', label: 'High Altitude Fitness Certificate' },
+              { src: '/images/new/aff-training-certificate.jpg', alt: 'KIMS medical certificate for AFF skydiving training, Syam Kumar', label: 'AFF Training Medical Certificate' },
             ].map((cert) => (
               <div key={cert.src}
                 onMouseEnter={() => setOpenCert(cert.src)}
