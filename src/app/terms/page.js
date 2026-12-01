@@ -1,4 +1,3 @@
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata = {
@@ -8,7 +7,6 @@ export const metadata = {
 export default function TermsPage() {
   return (
     <>
-      <Navbar />
       <main className="terms-main">
         <h1 className="terms-title">Terms and Conditions</h1>
         <p className="terms-updated">Last updated: December 2026</p>

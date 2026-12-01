@@ -1,4 +1,3 @@
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import NewsExplorer from "@/components/NewsExplorer";
 import { newsCounts } from "@/data/newsData";
@@ -7,7 +6,6 @@ export default function NewsPage() {
   const c = newsCounts();
   return (
     <>
-      <Navbar />
       <main className="news-page-main">
         <div className="news-page-header-row" style={{ paddingTop: '8rem' }}>
           <div className="news-page-title-wrap">

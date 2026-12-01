@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import { newsData } from '@/data/newsData';
 
 const INTERVIEW_URLS = [
@@ -47,9 +46,9 @@ export function NewsCard({ item }) {
       </div>
       <h4 className="news-card-title">{item.title}</h4>
       <p className="news-card-desc">{item.desc}</p>
-      <Link href={item.url} target="_blank" rel="noopener noreferrer" className="news-card-btn" style={{ display: 'inline-block', textAlign: 'center', marginTop: 'auto' }}>
+      <a href={item.url} target="_blank" rel="noopener noreferrer" className="news-card-btn" style={{ display: 'inline-block', textAlign: 'center', marginTop: 'auto' }}>
         {item.type === 'video' ? 'watch' : 'read more'}
-      </Link>
+      </a>
     </div>
   );
 }
@@ -80,9 +79,13 @@ export default function NewsExplorer() {
         {CATEGORIES.map((c) => (
           <div
             key={c.key}
+            role="button"
+            tabIndex={0}
+            aria-pressed={activeCat === c.key}
             className={`news-cat-box ${activeCat === c.key ? 'active' : ''}`}
             onMouseEnter={() => { setActiveCat(c.key); setActiveYear(null); }}
             onClick={() => { setActiveCat(c.key); setActiveYear(null); }}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveCat(c.key); setActiveYear(null); } }}
           >
             <span className="news-cat-name">{c.label}</span>
             <span className="news-cat-count">{itemsFor(c.key).length}</span>

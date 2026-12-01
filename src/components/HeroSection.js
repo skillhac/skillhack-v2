@@ -45,7 +45,7 @@ export default function HeroSection() {
       {/* Text overlay */}
       <div className="hero-content">
         <p className="hero-greeting">Hi, I&apos;m</p>
-        <h1 className="hero-name">Syam Kumar S S</h1>
+        <h1 className="hero-name">Syam Kumar S&nbsp;S</h1>
         <p className="hero-desc">
           I don&apos;t want my story to inspire sympathy.<br />
           I want it to inspire millions of people to rethink their limits.

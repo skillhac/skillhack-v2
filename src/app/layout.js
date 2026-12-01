@@ -1,4 +1,4 @@
-import { Bricolage_Grotesque, Poppins, Covered_By_Your_Grace, Urbanist } from "next/font/google";
+import { Bricolage_Grotesque, Poppins, Covered_By_Your_Grace } from "next/font/google";
 import "./globals.css";
 import Loader from "@/components/Loader";
 import Navbar from "@/components/Navbar";
@@ -20,12 +20,6 @@ const coveredByYourGrace = Covered_By_Your_Grace({
   variable: "--font-hand",
   subsets: ["latin"],
   weight: "400",
-});
-
-const urbanist = Urbanist({
-  variable: "--font-old-head",
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
 });
 
 export const metadata = {
@@ -88,8 +82,13 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body
-        className={`${bricolage.variable} ${poppins.variable} ${coveredByYourGrace.variable} ${urbanist.variable}`}
+        className={`${bricolage.variable} ${poppins.variable} ${coveredByYourGrace.variable}`}
       >
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <meta
+          httpEquiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
