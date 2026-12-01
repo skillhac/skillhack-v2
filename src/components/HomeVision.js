@@ -41,7 +41,7 @@ export default function HomeVision() {
               <h3 className="ladder-title">Wingsuit Research</h3>
             </div>
             <div className="ladder-detail">
-              <p>The engineered prosthetic leg completes in January.</p>
+              <p>The engineered prosthetic leg completes in January 2027.</p>
               <p>Wind tunnel research and development with Squirrel, who already support the mission.</p>
               <p>The plan: a tie up with Ontario Tech ACE, Canada&apos;s climatic aerodynamic wind tunnel, where wingsuit world record research happens.</p>
             </div>
@@ -52,7 +52,7 @@ export default function HomeVision() {
               <h3 className="ladder-title">Convince the World</h3>
             </div>
             <div className="ladder-detail">
-              <p>With these wings, prove that a body like his can fly a wingsuit from 41,000 ft. Documented, measured, undeniable.</p>
+              <p>With these wings, prove that a body like mine can fly a wingsuit from 41,000 ft. Documented, measured, undeniable.</p>
             </div>
           </div>
           <div className={`ladder-card${openCard === 4 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 4 ? null : 4)}>
@@ -61,8 +61,8 @@ export default function HomeVision() {
               <h3 className="ladder-title">Space</h3>
             </div>
             <div className="ladder-detail">
-              <p>Build the team and the science. When a person like him jumps from the edge of space, the data itself becomes research that helps everyone who comes after.</p>
-              <p>More than 700 people have been to space. Only three have jumped from the edge of it. He intends to become the fourth.</p>
+              <p>Build the team and the science. When a person like me jumps from the edge of space, the data itself becomes research that helps everyone who comes after.</p>
+              <p>More than 700 people have been to space. Only three have jumped from the edge of it. I intend to become the fourth.</p>
             </div>
           </div>
         </div>

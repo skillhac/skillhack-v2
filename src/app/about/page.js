@@ -55,7 +55,7 @@ export default function AboutPage() {
         <section id="licenses" style={{ maxWidth: '900px', margin: '0 auto', padding: '3rem 1.5rem 4rem' }}>
           <h2 className="hero-handwritten" style={{ textAlign: 'center', fontSize: 'clamp(2rem, 4.5vw, 3rem)', marginBottom: '0.6rem' }}>Licenses and Proofs</h2>
           <p style={{ textAlign: 'center', fontSize: '1.05rem', lineHeight: 1.7, marginBottom: '2rem' }}>
-            Licensed skydiver with the United States Parachute Association and trained paragliding pilot with the Billing Paragliding Association. Verified and current.
+            Licensed skydiver with the United States Parachute Association and trained paragliding pilot with the Billing Paragliding Association (Bir Billing, January 2024). Verified and current.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
             <a href="/images/new/uspa-license.jpg" target="_blank" rel="noopener noreferrer" style={{ display: 'block' }}>

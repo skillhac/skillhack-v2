@@ -4,11 +4,11 @@ export default function AboutVision() {
   const visions = [
     {
       title: "Now. Engineering the Impossible",
-      text: "Developing adaptive systems that don't exist yet, built with his own team: a high impact prosthetic leg for motocross, a hand controlled aerodynamic leg for wing suit flight, and a thermal life support suit for stratospheric free fall. Every piece of technology he builds is designed to be scalable. a blueprint for adaptive athletes worldwide, not just a tool for one jump. The first proof flies in Munich in March 2027, at the 1st World Championships."
+      text: "Developing adaptive systems that don't exist yet, built with my own team: a high impact prosthetic leg for motocross, a hand controlled aerodynamic leg for wingsuit flight, and a thermal life support suit for stratospheric freefall. Every piece of technology I build is designed to be scalable: a blueprint for adaptive athletes worldwide, not just a tool for one jump. The first proof flies in Munich in March 2027, at the 1st World Championships."
     },
     {
       title: "Next. The Path Up",
-      text: "The mission has a ladder, and he is climbing it in the open. A B skydiving license today; C and D ahead. More tunnel hours, higher exits, harder validations. each step documented, because the world funds what it believes, and it believes what it can see."
+      text: "The mission has a ladder, and I am climbing it in the open. A B skydiving license today; C and D ahead. More tunnel hours, higher exits, harder validations, each step documented, because the world funds what it believes, and it believes what it can see."
     }
   ];
 
@@ -19,7 +19,7 @@ export default function AboutVision() {
           My Vision
         </h2>
         <p className="about-vision-intro">
-          I am not chasing records. I&apos;m building a proof of concept. that bodies
+          I am not chasing records. I&apos;m building a proof of concept: that bodies
           shaped by adversity can become platforms for technological progress.
           <br />
           My vision has two horizons:

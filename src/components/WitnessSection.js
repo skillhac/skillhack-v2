@@ -81,7 +81,7 @@ export default function WitnessSection() {
               <span className="witness-mission-highlight">TEDx</span> Speaker
             </div>
             <div className="witness-mission-item">
-              <span className="witness-mission-highlight">1000 Km</span> Cycling in 6 days
+              <span className="witness-mission-highlight">1,000 km</span> Cycling in 6 days
             </div>
             <div className="witness-mission-item">
               <span className="witness-mission-highlight">Only Asian athlete</span> Indoor Para Skydiving World Series 2026

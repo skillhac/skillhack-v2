@@ -51,8 +51,7 @@ export default function VideoSection() {
         <div className="video-section-blend"></div>
         <div className="video-section-content">
           <p className="video-intro-text">
-            These testimonials showcase Syam&apos;s incredible journey from medical trauma to sky mastery.<br />
-            Each video tells a part of the story that proves human potential has no ceiling.
+            The doctors and instructors who have seen this journey up close, in their own words.
           </p>
           <div className="video-grid">
             {videos.map((video, index) => (

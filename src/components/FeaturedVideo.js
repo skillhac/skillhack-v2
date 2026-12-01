@@ -7,7 +7,7 @@ const stats = [
   { label: "Years of", highlight: "Dialysis", value: "3" },
   { label: "Right Leg", highlight: "Amputation" },
   { label: "Kidney Transplant", highlight: "Survivor" },
-  { label: "Lifelong", highlight: "Clean Intermittent Catheterization" },
+  { label: "Lifelong", highlight: "Clean Intermittent Catheterisation" },
 ];
 
 export default function FeaturedVideo() {

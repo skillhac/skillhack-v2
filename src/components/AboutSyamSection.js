@@ -5,10 +5,10 @@ export default function AboutSyamSection() {
     <section className="about-syam-section">
       <h2 className="hero-handwritten about-syam-title">About Syam</h2>
       <p className="about-syam-text">
-        Syam Kumar was born with spina bifida. Sixteen surgeries, the amputation
-        of his right leg, three years on dialysis, and a kidney transplant from
-        his mother in 2022 could not stop him. Today he is a licensed skydiver,
-        a paragliding pilot with two world records, and a TEDx speaker. His next
+        I was born with spina bifida. Sixteen surgeries, the amputation
+        of my right leg, three years on dialysis, and a kidney transplant from
+        my mother in 2022 could not stop me. Today I am a licensed skydiver,
+        a paragliding pilot with two world records, and a TEDx speaker. My next
         target is a wingsuit jump from 41,000 ft, and one day, space.
       </p>
       <div className="home-vision-btn-wrap">

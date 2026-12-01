@@ -18,20 +18,24 @@ export default function AboutTimeline() {
           </p>
           <p>
             He entered life with multiple congenital conditions: spina bifida
-            (lipomeningocele), congenital scoliosis, neurogenic bladder, a duplex renal
+            (myelomeningocele), congenital scoliosis, neurogenic bladder, a duplex renal
             system resulting in three kidneys, and a severely underdeveloped right leg. At
             just nineteen days old, emergency surgery was required after urinary
             retention threatened fatal toxin buildup.
           </p>
           <p>
-            Childhood unfolded between hospitals and operating rooms. By school age he
+            Childhood unfolded between hospitals and operating rooms. By the age of five he
             had learned Clean Intermittent Catheterisation (CIC) to manage bladder
-            function and protect his kidneys. At eight years old, the severely
-            underdeveloped right leg was surgically amputated to improve mobility.
+            function and protect his kidneys. At eight years old, the malformed and severely
+            underdeveloped right leg was amputated, and he has moved on a prosthesis ever since.
           </p>
           <p>
-            Sixteen major surgeries would follow across his childhood and youth. Survival
-            was achieved early. Certainty never was.
+            Sixteen major surgeries would follow across his childhood and youth. They reached
+            from his spine to his kidneys: the emergency operation at nineteen days
+            old, the amputation of his right leg, bladder augmentation and the excision
+            of an undescended testis in 2016, the removal of his failed right kidney
+            and ureter, and the transplant itself. Survival was achieved early.
+            Certainty never was.
           </p>
         </>
       ),
@@ -76,18 +80,20 @@ export default function AboutTimeline() {
         <>
           <p>
             By sixteen, Syam&apos;s kidney function had dropped below 25 percent. Surgeries
-            followed, including bladder augmentation in Bengaluru, as doctors prepared
-            him for eventual dialysis.
+            followed, including bladder augmentation and the excision of a right
+            undescended testis at St. John's Hospital, Bengaluru, in 2016, as doctors
+            prepared him for eventual dialysis.
           </p>
           <p>
             In 2020, he attempted a solo cycling journey of more than 1,000 kilometers
             across Kerala. The ride ended in Kannur, where his body collapsed into full
             kidney failure.
           </p>
-          <p>Dialysis began in 2021, and he spent three years on hemodialysis.</p>
+          <p>In October 2021, his failed and infected right kidney and ureter were removed. Dialysis began the same year, through a fistula in his right arm, and he spent three years on hemodialysis.</p>
           <p>
             On 30 September 2022 came his sixteenth major surgery, a kidney transplant
-            with his mother as donor. The procedure succeeded, introducing lifelong
+            with his mother as donor, at KIMS Health, Thiruvananthapuram, under
+            nephrologist Dr. Satish B. The procedure succeeded, introducing lifelong
             immunosuppression but restoring the possibility of movement.
           </p>
           <p>He used it immediately.</p>
@@ -116,7 +122,7 @@ export default function AboutTimeline() {
             closer.
           </p>
           <p>
-            He is certified medically fit for high altitude skydiving, and he was the
+            His nephrologist at KIMS Health certified him in June 2025 as fit to continue skydives at higher altitudes, and he was the
             only Asian athlete selected for the 2026 International Indoor Para Skydiving
             World Series in France. He has stood on the TEDx stage, and 65.9K people
             follow the journey on Instagram.
@@ -124,7 +130,7 @@ export default function AboutTimeline() {
           <p>
             In his workshop, the mission becomes hardware. His own team is building a
             wingsuit prosthetic leg, engineered for flight rather than walking, and it
-            completes in January. A motocross impact leg is in development beside it.
+            completes in January 2027. A motocross impact leg is in development beside it.
           </p>
           <p>
             Why he does it: for everyone living with a chronic illness, and especially
