@@ -48,7 +48,7 @@ export default function NewsSection() {
           target="_blank" 
           rel="noopener noreferrer"
         >
-          <button className="btn-outline-dark" style={{ borderColor: 'var(--yellow)' }}>🚀 Support the journey</button>
+          <button className="btn-outline-dark" style={{ borderColor: 'var(--yellow)' }}>☕ Fuel my dream</button>
         </a>
       </div>
     </section>

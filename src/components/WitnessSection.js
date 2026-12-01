@@ -39,7 +39,7 @@ export default function WitnessSection() {
               rel="noopener noreferrer" 
               className="btn-fund-dream-sm"
             >
-              🚀 Support the journey
+              ☕ Fuel my dream
             </a>
             <a 
               href="https://buymeacoffee.com/skillhace" 
@@ -48,7 +48,7 @@ export default function WitnessSection() {
               className="btn-fund-dream-sm"
               style={{ marginLeft: '0.5rem' }}
             >
-              ☕ Fuel my dream
+              🚀 Support the journey
             </a>
           </div>
         </div>

@@ -59,7 +59,7 @@ export default function HeroSection() {
             rel="noopener noreferrer" 
             className="btn-fund hero-btn"
           >
-            🚀 Support the journey
+            ☕ Fuel my dream
           </a>
           <a 
             href="https://buymeacoffee.com/skillhace" 
@@ -67,7 +67,7 @@ export default function HeroSection() {
             rel="noopener noreferrer" 
             className="btn-outline-dark hero-btn-secondary"
           >
-            ☕ Fuel my dream
+            🚀 Support the journey
           </a>
           <Link href="/learn" className="btn-outline-dark hero-btn-secondary">Learn</Link>
         </div>

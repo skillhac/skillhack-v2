@@ -35,18 +35,12 @@ export default function FundPage() {
             className="donate-cta"
             style={{ display: 'inline-block', textDecoration: 'none' }}
           >
-            🚀 Support the journey <span className="arrow">→</span>
-          </a>
-
-          <a
-            href="https://buymeacoffee.com/skillhace"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="donate-cta"
-            style={{ display: 'inline-block', textDecoration: 'none', marginTop: '0.75rem', opacity: 0.9 }}
-          >
             ☕ Fuel my dream <span className="arrow">→</span>
           </a>
+
+          <p style={{ marginTop: '1.1rem', fontSize: '0.98rem', opacity: 0.85 }}>
+            For larger contributions or partnerships, <a href="mailto:skillhac@gmail.com" style={{ color: 'inherit', textDecoration: 'underline' }}>write to us by email</a>.
+          </p>
 
           <p className="fund-note">
             You will be securely redirected to Buy Me a Coffee to complete your support.
