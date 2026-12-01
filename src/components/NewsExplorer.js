@@ -28,6 +28,7 @@ function categoryOf(item) {
 }
 
 const CATEGORIES = [
+  { key: 'all', label: 'All coverage' },
   { key: 'articles', label: 'Articles' },
   { key: 'interviews', label: 'Interviews' },
   { key: 'talks', label: 'Talks' },
@@ -54,10 +55,10 @@ export function NewsCard({ item }) {
 }
 
 export default function NewsExplorer() {
-  const [activeCat, setActiveCat] = useState('articles');
+  const [activeCat, setActiveCat] = useState('all');
   const [activeYear, setActiveYear] = useState(null);
 
-  const itemsFor = (cat) => newsData.filter((i) => categoryOf(i) === cat);
+  const itemsFor = (cat) => (cat === 'all' ? newsData : newsData.filter((i) => categoryOf(i) === cat));
   const yearsFor = (cat) => [...new Set(itemsFor(cat).filter((i) => i.year).map((i) => i.year))].sort((a, b) => b - a);
 
   const visible = activeYear ? itemsFor(activeCat).filter((i) => i.year === activeYear) : itemsFor(activeCat);
@@ -120,7 +121,7 @@ export default function NewsExplorer() {
         {undated.length > 0 && (
           <section id="news-year-undated" className="news-year-group">
             <header className="news-year-header">
-              <span className="news-year-big">More videos</span>
+              <span className="news-year-big">More stories</span>
               <span className="news-year-count">{undated.length} stories</span>
             </header>
             <div className="news-grid news-page-grid">
