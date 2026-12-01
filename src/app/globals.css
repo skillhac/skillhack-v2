@@ -5398,3 +5398,15 @@ body {
     margin-right: auto;
   }
 }
+
+/* Nav hover: items turn yellow on the black bar (desktop + mobile) */
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--yellow);
+  background: transparent;
+}
+
+.nav-mobile a:hover,
+.nav-mobile a.active {
+  color: var(--yellow);
+}
