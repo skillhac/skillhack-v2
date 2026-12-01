@@ -6183,3 +6183,13 @@ body {
 
 .social-strip-icons { left: auto; right: 0; transform-origin: bottom right; }
 .social-strip.align-left .social-strip-icons { left: 0; right: auto; }
+
+/* Social panel: count on the left, icon on the right, no visible labels */
+.social-strip .social-strip-icons a { justify-content: flex-start; gap: 14px; }
+.social-strip .ss-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; flex: none; }
+.social-strip .social-strip-icons a svg { order: 2; margin-left: auto; }
+.social-strip .ss-count { order: 1; font-size: 0.85rem; }
+.social-strip .social-strip-icons { min-width: 0; width: max-content; }
+.social-strip .social-strip-head { white-space: nowrap; }
+.social-strip .social-strip-icons a { min-width: 140px; }
+
