@@ -37,9 +37,8 @@ export default function Navbar() {
         <Link href="/" className="nav-logo" aria-label="Home"><img src="/images/let-him-fly-logo.png" alt="Let Him Fly" className="nav-logo-badge" /></Link>
         <ul className="nav-links">
           <li><Link href="/">Home</Link></li>
-          <li><Link href="/about">About</Link></li>
           <li><Link href="/learn">Learn</Link></li>
-          <li><Link href="/about#journey">Journey</Link></li>
+          <li><Link href="/journey">Journey</Link></li>
           <li><Link href={getSectionHref("#gallery")}>Gallery</Link></li>
           <li><Link href="/news">News</Link></li>
         </ul>
@@ -66,9 +65,8 @@ export default function Navbar() {
       <div className={`nav-mobile${mobileOpen ? " open" : ""}`} id="navMobile">
         <ul>
           <li><Link href="/" onClick={closeMenu}>Home</Link></li>
-          <li><Link href="/about" onClick={closeMenu}>About</Link></li>
           <li><Link href="/learn" onClick={closeMenu}>Learn</Link></li>
-          <li><Link href="/about#journey" onClick={closeMenu}>Journey</Link></li>
+          <li><Link href="/journey" onClick={closeMenu}>Journey</Link></li>
           <li><Link href={getSectionHref("#gallery")} onClick={closeMenu}>Gallery</Link></li>
           <li><Link href="/news" onClick={closeMenu}>News</Link></li>
           <li>

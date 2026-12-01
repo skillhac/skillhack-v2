@@ -88,7 +88,7 @@ export default function WitnessSection() {
             </div>
           </div>
           <div className="witness-achievement-btn">
-            <Link href="/about" className="btn-read-story">Read my story</Link>
+            <Link href="/journey" className="btn-read-story">Read my story</Link>
           </div>
         </div>
 

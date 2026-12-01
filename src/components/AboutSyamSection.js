@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function AboutSyamSection() {
   return (
     <section className="about-syam-section">
-      <h2 className="hero-handwritten about-syam-title">About Syam</h2>
+      <h2 className="hero-handwritten about-syam-title">My Journey</h2>
       <p className="about-syam-text">
         I was born with spina bifida. Sixteen surgeries, the amputation
         of my right leg, three years on dialysis, and a kidney transplant from
@@ -12,7 +12,7 @@ export default function AboutSyamSection() {
         target is a wingsuit jump from 41,000 ft, and one day, space.
       </p>
       <div className="home-vision-btn-wrap">
-        <Link href="/about" className="home-vision-btn">
+        <Link href="/journey" className="home-vision-btn">
           Read my full story
         </Link>
       </div>
