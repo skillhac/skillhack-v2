@@ -5528,3 +5528,24 @@ body {
   -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 98%);
   mask-image: linear-gradient(to bottom, black 72%, transparent 98%);
 }
+
+/* Centered logo nav: Learn Journey [LOGO] Gallery News */
+.nav-links {
+  align-items: center;
+}
+
+.nav-logo-item {
+  display: flex;
+  align-items: center;
+  margin: 0 0.7rem;
+}
+
+.nav-logo-mobile {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .nav-logo-mobile {
+    display: flex;
+  }
+}
