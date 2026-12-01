@@ -14,7 +14,7 @@ export default function WitnessSection() {
 
         {/* Left Column: My Mission */}
         <div className="witness-left">
-          <h3 className="witness-col-title" style={{ fontFamily: "var(--font-old-head), sans-serif" }}>My Mission</h3>
+          <h3 className="witness-col-title">My Mission</h3>
           <div className="witness-mission-list">
             <div className="witness-mission-item">
               <span className="witness-mission-highlight">1st World Championships</span> Munich, March 2027 (only Asian athlete)
