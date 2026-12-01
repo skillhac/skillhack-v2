@@ -5774,3 +5774,101 @@ body {
   position: static;
   margin: 0;
 }
+
+/* ---- Overcome Instinctive Fear page sections ---- */
+.skydive-hero-title {
+  font-family: var(--font-hand);
+  color: var(--yellow);
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  line-height: 1.05;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+.skydive-h1-sub {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1rem, 2.6vw, 1.4rem);
+  color: var(--white);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.skydive-section {
+  background: var(--black);
+  padding: 4rem 4vw;
+}
+.skydive-section-alt {
+  background: var(--dark);
+}
+.skydive-narrow {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+.skydive-heading {
+  color: var(--yellow);
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  margin-bottom: 1.4rem;
+}
+.skydive-text {
+  color: var(--off-white);
+  opacity: 0.9;
+  line-height: 1.8;
+  font-size: 1.05rem;
+  margin-bottom: 1.2rem;
+}
+.skydive-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  text-align: left;
+}
+.skydive-list li {
+  color: var(--off-white);
+  background: rgba(255, 211, 19, 0.06);
+  border: 1px solid rgba(255, 211, 19, 0.25);
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+  line-height: 1.6;
+  transition: border var(--transition), background var(--transition);
+}
+.skydive-list li:hover {
+  border-color: var(--yellow);
+  background: rgba(255, 211, 19, 0.12);
+}
+.skydive-price {
+  color: var(--yellow);
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3rem);
+  margin-bottom: 1.2rem;
+}
+.skydive-price span {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--off-white);
+  opacity: 0.8;
+  margin-top: 0.3rem;
+}
+.skydive-field select {
+  background: var(--dark);
+  border: 2px solid rgba(255, 211, 19, 0.25);
+  border-radius: 12px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.8rem 1rem;
+  outline: none;
+  transition: border var(--transition);
+  width: 100%;
+  color-scheme: dark;
+}
+.skydive-field select:focus {
+  border-color: var(--yellow);
+}
