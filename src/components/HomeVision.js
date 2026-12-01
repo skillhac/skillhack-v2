@@ -11,19 +11,16 @@ export default function HomeVision() {
       <h2 className="hero-handwritten home-vision-title">My Vision</h2>
 
       <p className="about-vision-intro" style={{ maxWidth: '760px', margin: '0 auto 2.5rem' }}>
-        My vision is simple. I want to fly higher than anyone ever has, and I want the
-        whole world to see it.
+        I was born with spina bifida, congenital scoliosis, a neurogenic bladder, and
+        three kidneys. My right leg was amputated when I was eight. Since then: a
+        kidney removed, a kidney transplant, sixteen surgeries, and catheterisation
+        for life.
         <br /><br />
-        I live with myelomeningocele, a neurogenic bladder, and life after
-        nephroureterectomy. Sixteen surgeries shaped this body. I know what a diagnosis
-        does. It tells you your life has a limit.
+        When I was at my lowest, nobody was a hope for me. I had no hope.
         <br /><br />
-        I jump to prove it does not. This is for everyone living with a chronic
-        illness, and especially for those on dialysis who fear a kidney transplant. If
-        a body like mine can fly at 41,000 ft, then no illness is a ceiling.
-        <br /><br />
-        The mission is already moving: the 1st World Championships in Munich in March
-        2027, a wingsuit jump from 41,000 ft, and one day, space.
+        My vision is to be that hope now: for everyone living with chronic illness,
+        physical limitation, and the extremes of suffering. I fly so they can see
+        what is still possible.
       </p>
 
 
