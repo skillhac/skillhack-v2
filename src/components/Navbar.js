@@ -34,7 +34,7 @@ export default function Navbar() {
   return (
     <header id="navbar" ref={navbarRef}>
       <nav className="nav-inner">
-        <Link href="/" className="nav-logo">Syam</Link>
+        <Link href="/" className="nav-logo" aria-label="Home"><img src="/images/let-him-fly-logo.png" alt="Let Him Fly" className="nav-logo-badge" /></Link>
         <ul className="nav-links">
           <li><Link href="/">Home</Link></li>
           <li><Link href="/about">About</Link></li>

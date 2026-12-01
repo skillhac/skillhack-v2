@@ -33,7 +33,7 @@ export const metadata = {
   description:
     "From 16 surgeries to setting a world record. Support Syam Kumar in becoming the first person to fly a wingsuit from 41,000 ft with a prosthetic leg.",
   icons: {
-    icon: "/images/logo.png",
+    icon: "/images/let-him-fly-logo.png",
   },
 };
 
