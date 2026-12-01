@@ -3664,6 +3664,13 @@ img {
   box-sizing: border-box;
   overflow: visible;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.about-timeline-card:hover {
+  border-color: #f5c400;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12), 0 0 0 3px rgba(245, 196, 0, 0.35);
+  transform: translateY(-3px);
 }
 
 .about-timeline-card.right-aligned .timeline-num-container {
