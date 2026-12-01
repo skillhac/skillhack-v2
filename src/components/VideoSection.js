@@ -62,9 +62,6 @@ export default function VideoSection() {
             <span className="witness-dot" aria-hidden="true"></span>
             Testimonials
           </button>
-          <p className="video-intro-text">
-            The doctors and instructors who have seen this journey up close, in their own words.
-          </p>
           {showAll && <div className="video-grid">
               {videos.map((video, index) => (
                 <div

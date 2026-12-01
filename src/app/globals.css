@@ -5998,3 +5998,16 @@ body {
     transform: scale(1.18);
   }
 }
+
+/* ---- Scroll state: widen gaps so enlarged pills never overlap ---- */
+.nav-inner-2 {
+  transition: gap 0.45s ease;
+}
+#navbar.scrolled .nav-inner-2 {
+  gap: 4.5rem;
+}
+@media (max-width: 640px) {
+  #navbar.scrolled .nav-inner-2 {
+    gap: 1.5rem;
+  }
+}
