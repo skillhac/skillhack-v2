@@ -71,19 +71,18 @@ export default function HomeVision() {
       <div className="roadmap-section" style={{ maxWidth: '900px', margin: '0 auto 3rem', padding: '0 1.5rem', position: 'relative', zIndex: 5 }}>
         <h2 className="hero-handwritten" style={{ position: 'relative', top: 'auto', left: 'auto', transform: 'none', width: '100%', textAlign: 'center', fontSize: 'clamp(2rem, 4.5vw, 3rem)', marginBottom: '0.75rem' }}>The road to 41,000 ft</h2>
         <p style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 2.5rem', color: 'rgba(0,0,0,0.75)' }}>
-          Every step below is a real requirement with a number attached. This is exactly what support makes possible.
+          Every step is a real requirement with a number attached. This is what support makes possible.
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           {[
-            ["1", "Where I stand", "USPA B license (B-64775), 100+ solo jumps from 13,000 ft, my own one leg freefall method, and a medical certificate clearing me for higher altitudes."],
-            ["2", "C license", "200 jumps total, 60 minutes of controlled freefall, 25 landings within 2 meters of the target, 50 formation jumps, and a written exam. Accuracy landing training starts here."],
-            ["3", "Canopy mastery", "A parachute downsizing course: progressively smaller canopies and higher wing loading, one careful step at a time, with coaching."],
-            ["4", "Wind tunnel", "Serious tunnel skill development: vertical tunnel freefly work (sit fly and beyond), then horizontal wingsuit tunnel training."],
-            ["5", "D license", "500 jumps, 3 hours of controlled freefall, advanced accuracy or formation requirements, and a written exam. The top of the USPA ladder."],
-            ["6", "Wingsuit flight", "USPA requires 200+ jumps and a license before a first wingsuit flight. First Flight Course, then progression suit by suit with coaches. Squirrel already support the mission."],
-            ["7", "The wingsuit leg", "My team is engineering the prosthetic leg built for flight, completing January 2027, tested with the Ontario Tech ACE climatic wind tunnel, where wingsuit world record research happens."],
-            ["8", "High altitude preparation", "Oxygen on the climb, pure oxygen before exit, bailout oxygen in freefall, thermal protection. Progressive validation jumps, higher each time, every test done in public. The Munich World Championships, March 2027, along the way."],
-            ["9", "41,000 ft", "A wingsuit flight from the edge of the stratosphere. Documented, measured, undeniable."],
+            ["1", "Where I stand", "USPA B license, 100+ solo jumps from 13,000 ft, my own one leg freefall method."],
+            ["2", "C license", "200 jumps, 25 landings within 2 meters of the target, 50 formation jumps, written exam."],
+            ["3", "D license", "500 jumps, 3 hours of controlled freefall, the deep accuracy work I want. The top of the USPA ladder."],
+            ["4", "Canopy mastery", "A downsizing course: smaller canopies, higher wing loading, step by step with coaching."],
+            ["5", "Wind tunnel", "Vertical tunnel freefly (sit fly), then horizontal wingsuit tunnel. Sweden or Russia, or Canada after the ACE research."],
+            ["6", "The wingsuit leg", "Already at prototype. The final leg, engineered for flight, completes January 2027, tested with the Ontario Tech ACE climatic wind tunnel."],
+            ["7", "Wingsuit flight", "USPA asks 200+ jumps and a license before a first wingsuit flight. First Flight Course, then progression suit by suit, flown with the leg. Squirrel already support the mission."],
+            ["8", "41,000 ft", "Oxygen on the climb, pure oxygen before exit, bailout oxygen in freefall, thermal protection. Validation jumps, higher each time, in public. Then the jump itself: a wingsuit flight from the edge of the stratosphere. Documented, measured, undeniable."],
           ].map(([n, t, d]) => (
             <div key={n} style={{ display: 'flex', gap: '1.1rem', alignItems: 'flex-start', background: '#ffffff', border: '1px solid rgba(0,0,0,0.12)', borderRadius: '14px', padding: '1.1rem 1.25rem', boxShadow: '0 2px 10px rgba(0,0,0,0.06)' }}>
               <span style={{ flexShrink: 0, width: '2.4rem', height: '2.4rem', borderRadius: '50%', background: '#f5c400', color: '#000', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.15rem' }}>{n}</span>
