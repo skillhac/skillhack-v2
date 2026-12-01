@@ -61,7 +61,7 @@ export default function WitnessSection() {
             <img
               className="witness-photo"
               src="/images/highlight-image.png"
-              alt="Syam Kumar"
+              alt="Syam Kumar S S"
               loading="lazy"
             />
           </div>

@@ -37,7 +37,7 @@ export default function GallerySection() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/new/skydiving-freefall.jpg"
-          alt="Syam Kumar in freefall on a solo skydive"
+          alt="Syam Kumar S S in freefall on a solo skydive"
           className="gallery-main"
           style={{ objectPosition: 'center 30%' }}
           loading="lazy"
@@ -49,7 +49,7 @@ export default function GallerySection() {
           <img
             key={i}
             src={src}
-            alt="Syam Kumar"
+            alt="Syam Kumar S S"
             className="gallery-item"
             loading="lazy"
           />
@@ -59,7 +59,7 @@ export default function GallerySection() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/gallery-wide-2.png"
-          alt="Syam Kumar"
+          alt="Syam Kumar S S"
           className="gallery-wide"
           loading="lazy"
         />

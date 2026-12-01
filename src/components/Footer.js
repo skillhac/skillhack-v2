@@ -53,7 +53,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <h1 className="footer-huge-text">Syam Kumar</h1>
+      <h1 className="footer-huge-text">Syam Kumar S S</h1>
       <div className="footer-bottom-bar">
         <p className="footer-copy">© 2026 Syam Kumar S S. All rights reserved.</p>
         <a href="/terms" className="footer-terms-link">Terms and Conditions</a>
