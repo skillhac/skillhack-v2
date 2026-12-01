@@ -5769,3 +5769,8 @@ body {
     padding: 7rem 5vw 4rem;
   }
 }
+
+.skydive-hero-title.skydive-hero-title {
+  position: static;
+  margin: 0;
+}
