@@ -43,7 +43,7 @@ export default function GallerySection() {
           loading="lazy"
         />
       </div>
-      <div className="gallery-grid">
+      <div className="gallery-stack">
         {gridImages.map((src, i) => (
           /* eslint-disable-next-line @next/next/no-img-element */
           <img

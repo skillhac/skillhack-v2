@@ -10,7 +10,7 @@ import FeaturedVideo from "@/components/FeaturedVideo";
 
 import GallerySection from "@/components/GallerySection";
 import MissionSection from "@/components/MissionSection";
-import FundCTA from "@/components/FundCTA";
+import AboutSyamSection from "@/components/AboutSyamSection";
 import NewsSection from "@/components/NewsSection";
 import Footer from "@/components/Footer";
 import HomeVision from "@/components/HomeVision";
@@ -28,7 +28,7 @@ export default function HomePage() {
       <FeaturedVideo />
 
       <MissionSection />
-      <FundCTA />
+      <AboutSyamSection />
 
       <NewsSection />
       <div 

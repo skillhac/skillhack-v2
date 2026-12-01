@@ -1,180 +1,47 @@
 export const newsData = [
-  // --- ARTICLES ---
-  {
-    type: "article",
-    title: "Kerala Flood 2019: Syam Kumar, amputee helping out in flood relief collection centre",
-    desc: "English Archives Mathrubhumi",
-    url: "https://englisharchives.mathrubhumi.com/news/good-news/kerala-flood-2019-shyam-kumar-amputee-helping-out-in-flood-relief-collection-centre-thomas-isaac-b7c0c24d",
-    image: "/images/gallery-wide-2.png" // Placeholder or relevant image
-  },
-  {
-    type: "article",
-    title: "Amputee cyclist battles incredible adversities to pursue dreams",
-    desc: "ETV Bharat",
-    url: "https://www.etvbharat.com/english/state/kerala/amputee-cyclist-battles-incredible-adversities-to-pursue-dreams/na20201002222944667",
-    image: "https://imgs.etvbharat.com/etvbharat/prod-images/768-512-9025142-729-9025142-1601646308433.jpg"
-  },
-  {
-    type: "article",
-    title: "Nothing will stop me from climbing Mt Everest",
-    desc: "The New Indian Express",
-    url: "https://www.newindianexpress.com/cities/kochi/2019/Jun/11/nothing-will-stop-me-from-climbing-mt-everest-1988589.html",
-    image: "https://media.newindianexpress.com/TNIE%2Fimport%2F2019%2F6%2F11%2Foriginal%2Feverest.JPG?w=1200&amp;ar=40%3A21&amp;auto=format%2Ccompress&amp;ogImage=true&amp;mode=crop&amp;enlarge=true&amp;overlay=false&amp;overlay_position=bottom&amp;overlay_width=100"
-  },
-  {
-    type: "article",
-    title: "Skydiving solo with a prosthetic leg",
-    desc: "Happiest Health",
-    url: "https://www.happiesthealth.com/testimonials/skydiving-solo-with-a-prosthetic-leg",
-    image: "https://www.happiesthealth.com/wp-content/uploads/2024/10/Soaring-great-heights-with-his-prosthetic-leg-Banner.webp"
-  },
-  {
-    type: "article",
-    title: "The Week Health Summit 2025: Some doctors changed my life - Syam Kumar SS",
-    desc: "The Week",
-    url: "https://www.theweek.in/health/cover/2025/11/28/the-week-health-summit-2025-some-doctors-changed-my-life-syam-kumar-ss.html",
-    image: "https://www.theweek.in/content/dam/week/week/magazine/health/cover/images/2025/11/28/32-Syam-Kumar.jpg"
-  },
-  {
-    type: "article",
-    title: "Sky's the limit",
-    desc: "The New Indian Express",
-    url: "https://www.newindianexpress.com/cities/kochi/2025/Jan/17/skys-the-limit-2",
-    image: "https://media.newindianexpress.com/newindianexpress%2F2025-01-16%2Fqqpa83k1%2FLimit.jpg?w=1200&amp;ar=40%3A21&amp;auto=format%2Ccompress&amp;ogImage=true&amp;mode=crop&amp;enlarge=true&amp;overlay=false&amp;overlay_position=bottom&amp;overlay_width=100"
-  },
-  {
-    type: "article",
-    title: "From suicidal thoughts to solo skydiving: The comeback story India needs to hear",
-    desc: "The Week",
-    url: "https://www.theweek.in/news/health/2025/11/15/the-week-health-summit-2025-from-suicidal-thoughts-to-solo-skydiving-the-comeback-story-india-needs-to-hear.html",
-    image: "https://www.theweek.in/content/dam/week/week/news/health/images/2025/11/15/syam-kumar-health-summit.jpg"
-  },
-  {
-    type: "article",
-    title: "Youngest person to skydive solo with a prosthetic leg - Syamkumar S S",
-    desc: "The Week",
-    url: "https://www.theweek.in/health/cover/2024/07/27/youngest-person-to-skydive-solo-with-a-prosthetic-leg-syamkumar-s-s.html",
-    image: "https://www.theweek.in/content/dam/week/week/magazine/health/cover/images/2024/7/27/26-Syam-Kumar.jpg"
-  },
-  
-  // --- YOUTUBE VIDEOS ---
-  {
-    type: "video",
-    title: "Syam Kumar Featured Video",
-    desc: "YouTube",
-    url: "https://youtu.be/YS-Z-8CzXqc",
-    image: "https://img.youtube.com/vi/YS-Z-8CzXqc/hqdefault.jpg"
-  },
-  {
-    type: "video",
-    title: "Syam Kumar Featured Video",
-    desc: "YouTube",
-    url: "https://youtu.be/WpzuXaZBmdg",
-    image: "https://img.youtube.com/vi/WpzuXaZBmdg/hqdefault.jpg"
-  },
-  {
-    type: "video",
-    title: "Syam Kumar Featured Video",
-    desc: "YouTube",
-    url: "https://youtu.be/6j9BMbotMj8",
-    image: "https://img.youtube.com/vi/6j9BMbotMj8/hqdefault.jpg"
-  },
-  {
-    type: "video",
-    title: "Syam Kumar Featured Video",
-    desc: "YouTube",
-    url: "https://youtu.be/2LKfg3R45No",
-    image: "https://img.youtube.com/vi/2LKfg3R45No/hqdefault.jpg"
-  },
-  {
-    type: "video",
-    title: "Syam Kumar Featured Video",
-    desc: "YouTube",
-    url: "https://youtu.be/h8BwVrEkfB0",
-    image: "https://img.youtube.com/vi/h8BwVrEkfB0/hqdefault.jpg"
-  },
-  {
-    type: "video",
-    title: "Syam Kumar Featured Video",
-    desc: "YouTube",
-    url: "https://youtu.be/LFXZcXAwgds",
-    image: "https://img.youtube.com/vi/LFXZcXAwgds/hqdefault.jpg"
-  },
-  {
-    type: "video",
-    title: "Syam Kumar Featured Video",
-    desc: "YouTube",
-    url: "https://youtu.be/aPSY_si8wnw",
-    image: "https://img.youtube.com/vi/aPSY_si8wnw/hqdefault.jpg"
-  },
-  {
-    type: "video",
-    title: "Syam Kumar Featured Video",
-    desc: "YouTube",
-    url: "https://youtu.be/uYqCRPbK_UU",
-    image: "https://img.youtube.com/vi/uYqCRPbK_UU/hqdefault.jpg"
-  },
-  {
-    type: "video",
-    title: "Syam Kumar Featured Video",
-    desc: "YouTube",
-    url: "https://youtu.be/TDPv6BDBrzQ",
-    image: "https://img.youtube.com/vi/TDPv6BDBrzQ/hqdefault.jpg"
-  },
-  {
-    type: "video",
-    title: "Syam Kumar Featured Video",
-    desc: "YouTube",
-    url: "https://youtu.be/Q1Y-opixwWE",
-    image: "https://img.youtube.com/vi/Q1Y-opixwWE/hqdefault.jpg"
-  },
-  {
-    type: "video",
-    title: "Syam Kumar Featured Video",
-    desc: "YouTube",
-    url: "https://youtu.be/y-0RH8PzlQ8",
-    image: "https://img.youtube.com/vi/y-0RH8PzlQ8/hqdefault.jpg"
-  },
-  {
-    type: "video",
-    title: "Syam Kumar Featured Video",
-    desc: "YouTube",
-    url: "https://youtu.be/lfRD9KrbLS0",
-    image: "https://img.youtube.com/vi/lfRD9KrbLS0/hqdefault.jpg"
-  },
-  {
-    type: "video",
-    title: "Syam Kumar Featured Video",
-    desc: "YouTube",
-    url: "https://youtu.be/UWH0CeWra8A",
-    image: "https://img.youtube.com/vi/UWH0CeWra8A/hqdefault.jpg"
-  },
-  {
-    type: "video",
-    title: "Syam Kumar Featured Video",
-    desc: "YouTube",
-    url: "https://youtu.be/BDnuGTyGunM",
-    image: "https://img.youtube.com/vi/BDnuGTyGunM/hqdefault.jpg"
-  },
-  {
-    type: "video",
-    title: "Syam Kumar Featured Video",
-    desc: "YouTube",
-    url: "https://youtu.be/SQGSVXbdLhI",
-    image: "https://img.youtube.com/vi/SQGSVXbdLhI/hqdefault.jpg"
-  },
-  {
-    type: "video",
-    title: "Syam Kumar Featured Video",
-    desc: "YouTube",
-    url: "https://youtu.be/pOjLj3e8psg",
-    image: "https://img.youtube.com/vi/pOjLj3e8psg/hqdefault.jpg"
-  },
-  {
-    type: "video",
-    title: "Syam Kumar Featured Video",
-    desc: "YouTube",
-    url: "https://youtu.be/2-2pDwsSTzw",
-    image: "https://img.youtube.com/vi/2-2pDwsSTzw/hqdefault.jpg"
-  }
+  // --- ARTICLES (newest first) ---
+  { type: "article", year: 2026, title: "Overcoming disability to become a record breaking adventurer", desc: "Mathrubhumi", url: "https://www.mathrubhumi.com/lifestyle/features/shyam-kumar-inspiring-journey-disability-adventure-g50m5uiz", image: "https://img.mathrubhumi.com/view/acePublic/alias/contentid/1qrd9ofazc4qltg9ofa/0/shyam-kumar-jpg.jpeg?$p=f162f31&f=16%3A9&w=1200&q=1" },
+  { type: "article", year: 2025, title: "Some doctors changed my life", desc: "The Week", url: "https://www.theweek.in/health/cover/2025/11/28/the-week-health-summit-2025-some-doctors-changed-my-life-syam-kumar-ss.html", image: "https://www.theweek.in/content/dam/week/week/magazine/health/cover/images/2025/11/28/32-Syam-Kumar.jpg" },
+  { type: "article", year: 2025, title: "From suicidal thoughts to solo skydiving: the comeback story India needs to hear", desc: "The Week", url: "https://www.theweek.in/news/health/2025/11/15/the-week-health-summit-2025-from-suicidal-thoughts-to-solo-skydiving-the-comeback-story-india-needs-to-hear.html", image: "https://www.theweek.in/content/dam/week/week/news/health/images/2025/11/15/syam-kumar-health-summit.jpg" },
+  { type: "article", year: 2025, title: "The inspirational life of skydiver Syam Kumar", desc: "Vanitha", url: "https://www.vanitha.in/news/justin/2025/09/10/amputee-sky-diver-syam-kumar-inspirational-life-story.html", image: "https://img.vanitha.in/content/dam/vanitha/ml/news/justin/images/2025/9/10/syam-kumar.jpg" },
+  { type: "article", year: 2025, title: "Sky's the limit: the inspiring journey of Syamkumar S S", desc: "Aero Club of India", url: "https://aeroclubofindia.com/news/21", image: "/images/gallery-wide-2.png" },
+  { type: "article", year: 2025, title: "The adventurous life of Shyam Kumar", desc: "Madhyamam", url: "https://www.madhyamam.com/kudumbam/specials/features/adventurous-life-of-shyam-kumar-1433359", image: "https://www.madhyamam.com/h-upload/2025/07/31/2647409-shyam-kumar-diving-31725.gif" },
+  { type: "article", year: 2025, title: "FAI introduces its first para sports discipline: indoor para skydiving", desc: "World Air Sports Federation", url: "https://www.fai.org/news/fai-introduces-first-para-sports-discipline-indoor-para-skydiving", image: "/images/new/skydiving-freefall.jpg" },
+  { type: "article", year: 2025, title: "Sky's the limit", desc: "The New Indian Express", url: "https://www.newindianexpress.com/cities/kochi/2025/Jan/17/skys-the-limit-2", image: "https://media.newindianexpress.com/newindianexpress%2F2025-01-16%2Fqqpa83k1%2FLimit.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100" },
+  { type: "article", year: 2024, title: "This Keralite became the youngest to skydive with a prosthetic leg", desc: "Happiest Health", url: "https://www.happiesthealth.com/testimonials/skydiving-solo-with-a-prosthetic-leg", image: "https://www.happiesthealth.com/wp-content/uploads/2024/10/Soaring-great-heights-with-his-prosthetic-leg-Banner.webp" },
+  { type: "article", year: 2024, title: "Syam Kumar's skydiving record against physical disabilities", desc: "Onmanorama", url: "https://www.onmanorama.com/lifestyle/health/2024/08/01/syam-kumar-sky-diving-record-physical-disabilities.html", image: "https://img.onmanorama.com/content/dam/mm/en/lifestyle/health/images/2024/8/1/syamkumar.jpg" },
+  { type: "article", year: 2024, title: "Youngest person to skydive solo with a prosthetic leg", desc: "The Week", url: "https://www.theweek.in/health/cover/2024/07/27/youngest-person-to-skydive-solo-with-a-prosthetic-leg-syamkumar-s-s.html", image: "https://www.theweek.in/content/dam/week/week/magazine/health/cover/images/2024/7/27/26-Syam-Kumar.jpg" },
+  { type: "article", year: 2024, title: "The story of Shyam Kumar, who survived 16 surgeries by the age of 23", desc: "KIMS Health", url: "https://www.kimshealth.org/testimonial/let-s-watch-the-story-of-shyam-kumar-who-survived-16-surgeries-by-the-age-of-23", image: "/images/gallery-wide-2.png" },
+  { type: "article", year: 2024, title: "Kuttikkoottam newsletter feature", desc: "Pallium India", url: "https://palliumindia.org/2024/04/may-2024", image: "https://palliumindia.org/wp-content/uploads/2024/04/Kuttikkoottam-6.jpg" },
+  { type: "article", year: 2024, title: "Shyam, the superman who flies on one leg", desc: "Madhyamam", url: "https://www.madhyamam.com/lifestyle/men/shyam-is-a-superman-who-flies-on-one-leg-1243346", image: "https://www.madhyamam.com/h-upload/2024/01/04/2154632-untitled-1.gif" },
+  { type: "article", year: 2023, title: "Skydiving from 12,000 ft with a prosthetic leg", desc: "Mathrubhumi", url: "https://www.mathrubhumi.com/news/good-news/shyam-kumar-skydiving-from-12-000-feet-with-artificial-leg-15b98806", image: "https://img.mathrubhumi.com/view/acePublic/alias/contentid/1lvowhem2rd5vbzmkj1/0/shyamkumar.jpeg?$p=f162f31&f=16%3A9&w=1200&q=1" },
+  { type: "article", year: 2022, title: "Flood relief volunteer seeks funds for surgery", desc: "Onmanorama", url: "https://www.onmanorama.com/news/kerala/2022/08/27/man-help-2018-kerala-floods-seek-funds-surgery.html", image: "https://img.onmanorama.com/content/dam/mm/en/lifestyle/health/images/2022/6/29/surgery-c.jpg" },
+  { type: "article", year: 2020, title: "Amputee cyclist battles incredible adversities to pursue dreams", desc: "ETV Bharat", url: "https://www.etvbharat.com/english/state/kerala/amputee-cyclist-battles-incredible-adversities-to-pursue-dreams/na20201002222944667", image: "https://imgs.etvbharat.com/etvbharat/prod-images/768-512-9025142-729-9025142-1601646308433.jpg" },
+  { type: "article", year: 2019, title: "KK Shailaja steps in for Shyam's treatment", desc: "Asianet News", url: "https://www.asianetnews.com/kerala-news/k-k-shailaja-teacher-facebook-post-on-syamkumar-viral-boy-pwc9jt", image: "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-01djdnavd7ce20785x02m8xq5p,imgname-syam-kumar-png.jpg" },
+  { type: "article", year: 2019, title: "Government will take care of Shyamkumar's treatment", desc: "Malayalam Indian Express", url: "https://malayalam.indianexpress.com/kerala-news/government-will-take-care-of-shyamkumars-treatment-says-kk-shailaja-287871/", image: "https://img-cdn.publive.online/fit-in/1200x675/indian-express-malayalam/media/media_files/uploads/2019/08/Shyam-Kumar-Treatment.jpg" },
+  { type: "article", year: 2019, title: "The young man who stood out at the flood relief camp", desc: "Vikatan", url: "https://www.vikatan.com/government-and-politics/kerala-young-man-work-relief-camp-with-his-urine-bag", image: "https://gumlet.vikatan.com/vikatan%2F2019-08%2F1c0d79b7-fcc1-4f67-99b1-cf4cc451439e%2F1.jpg?rect=0%2C32%2C1032%2C542&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100" },
+  { type: "article", year: 2019, title: "Minister Thomas Isaac's post on Shyam goes viral", desc: "Asianet News", url: "https://www.asianetnews.com/kerala-news/minister-t-m-thomas-isaac-facebook-post-on-syamkumar-goes-viral-pw86iw", image: "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-01dj7znjhyvvyk9cgvjgn6f05z,imgname-syam---thomas-issac-jpg.jpg" },
+  { type: "article", year: 2019, title: "Nothing will stop me from climbing Mt Everest", desc: "The New Indian Express", url: "https://www.newindianexpress.com/cities/kochi/2019/Jun/11/nothing-will-stop-me-from-climbing-mt-everest-1988589.html", image: "https://media.newindianexpress.com/TNIE%2Fimport%2F2019%2F6%2F11%2Foriginal%2Feverest.JPG?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100" },
+  { type: "article", year: 2019, title: "Helping out at the flood relief collection centre", desc: "Mathrubhumi", url: "https://englisharchives.mathrubhumi.com/news/good-news/kerala-flood-2019-shyam-kumar-amputee-helping-out-in-flood-relief-collection-centre-thomas-isaac-b7c0c24d", image: "/images/gallery-wide-2.png" },
+  { type: "article", year: 2018, title: "Scaling heights, fighting odds", desc: "The New Indian Express", url: "https://www.newindianexpress.com/cities/thiruvananthapuram/2018/Dec/19/scaling-heights-fighting-odds-1913373.html", image: "/images/gallery-wide-2.png" },
+
+  // --- VIDEOS ---
+  { type: "video", year: 2026, title: "Inspiring skydiver overcomes disability", desc: "Mathrubhumi", url: "https://www.mathrubhumi.com/videos/specials/shyam-thiruvananthapuram-inspiring-skydiver-story-n9v9ekjo", image: "https://img.mathrubhumi.com/view/acePublic/alias/contentid/1qp5g5rrooe8xwi4wtb/0/shyam-jpg-jpeg.jpeg?$p=f162f31&f=16%3A9&w=1200&q=1" },
+  { type: "video", title: "Malayali skydiver with one leg: 2 world records", desc: "YouTube", url: "https://www.youtube.com/watch?v=aDbizqbdB9I", image: "https://img.youtube.com/vi/aDbizqbdB9I/hqdefault.jpg" },
+  { type: "video", title: "My journey through 16 surgeries and depression", desc: "YouTube", url: "https://youtu.be/YS-Z-8CzXqc", image: "https://img.youtube.com/vi/YS-Z-8CzXqc/hqdefault.jpg" },
+  { type: "video", title: "Being the youngest person to skydive solo with a prosthetic leg: my story", desc: "Happiest Health", url: "https://www.happiesthealth.com/videos/general/being-the-youngest-person-to-skydive-solo-with-a-prosthetic-leg-my-story", image: "https://www.happiesthealth.com/wp-content/uploads/2024/10/Soaring-great-heights-with-his-prosthetic-leg-Banner.webp" },
+  { type: "video", title: "Syam Kumar interview on Aback Media", desc: "YouTube", url: "https://youtu.be/WpzuXaZBmdg", image: "https://img.youtube.com/vi/WpzuXaZBmdg/hqdefault.jpg" },
+  { type: "video", title: "The Malayali who flew above adversity", desc: "YouTube", url: "https://youtu.be/6j9BMbotMj8", image: "https://img.youtube.com/vi/6j9BMbotMj8/hqdefault.jpg" },
+  { type: "video", title: "The story of a youngster who flew after 16 surgeries", desc: "YouTube", url: "https://youtu.be/2LKfg3R45No", image: "https://img.youtube.com/vi/2LKfg3R45No/hqdefault.jpg" },
+  { type: "video", title: "Turning pain into gain: Josh Talks Malayalam", desc: "YouTube", url: "https://youtu.be/h8BwVrEkfB0", image: "https://img.youtube.com/vi/h8BwVrEkfB0/hqdefault.jpg" },
+  { type: "video", title: "Target: a jump from 127,000 ft", desc: "YouTube", url: "https://youtu.be/LFXZcXAwgds", image: "https://img.youtube.com/vi/LFXZcXAwgds/hqdefault.jpg" },
+  { type: "video", title: "World's youngest amputee skydiver and paragliding pilot", desc: "YouTube", url: "https://youtu.be/aPSY_si8wnw", image: "https://img.youtube.com/vi/aPSY_si8wnw/hqdefault.jpg" },
+  { type: "video", title: "The toughest climbs in Trivandrum on one leg", desc: "YouTube", url: "https://youtu.be/uYqCRPbK_UU", image: "https://img.youtube.com/vi/uYqCRPbK_UU/hqdefault.jpg" },
+  { type: "video", title: "Cycling motivation: the unsung hero of cycling", desc: "YouTube", url: "https://youtu.be/TDPv6BDBrzQ", image: "https://img.youtube.com/vi/TDPv6BDBrzQ/hqdefault.jpg" },
+  { type: "video", title: "Skydiving with a prosthetic leg: a new face of survival", desc: "YouTube", url: "https://youtu.be/lfRD9KrbLS0", image: "https://img.youtube.com/vi/lfRD9KrbLS0/hqdefault.jpg" },
+  { type: "video", title: "World record in paragliding", desc: "YouTube", url: "https://youtu.be/UWH0CeWra8A", image: "https://img.youtube.com/vi/UWH0CeWra8A/hqdefault.jpg" },
+  { type: "video", title: "World record in paragliding: the news report", desc: "YouTube", url: "https://youtu.be/BDnuGTyGunM", image: "https://img.youtube.com/vi/BDnuGTyGunM/hqdefault.jpg" },
+  { type: "video", title: "A powerhouse of inspiration", desc: "YouTube", url: "https://youtu.be/SQGSVXbdLhI", image: "https://img.youtube.com/vi/SQGSVXbdLhI/hqdefault.jpg" },
+  { type: "video", title: "Battling odds to a paragliding world record", desc: "YouTube", url: "https://youtu.be/pOjLj3e8psg", image: "https://img.youtube.com/vi/pOjLj3e8psg/hqdefault.jpg" },
+  { type: "video", title: "Blacked out in the sky: Amrita News", desc: "YouTube", url: "https://youtu.be/2-2pDwsSTzw", image: "https://img.youtube.com/vi/2-2pDwsSTzw/hqdefault.jpg" }
 ];
