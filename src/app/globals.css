@@ -6193,3 +6193,18 @@ body {
 .social-strip .social-strip-head { white-space: nowrap; }
 .social-strip .social-strip-icons a { min-width: 140px; }
 
+
+/* ---- Menu links: only the label (or logo image) is clickable, not the padding around it ---- */
+.nav-links a, .nav-mobile a { pointer-events: none; }
+.nav-links a .nav-hit, .nav-mobile a .nav-hit, .nav-links a img.nav-hit { pointer-events: auto; cursor: pointer; }
+.nav-mobile a .nav-hit { display: inline-block; }
+.nav-links a .nav-hit { display: inline-block; }
+.nav-logo.nav-logo-mobile { pointer-events: none; }
+.nav-logo-mobile img.nav-hit { pointer-events: auto; }
+
+/* ---- Action pills sit directly BELOW the links bar ---- */
+#navbar .nav-inner-2 { margin-bottom: 0; margin-top: 8px; }
+@media (min-width: 641px) {
+  #navbar:not(.scrolled) .nav-inner-2 { margin-bottom: 0; margin-top: 6px; }
+}
+#navbar.scrolled .nav-inner-2 { margin-top: 0; }

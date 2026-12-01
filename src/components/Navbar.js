@@ -11,11 +11,6 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
 
-  // Navigate on hover (desktop mouse only); touch keeps tap behavior
-  const hoverNav = (href) => (e) => {
-    if (e.pointerType === "mouse") router.push(href);
-  };
-
   useEffect(() => {
     const handleScroll = () => {
       if (navbarRef.current) {
@@ -79,34 +74,14 @@ export default function Navbar() {
 
   return (
     <header id="navbar" ref={navbarRef}>
-      <nav className="nav-inner-2" aria-label="Actions">
-        <Link href="/skydive" className="btn-fund nav2-pill" onPointerEnter={hoverNav("/skydive")}>
-          For Your Fear
-        </Link>
-        <Link href="/speaking" className="btn-fund nav2-pill nav2-center" onPointerEnter={hoverNav("/speaking")}>
-          Book Now
-        </Link>
-        <a
-          href="https://buymeacoffee.com/skillhace"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-fund nav2-pill"
-        >
-          Fuel my dream
-          <span className="fuel-tip" aria-hidden="true">
-            <span className="fuel-tip-title">I want to inspire the world</span>
-            <span className="fuel-tip-line">Told I had a 23% chance of survival, I&apos;m self-funding adaptive gear so any body can fly. Help me get to Munich 2027.</span>
-          </span>
-        </a>
-      </nav>
       <nav className="nav-inner">
-        <Link href="/" className="nav-logo nav-logo-mobile" aria-label="Home"><img src="/images/let-him-fly-logo.png" alt="Let Him Fly" className="nav-logo-badge" /></Link>
+        <Link href="/" className="nav-logo nav-logo-mobile" aria-label="Home"><img src="/images/let-him-fly-logo.png" alt="Let Him Fly" className="nav-logo-badge nav-hit" /></Link>
         <ul className="nav-links">
-          <li><Link href="/learn" onPointerEnter={hoverNav("/learn")}>Learn with me</Link></li>
-          <li><Link href="/journey" onPointerEnter={hoverNav("/journey")}>Journey</Link></li>
-          <li className="nav-logo-item"><Link href="/" className="nav-logo" aria-label="Home" onPointerEnter={hoverNav("/")}><img src="/images/let-him-fly-logo.png" alt="Let Him Fly" className="nav-logo-badge" /></Link></li>
-          <li><Link href={getSectionHref("#gallery")} onPointerEnter={hoverNav(getSectionHref("#gallery"))}>Gallery</Link></li>
-          <li><Link href="/news" onPointerEnter={hoverNav("/news")}>News</Link></li>
+          <li><Link href="/learn"><span className="nav-hit">Learn with me</span></Link></li>
+          <li><Link href="/journey"><span className="nav-hit">Journey</span></Link></li>
+          <li className="nav-logo-item"><Link href="/" className="nav-logo" aria-label="Home"><img src="/images/let-him-fly-logo.png" alt="Let Him Fly" className="nav-logo-badge nav-hit" /></Link></li>
+          <li><Link href={getSectionHref("#gallery")}><span className="nav-hit">Gallery</span></Link></li>
+          <li><Link href="/news"><span className="nav-hit">News</span></Link></li>
         </ul>
         <button
           className="hamburger"
@@ -122,13 +97,33 @@ export default function Navbar() {
       </nav>
       <div className={`nav-mobile${mobileOpen ? " open" : ""}`} id="navMobile">
         <ul>
-          <li><Link href="/learn" onClick={closeMenu}>Learn with me</Link></li>
-          <li><Link href="/journey" onClick={closeMenu}>Journey</Link></li>
-          <li><Link href="/" onClick={closeMenu}>Home</Link></li>
-          <li><Link href={getSectionHref("#gallery")} onClick={closeMenu}>Gallery</Link></li>
-          <li><Link href="/news" onClick={closeMenu}>News</Link></li>
+          <li><Link href="/learn" onClick={closeMenu}><span className="nav-hit">Learn with me</span></Link></li>
+          <li><Link href="/journey" onClick={closeMenu}><span className="nav-hit">Journey</span></Link></li>
+          <li><Link href="/" onClick={closeMenu}><span className="nav-hit">Home</span></Link></li>
+          <li><Link href={getSectionHref("#gallery")} onClick={closeMenu}><span className="nav-hit">Gallery</span></Link></li>
+          <li><Link href="/news" onClick={closeMenu}><span className="nav-hit">News</span></Link></li>
         </ul>
       </div>
+      <nav className="nav-inner-2" aria-label="Actions">
+        <Link href="/skydive" className="btn-fund nav2-pill">
+          For Your Fear
+        </Link>
+        <Link href="/speaking" className="btn-fund nav2-pill nav2-center">
+          Book Now
+        </Link>
+        <a
+          href="https://buymeacoffee.com/skillhace"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-fund nav2-pill"
+        >
+          Fuel my dream
+          <span className="fuel-tip" aria-hidden="true">
+            <span className="fuel-tip-title">I want to inspire the world</span>
+            <span className="fuel-tip-line">Told I had a 23% chance of survival, I&apos;m self-funding adaptive gear so any body can fly. Help me get to Munich 2027.</span>
+          </span>
+        </a>
+      </nav>
     </header>
   );
 }
