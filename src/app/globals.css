@@ -1036,6 +1036,7 @@ img {
   flex-direction: column;
   align-items: flex-start;
   margin-top: auto;
+  transform: translateY(-1.2rem);
 }
 
 .btn-fund-dream-sm {
@@ -1097,6 +1098,7 @@ img {
 .witness-achievement-btn {
   margin-top: auto;
   padding-top: 1.8rem;
+  transform: translateY(-1.2rem);
 }
 
 .btn-read-story {

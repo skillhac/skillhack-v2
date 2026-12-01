@@ -10,7 +10,8 @@ export default function HomeVision() {
       <p className="about-vision-intro" style={{ maxWidth: '760px', margin: '0 auto 2.5rem' }}>
         Why I do this: for everyone living with a chronic illness, and especially for
         those on dialysis who fear kidney transplantation. I live with myelomeningocele,
-        a neurogenic bladder, and life after nephroureterectomy. If a body like mine can
+        a neurogenic bladder, and life after nephroureterectomy. 16 surgeries shaped
+        this body. If a body like mine can
         fly higher than any body ever has, then no diagnosis is a ceiling. That proof
         must reach the whole world. The mission is already underway: the 1st World
         Championships in Munich in March 2027, a wingsuit jump from 41,000 ft, and one
