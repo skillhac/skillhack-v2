@@ -7,6 +7,11 @@ export default function VideoSection() {
 
   const videos = [
     {
+      id: "DKOD5dHU0TY",
+      name: "Dr. Sathish Balan",
+      role: "Senior Consultant Nephrology"
+    },
+    {
       id: "WkTEp1MdOnw",
       name: "Andy Pine",
       role: "Chief Instructor"
