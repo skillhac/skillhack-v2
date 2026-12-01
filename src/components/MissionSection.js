@@ -68,7 +68,7 @@ export default function MissionSection() {
     {
       id: 1,
       title: "Mission 1: The Tom Cruise Cliff Jump & Cinematic Proof of Concept",
-      text: "A custom high-impact prosthetic leg. built from scratch for motocross landings, not walking. Engineered to absorb extreme forces, protect a vulnerable spine, and enable a live cinematic jump in Norway inspired by Mission: Impossible. captured for a documentary with global reach. One jump. Real risk. Real engineering. A blueprint for adaptive action sports worldwide.",
+      text: "A custom high impact prosthetic leg. built from scratch for motocross landings, not walking. Engineered to absorb extreme forces, protect a vulnerable spine, and enable a live cinematic jump in Norway inspired by Mission: Impossible. captured for a documentary with global reach. One jump. Real risk. Real engineering. A blueprint for adaptive action sports worldwide.",
       extraText: "Why this jump: the space mission needs funding, and funding needs the world convinced. So Syam set out to document what a body like his can do. studying the marketing power of a moment the world cannot ignore, then training in motocross to earn it. The cliff jump is that moment: undeniable proof, on film, that the 41,000 ft mission is not a dream. It is a plan.",
       image: "/images/5050c3527da97e010b06dcb26f7995b428db0689.jpeg",
     },
@@ -76,7 +76,7 @@ export default function MissionSection() {
       id: 2,
       title: "Mission 2: Wingsuit Flight at 41,000 ft. Spinal Protection & Survival",
       text: "A wingsuit turns the human body into an aircraft, and an aircraft demands symmetry. Syam flies with one leg and severe scoliosis. the combination the sport calls impossible. His answer is not willpower. It is engineering: a wingsuit prosthetic leg, designed and built with his own team, that he controls by hand in flight, shifting its mass to balance the suit and steer the way a second leg would.",
-      extraText: "At 41,000 ft the air is too thin to breathe and cold enough to kill, so the system around the leg matters as much as the leg itself: a custom thermal life-support suit and redundant oxygen. Three years of preparation. wind tunnel testing in Sweden, progressive jump validation. lead to one aircraft door opening at the edge of the stratosphere. Every test is done in public, for one reason: to convince the world this jump is possible before he ever leaves the aircraft.",
+      extraText: "At 41,000 ft the air is too thin to breathe and cold enough to kill, so the system around the leg matters as much as the leg itself: a custom thermal life support suit and redundant oxygen. Three years of preparation. wind tunnel testing in Sweden, progressive jump validation. lead to one aircraft door opening at the edge of the stratosphere. Every test is done in public, for one reason: to convince the world this jump is possible before he ever leaves the aircraft.",
       points: [
         "How it convinces the world: when a body written off at birth flies where no human body has flown, the argument is over. limits are engineering problems.",
         "What it leaves behind: every system built for this jump becomes a blueprint any adaptive athlete can use.",

@@ -29,7 +29,7 @@ const urbanist = Urbanist({
 });
 
 export const metadata = {
-  title: "Syam Kumar – A Life Above Limits",
+  title: "Syam Kumar: A Life Above Limits",
   description:
     "From 16 surgeries to setting a world record. Support Syam Kumar in becoming the first person to fly a wingsuit from 41,000 ft with a prosthetic leg.",
   icons: {

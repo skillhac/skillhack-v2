@@ -11,7 +11,7 @@ export default function FundPage() {
 
       {/* Top nav */}
       <nav className="top-nav">
-        <Link href="/" className="top-nav-logo">Syam</Link>
+        <Link href="/" className="top-nav-logo" aria-label="Home"><img src="/images/let-him-fly-logo.png" alt="Let Him Fly" style={{ height: "44px", width: "44px", borderRadius: "50%" }} /></Link>
         <Link href="/" className="top-nav-back">← Back to site</Link>
       </nav>
 
@@ -23,8 +23,8 @@ export default function FundPage() {
             Help Syam <span>Reach<br />The Sky</span>
           </h1>
           <p className="fund-subtext">
-            Syam Kumar is building toward a wingsuit jump from 41,000 ft. the edge of
-            space. with a prosthetic leg designed and built by his own team. Your
+            Syam Kumar is building toward a wingsuit jump from 41,000 ft, the edge of
+            space, with a prosthetic leg designed and built by his own team. Your
             support fuels the engineering that gets him there.
           </p>
 

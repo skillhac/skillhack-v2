@@ -4,7 +4,7 @@ export default function AboutVision() {
   const visions = [
     {
       title: "Now. Engineering the Impossible",
-      text: "Developing adaptive systems that don't exist yet, built with his own team: a high-impact prosthetic leg for motocross, a hand-controlled aerodynamic leg for wing suit flight, and a thermal life-support suit for stratospheric free fall. Every piece of technology he builds is designed to be scalable. a blueprint for adaptive athletes worldwide, not just a tool for one jump. The first proof flies in Munich in March 2027, at the 1st World Championships."
+      text: "Developing adaptive systems that don't exist yet, built with his own team: a high impact prosthetic leg for motocross, a hand controlled aerodynamic leg for wing suit flight, and a thermal life support suit for stratospheric free fall. Every piece of technology he builds is designed to be scalable. a blueprint for adaptive athletes worldwide, not just a tool for one jump. The first proof flies in Munich in March 2027, at the 1st World Championships."
     },
     {
       title: "Next. The Path Up",

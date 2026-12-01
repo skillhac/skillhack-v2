@@ -39,10 +39,10 @@ export default function Navbar() {
           <li><Link href="/">Home</Link></li>
           <li><Link href="/about">About</Link></li>
           <li><Link href="/learn">Learn</Link></li>
-          <li><Link href={getSectionHref("#journey")}>Journey</Link></li>
+          <li><Link href="/about#journey">Journey</Link></li>
           <li><Link href={getSectionHref("#mission")}>Mission</Link></li>
           <li><Link href={getSectionHref("#gallery")}>Gallery</Link></li>
-          <li><Link href={getSectionHref("#news")}>News</Link></li>
+          <li><Link href="/news">News</Link></li>
         </ul>
         <a 
           href="https://buymeacoffee.com/skillhace" 
@@ -69,10 +69,10 @@ export default function Navbar() {
           <li><Link href="/" onClick={closeMenu}>Home</Link></li>
           <li><Link href="/about" onClick={closeMenu}>About</Link></li>
           <li><Link href="/learn" onClick={closeMenu}>Learn</Link></li>
-          <li><Link href={getSectionHref("#journey")} onClick={closeMenu}>Journey</Link></li>
+          <li><Link href="/about#journey" onClick={closeMenu}>Journey</Link></li>
           <li><Link href={getSectionHref("#mission")} onClick={closeMenu}>Mission</Link></li>
           <li><Link href={getSectionHref("#gallery")} onClick={closeMenu}>Gallery</Link></li>
-          <li><Link href={getSectionHref("#news")} onClick={closeMenu}>News</Link></li>
+          <li><Link href="/news" onClick={closeMenu}>News</Link></li>
           <li>
             <a 
               href="https://buymeacoffee.com/skillhace" 

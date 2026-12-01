@@ -130,7 +130,7 @@ export default function AboutTimeline() {
   ];
 
   return (
-    <section className="about-timeline-section">
+    <section id="journey" className="about-timeline-section">
       <div className="about-timeline-header">
         <h2 className="about-timeline-main-title text-center">
           This is not a story about disability.
