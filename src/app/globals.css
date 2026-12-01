@@ -5976,3 +5976,25 @@ body {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
+
+/* ---- Action pills: distinct at rest, dramatic separation and growth on scroll ---- */
+.nav-inner-2 {
+  gap: 1rem;
+}
+#navbar.scrolled .nav-inner-2 {
+  gap: 2rem;
+}
+#navbar.scrolled .nav2-pill {
+  transform: scale(1.5);
+}
+@media (max-width: 640px) {
+  .nav-inner-2 {
+    gap: 0.7rem;
+  }
+  #navbar.scrolled .nav-inner-2 {
+    gap: 1rem;
+  }
+  #navbar.scrolled .nav2-pill {
+    transform: scale(1.18);
+  }
+}
