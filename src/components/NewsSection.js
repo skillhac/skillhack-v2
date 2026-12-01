@@ -1,12 +1,6 @@
-import Link from 'next/link';
-import { newsData } from '@/data/newsData';
-import { NewsCard } from '@/components/NewsExplorer';
-import { newsCounts } from '@/data/newsData';
+import NewsExplorer from '@/components/NewsExplorer';
 
 export default function NewsSection() {
-  const c = newsCounts();
-  const newest = newsData.filter((i) => i.year).sort((a, b) => b.year - a.year).slice(0, 4);
-
   return (
     <section id="news" className="news-section">
       <div
@@ -16,18 +10,9 @@ export default function NewsSection() {
         In The News
       </div>
 
-      <p className="news-counter-line text-center" style={{ marginBottom: '3rem' }}>
-        {c.stories} stories. {c.outlets} outlets. {c.from} to {c.to}.
-      </p>
-
-      <div className="news-grid">
-        {newest.map((item, i) => <NewsCard item={item} key={i} />)}
-      </div>
+      <NewsExplorer />
 
       <div className="news-actions text-center mt-12 mb-8 flex gap-4 justify-center">
-        <Link href="/news">
-          <button className="btn-fund">view more</button>
-        </Link>
         <a
           href="https://buymeacoffee.com/skillhace"
           target="_blank"
