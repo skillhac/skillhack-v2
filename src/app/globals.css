@@ -3619,11 +3619,10 @@ img {
 
 .about-timeline-main-title {
   font-family: var(--font-head);
-  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
   font-weight: 800;
-  color: var(--yellow);
-  text-decoration: underline;
-  text-underline-offset: 5px;
+  color: var(--black);
+  letter-spacing: 0.01em;
   margin-bottom: 0.6rem;
   line-height: 1.2;
 }
@@ -3667,10 +3666,23 @@ img {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.about-timeline-card:hover {
+.about-timeline-card:hover,
+.about-timeline-card.card-open {
+  background: #f5c400;
   border-color: #f5c400;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12), 0 0 0 3px rgba(245, 196, 0, 0.35);
-  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16);
+}
+
+.about-timeline-card:hover .timeline-title,
+.about-timeline-card:hover p,
+.about-timeline-card.card-open .timeline-title,
+.about-timeline-card.card-open p {
+  color: #000000;
+}
+
+.about-timeline-card:hover .timeline-num-circle,
+.about-timeline-card.card-open .timeline-num-circle {
+  border: 3px solid #000000;
 }
 
 .about-timeline-card.right-aligned .timeline-num-container {
@@ -5239,4 +5251,70 @@ body {
 }
 .footer-terms-link:hover {
   color: #000;
+}
+
+/* Roadmap step cards */
+.roadmap-step-card {
+  cursor: pointer;
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.roadmap-step-card:hover,
+.roadmap-step-card.step-open {
+  background: #f5c400;
+  border-color: #f5c400;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.16);
+}
+
+.roadmap-step-card .roadmap-step-num {
+  flex-shrink: 0;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: #f5c400;
+  color: #000000;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  border: 2px solid transparent;
+  box-sizing: border-box;
+}
+
+.roadmap-step-card:hover .roadmap-step-num,
+.roadmap-step-card.step-open .roadmap-step-num {
+  border-color: #000000;
+}
+
+.roadmap-step-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #000000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.roadmap-step-card .roadmap-step-hint {
+  font-size: 0.78rem;
+  color: rgba(0, 0, 0, 0.45);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.roadmap-step-card .roadmap-step-detail {
+  margin: 0.55rem 0 0;
+  color: #000000;
+  line-height: 1.55;
+  text-align: left;
 }

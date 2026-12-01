@@ -25,14 +25,14 @@ export default function RoadmapSection() {
             ["8", "41,000 ft", "What the flight demands: oxygen on the climb, pure oxygen before exit, bailout oxygen in freefall, thermal protection against the stratospheric cold, and validation jumps higher each time, every test in public. Then the jump: a wingsuit flight from the edge of the stratosphere. Documented, measured, undeniable."],
           ].map(([n, t, d]) => (
             <div key={n}
+              className={`roadmap-step-card${openStep === n ? " step-open" : ""}`}
               onMouseEnter={() => setOpenStep(n)}
               onMouseLeave={() => setOpenStep(null)}
-              onClick={() => setOpenStep(openStep === n ? null : n)}
-              style={{ cursor: 'pointer', display: 'flex', gap: '1.1rem', alignItems: 'flex-start', background: '#ffffff', border: openStep === n ? '1px solid #f5c400' : '1px solid rgba(0,0,0,0.12)', borderRadius: '14px', padding: '1.1rem 1.25rem', boxShadow: openStep === n ? '0 6px 22px rgba(0,0,0,0.12)' : '0 2px 10px rgba(0,0,0,0.06)', transition: 'box-shadow 0.2s ease, border 0.2s ease' }}>
-              <span style={{ flexShrink: 0, width: '2.4rem', height: '2.4rem', borderRadius: '50%', background: '#f5c400', color: '#000', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.15rem' }}>{n}</span>
+              onClick={() => setOpenStep(openStep === n ? null : n)}>
+              <span className="roadmap-step-num">{n}</span>
               <div style={{ flex: 1 }}>
-                <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#000', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>{t}<span style={{ fontSize: '0.78rem', color: 'rgba(0,0,0,0.45)', fontWeight: 400, whiteSpace: 'nowrap' }}>{openStep === n ? 'tap to close' : 'hover or tap'}</span></h3>
-                {openStep === n && <p style={{ margin: '0.55rem 0 0', color: 'rgba(0,0,0,0.78)', lineHeight: 1.55, textAlign: 'left' }}>{d}</p>}
+                <h3>{t}<span className="roadmap-step-hint">{openStep === n ? 'tap to close' : 'hover or tap'}</span></h3>
+                {openStep === n && <p className="roadmap-step-detail">{d}</p>}
               </div>
             </div>
           ))}
