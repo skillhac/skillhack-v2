@@ -6208,3 +6208,25 @@ body {
   #navbar:not(.scrolled) .nav-inner-2 { margin-bottom: 0; margin-top: 6px; }
 }
 #navbar.scrolled .nav-inner-2 { margin-top: 0; }
+
+/* Booking forms: background submit, failure message with fallbacks */
+.skydive-submit[disabled] { opacity: 0.7; cursor: wait; }
+.skydive-error {
+  grid-column: 1 / -1;
+  background: var(--dark);
+  border: 2px solid #ff6b6b;
+  border-radius: var(--radius-card-lg);
+  padding: 1.2rem 1.4rem;
+  color: var(--off-white);
+  line-height: 1.6;
+}
+.skydive-error p { margin: 0 0 0.6rem; }
+.skydive-error-links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 0.4rem 0 0 !important; }
+.skydive-error-links a {
+  background: var(--yellow);
+  color: #000;
+  font-weight: 700;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  text-decoration: none;
+}

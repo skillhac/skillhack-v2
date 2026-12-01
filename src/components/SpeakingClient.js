@@ -1,10 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { submitForm, fallbackLinks } from "@/lib/submitForm";
 import Footer from "@/components/Footer";
+
+const SUBJECT = "Speaking booking inquiry";
 
 export default function SpeakingClient() {
   const [booked, setBooked] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(null);
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    if (sending) return;
+    const form = e.currentTarget;
+    setSending(true);
+    setFailed(null);
+    const { ok } = await submitForm(form, SUBJECT);
+    setSending(false);
+    if (ok) {
+      setBooked(true);
+      try { window.scrollTo({ top: document.getElementById("book")?.offsetTop - 80 || 0, behavior: "smooth" }); } catch {}
+    } else {
+      setFailed(fallbackLinks(SUBJECT, form));
+    }
+  };
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -57,6 +78,7 @@ export default function SpeakingClient() {
                 className="skydive-form"
                 action="https://formsubmit.co/skillhac@gmail.com"
                 method="POST"
+                onSubmit={onSubmit}
               >
                 <input type="hidden" name="_subject" value="Speaking booking inquiry" />
                 <input type="hidden" name="_captcha" value="false" />
@@ -98,9 +120,19 @@ export default function SpeakingClient() {
                   <textarea name="message" rows="4" placeholder="Tell me about your event"></textarea>
                 </label>
 
-                <button type="submit" className="btn-fund skydive-submit">
-                  Book Now
+                <button type="submit" className="btn-fund skydive-submit" disabled={sending}>
+                  {sending ? "Sending..." : "Book Now"}
                 </button>
+
+                {failed && (
+                  <div className="skydive-error" role="alert">
+                    <p><strong>Sorry, your message did not go through.</strong> Nothing you typed is lost. Please try Book Now again, or reach me directly:</p>
+                    <p className="skydive-error-links">
+                      <a href={failed.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp +91 79074 24988</a>
+                      <a href={failed.mailto}>Email skillhac@gmail.com</a>
+                    </p>
+                  </div>
+                )}
               </form>
             )}
           </div>

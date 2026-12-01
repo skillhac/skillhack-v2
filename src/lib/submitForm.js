@@ -1,0 +1,41 @@
+// Sends a booking form to FormSubmit in the background so the visitor stays on the site.
+// Resolves { ok: true } on success, { ok: false } on any failure (network, timeout, server error).
+export const CONTACT_EMAIL = "skillhac@gmail.com";
+export const CONTACT_WHATSAPP = "917907424988";
+
+export async function submitForm(formEl, subject) {
+  const data = {};
+  new FormData(formEl).forEach((v, k) => { data[k] = typeof v === "string" ? v : ""; });
+  data._subject = subject;
+  data._captcha = "false";
+  data._template = "table";
+  if (data._honey) return { ok: true }; // bot filled the hidden field: pretend success, send nothing
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(data),
+      signal: ctrl.signal,
+    });
+    if (!res.ok) return { ok: false };
+    const json = await res.json().catch(() => null);
+    const success = json && (json.success === true || json.success === "true");
+    return { ok: !!success };
+  } catch {
+    return { ok: false };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export function fallbackLinks(subject, formEl) {
+  const get = (n) => (formEl && formEl.elements[n] ? String(formEl.elements[n].value || "").trim() : "");
+  const lines = [subject, get("name") && `Name: ${get("name")}`, get("email") && `Email: ${get("email")}`, get("phone") && `Phone: ${get("phone")}`, get("message") && `Message: ${get("message")}`].filter(Boolean);
+  const text = encodeURIComponent(lines.join("\n"));
+  return {
+    whatsapp: `https://wa.me/${CONTACT_WHATSAPP}?text=${text}`,
+    mailto: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${text}`,
+  };
+}
