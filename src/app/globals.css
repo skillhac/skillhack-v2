@@ -4794,6 +4794,7 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 1.2rem;
   text-align: left;
+  align-items: start;
 }
 .ladder-card {
   border: 1px solid rgba(0,0,0,0.14);
