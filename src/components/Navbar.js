@@ -40,7 +40,6 @@ export default function Navbar() {
           <li><Link href="/about">About</Link></li>
           <li><Link href="/learn">Learn</Link></li>
           <li><Link href="/about#journey">Journey</Link></li>
-          <li><Link href={getSectionHref("#mission")}>Mission</Link></li>
           <li><Link href={getSectionHref("#gallery")}>Gallery</Link></li>
           <li><Link href="/news">News</Link></li>
         </ul>
@@ -70,7 +69,6 @@ export default function Navbar() {
           <li><Link href="/about" onClick={closeMenu}>About</Link></li>
           <li><Link href="/learn" onClick={closeMenu}>Learn</Link></li>
           <li><Link href="/about#journey" onClick={closeMenu}>Journey</Link></li>
-          <li><Link href={getSectionHref("#mission")} onClick={closeMenu}>Mission</Link></li>
           <li><Link href={getSectionHref("#gallery")} onClick={closeMenu}>Gallery</Link></li>
           <li><Link href="/news" onClick={closeMenu}>News</Link></li>
           <li>

@@ -9,7 +9,6 @@ import FeaturedVideo from "@/components/FeaturedVideo";
 
 
 import GallerySection from "@/components/GallerySection";
-import MissionSection from "@/components/MissionSection";
 import AboutSyamSection from "@/components/AboutSyamSection";
 import NewsSection from "@/components/NewsSection";
 import Footer from "@/components/Footer";
@@ -27,7 +26,6 @@ export default function HomePage() {
       <VideoSection />
       <FeaturedVideo />
 
-      <MissionSection />
       <AboutSyamSection />
 
       <NewsSection />
