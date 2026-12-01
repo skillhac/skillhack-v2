@@ -4,6 +4,7 @@ import { useState } from "react";
 
 export default function VideoSection() {
   const [activeVideo, setActiveVideo] = useState(null);
+  const [openCard, setOpenCard] = useState(null);
 
   const videos = [
     {
@@ -12,19 +13,19 @@ export default function VideoSection() {
       role: "Senior Consultant Nephrology"
     },
     {
+      id: "9JXt6NK0rZA",
+      name: "Havish",
+      role: "Wind Tunnel Instructor"
+    },
+    {
       id: "WkTEp1MdOnw",
       name: "Andy Pine",
       role: "Chief Instructor"
     },
     {
       id: "pV9OerNwpdk",
-      name: "Jonneke Van Dooren",
+      name: "Jonneke van Dooran",
       role: "AFF Instructor"
-    },
-    {
-      id: "9JXt6NK0rZA",
-      name: "Havish",
-      role: "Wind Tunnel Instructor"
     }
   ];
 
@@ -53,37 +54,52 @@ export default function VideoSection() {
           <p className="video-intro-text">
             The doctors and instructors who have seen this journey up close, in their own words.
           </p>
-          <div className="video-grid">
-            {videos.map((video, index) => (
-              <div
-                key={index}
-                className="video-card"
-                tabIndex={0}
-                aria-label="Play video"
-                onClick={() => openModal(video.id)}
-                onKeyDown={(e) => handleKeyDown(e, video.id)}
-              >
-                <div 
-                  className="video-thumb-v2" 
-                  style={{
-                    backgroundImage: `url(https://img.youtube.com/vi/${video.id}/maxresdefault.jpg)`,
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center',
-                    border: 'none'
-                  }}
-                >
-                  <div className="play-icon-v2">
-                    <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.4))' }}>
-                      <path d="M8 5V19L19 12L8 5Z" />
-                    </svg>
-                  </div>
-                </div>
-                <p className="video-caption-v2">
-                  {video.name}<br />
-                  <span style={{ fontSize: '0.85em', opacity: 0.75 }}>{video.role}</span>
-                </p>
+          <div className="video-layout">
+            <div className="witness-center video-motif">
+              <div className="kerala-map-container">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="kerala-map-img" src="/images/vector.png" alt="Kerala state outline map" />
               </div>
-            ))}
+              <div className="witness-photo-container">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="witness-photo" src="/images/highlight-image.png" alt="Syam Kumar" loading="lazy" />
+              </div>
+            </div>
+            <div className="video-grid">
+              {videos.map((video, index) => (
+                <div
+                  key={index}
+                  className={`video-card${openCard === video.id ? " video-card-open" : ""}`}
+                  tabIndex={0}
+                  aria-label={`Play video: ${video.name}, ${video.role}`}
+                  onMouseEnter={() => setOpenCard(video.id)}
+                  onMouseLeave={() => setOpenCard(null)}
+                  onClick={() => (openCard === video.id ? openModal(video.id) : setOpenCard(video.id))}
+                  onKeyDown={(e) => handleKeyDown(e, video.id)}
+                >
+                  <div
+                    className="video-thumb-v2"
+                    style={{
+                      backgroundImage: `url(https://img.youtube.com/vi/${video.id}/maxresdefault.jpg)`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
+                      border: 'none'
+                    }}
+                  >
+                    <div className="play-icon-v2">
+                      <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.4))' }}>
+                        <path d="M8 5V19L19 12L8 5Z" />
+                      </svg>
+                    </div>
+                  </div>
+                  <p className="video-caption-v2">
+                    {video.name}<br />
+                    <span className="video-role">{video.role}</span>
+                    <span className="video-hint">{openCard === video.id ? "tap to play" : "hover or tap"}</span>
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

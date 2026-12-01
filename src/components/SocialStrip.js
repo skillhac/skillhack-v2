@@ -98,7 +98,7 @@ export default function SocialStrip() {
   return (
     <div
       ref={stripRef}
-      className={`social-strip${open ? " open" : ""}${dragging ? " dragging" : ""}${pos ? " free" : ""}${dropUp ? " drop-up" : ""}`}
+      className={`social-strip${open ? " open" : ""}${dragging ? " dragging" : ""}${pos ? " free" : ""}${!pos || dropUp ? " drop-up" : ""}`}
       style={style}
       aria-label="Social links"
     >
