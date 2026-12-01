@@ -23,8 +23,8 @@ export default function FundPage() {
             Help Syam <span>Reach<br />The Sky</span>
           </h1>
           <p className="fund-subtext">
-            Syam Kumar is building toward a wingsuit jump from 41,000 ft - the edge of
-            space - with a prosthetic leg designed and built by his own team. Your
+            Syam Kumar is building toward a wingsuit jump from 41,000 ft. the edge of
+            space. with a prosthetic leg designed and built by his own team. Your
             support fuels the engineering that gets him there.
           </p>
 

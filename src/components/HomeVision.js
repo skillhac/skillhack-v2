@@ -14,7 +14,7 @@ export default function HomeVision() {
     },
     {
       number: 3,
-      text: "Climb the ladder: a B-license skydiver today, with C and D ahead - every rating, every tunnel hour, every test jump a step closer to the stratosphere",
+      text: "Climb the ladder: a B license skydiver today, with C and D ahead. Every rating, every tunnel hour, every test jump is a step closer to the stratosphere",
     },
   ];
 
@@ -23,10 +23,13 @@ export default function HomeVision() {
       <h2 className="hero-handwritten home-vision-title">My Vision</h2>
 
       <p className="about-vision-intro" style={{ maxWidth: '760px', margin: '0 auto 2.5rem' }}>
-        A body the world calls limited, flying higher than any body ever has. That is
-        the proof my life is building toward - and the mission is already underway:
-        the 1st World Championships in Munich in March 2027, a wingsuit jump from
-        41,000 ft, and one day, space. Every jump develops the technology that comes after.
+        Why I do this: for everyone living with a chronic illness, and especially for
+        those on dialysis who fear kidney transplantation. I live with myelomeningocele,
+        a neurogenic bladder, and life after nephroureterectomy. If a body like mine can
+        fly higher than any body ever has, then no diagnosis is a ceiling. That proof
+        must reach the whole world. The mission is already underway: the 1st World
+        Championships in Munich in March 2027, a wingsuit jump from 41,000 ft, and one
+        day, space.
       </p>
 
       <div className="home-vision-grid">
