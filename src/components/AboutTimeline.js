@@ -29,7 +29,10 @@ export default function AboutTimeline() {
             function and protect his kidneys. At eight years old, the severely
             underdeveloped right leg was surgically amputated to improve mobility.
           </p>
-          <p>Survival was achieved early. Certainty never was.</p>
+          <p>
+            Sixteen major surgeries would follow across his childhood and youth. Survival
+            was achieved early. Certainty never was.
+          </p>
         </>
       ),
       isRight: false,
@@ -56,6 +59,10 @@ export default function AboutTimeline() {
             In 2019, during the Save Alappad protest, he rode roughly 230 kilometers in 12
             hours, despite internal bleeding caused by catheter trauma.
           </p>
+          <p>
+            Calisthenics and Kalaripayattu followed, building a level of strength and
+            balance that most athletes never reach.
+          </p>
           <p>Movement had stopped being therapy.</p>
           <p>It had become defiance.</p>
         </>
@@ -77,20 +84,20 @@ export default function AboutTimeline() {
             across Kerala. The ride ended in Kannur, where his body collapsed into full
             kidney failure.
           </p>
-          <p>Dialysis began in 2021.</p>
+          <p>Dialysis began in 2021, and he spent three years on hemodialysis.</p>
           <p>
-            A year later came his sixteenth major surgery, a kidney transplant with his
-            mother as donor. The procedure succeeded, introducing lifelong
+            On 30 September 2022 came his sixteenth major surgery, a kidney transplant
+            with his mother as donor. The procedure succeeded, introducing lifelong
             immunosuppression but restoring the possibility of movement.
           </p>
           <p>He used it immediately.</p>
           <p>
             In 2023 he trained in a wind tunnel in Hyderabad before completing a solo
-            skydive from 13,000 feet in Thailand. The feat earned recognition from the
+            skydive from 13,000 ft in Thailand. The feat earned recognition from the
             International Book of Records, including youngest solo amputee skydiver from
             13,000 ft and youngest paragliding pilot with a prosthetic leg.
           </p>
-          <p>By 2024 he developed a one-leg freefall method, skydiving without a prosthetic.</p>
+          <p>By 2024 he developed a one leg freefall method, skydiving without a prosthetic.</p>
           <p>The sky was no longer a boundary.</p>
           <p>It was reclamation.</p>
         </>
@@ -99,26 +106,80 @@ export default function AboutTimeline() {
     },
     {
       num: 4,
-      title: "What the Future Holds",
+      title: "Where He Stands Today",
       text: (
         <>
           <p>
-            Today, Syam has completed 100+ skydives and holds a B-license as a skydiver,
-            but the numbers are not the mission.
+            Today, Syam has completed 100+ skydives and holds a USPA B license, with C
+            and D licenses next. Wind tunnel training, canopy work and canopy spiraling
+            jumps fill his calendar, because every rating brings the bigger mission
+            closer.
           </p>
           <p>
-            His work is shifting toward adaptive performance engineering, designing new
-            ways for the human body to operate beyond conventional limits.
+            He is certified medically fit for high altitude skydiving, and he was the
+            only Asian athlete selected for the 2026 International Indoor Para Skydiving
+            World Series in France. He has stood on the TEDx stage, and 65.9K people
+            follow the journey on Instagram.
           </p>
           <p>
-            Current projects include developing techniques for one-leg wingsuit flight and
-            designing an adaptive motocross impact leg capable of handling extreme
-            terrain and high-impact landings.
+            In his workshop, the mission becomes hardware. His own team is building a
+            wingsuit prosthetic leg, engineered for flight rather than walking, and it
+            completes in January. A motocross impact leg is in development beside it.
           </p>
           <p>
-            Alongside this work, he is documenting the journey through filmmaking while
-            exploring collaborations with aerospace and performance engineering
-            communities.
+            Why he does it: for everyone living with a chronic illness, and especially
+            for those on dialysis who fear transplantation. If a body like his can fly
+            higher than any body ever has, then no diagnosis is a ceiling.
+          </p>
+        </>
+      ),
+      isRight: true,
+    },
+    {
+      num: 5,
+      title: "The Next Summits",
+      text: (
+        <>
+          <p>
+            First, Munich. In March 2027 he competes at the 1st World Championships of
+            Para Skydiving, carrying the mission onto the sport&apos;s biggest stage.
+          </p>
+          <p>
+            Then the jump the whole mission points toward: a wingsuit flight from
+            41,000 ft, the edge of the stratosphere. The path there is engineering, not
+            willpower. Wind tunnel research and development with Squirrel, who already
+            support the mission. A planned tie up with Ontario Tech ACE, Canada&apos;s
+            climatic aerodynamic wind tunnel, where wingsuit world record research
+            happens. A thermal life support suit and redundant oxygen. Progressive jump
+            validation, every test done in public.
+          </p>
+          <p>
+            Along the way, a cinematic cliff jump in Norway on the motocross impact leg
+            will put the proof on film: undeniable evidence that a body like his can go
+            where the sport said no body could.
+          </p>
+          <p>
+            Every system built for these jumps becomes a blueprint any adaptive athlete
+            can use.
+          </p>
+        </>
+      ),
+      isRight: false,
+    },
+    {
+      num: 6,
+      title: "The Fourth Human",
+      text: (
+        <>
+          <p>And then, space.</p>
+          <p>
+            More than 700 people have been to space. Only three have jumped from the
+            edge of it. Syam intends to become the fourth, and the first with a body
+            like his.
+          </p>
+          <p>
+            When a person like him jumps from the edge of space, the data itself becomes
+            research that helps everyone who comes after.
           </p>
           <p>What began as a fight for survival has evolved into something larger.</p>
           <p>Not a story about overcoming disability.</p>
@@ -190,9 +251,9 @@ export default function AboutTimeline() {
         ))}
 
         <div className="timeline-cta-container">
-          <Link href="/fund" className="btn-fund timeline-cta-btn">
+          <a href="https://buymeacoffee.com/skillhace" target="_blank" rel="noopener noreferrer" className="btn-fund timeline-cta-btn">
             Be Part of What Comes Next
-          </Link>
+          </a>
         </div>
       </div>
     </section>

@@ -8,6 +8,9 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  async redirects() {
+    return [{ source: '/fund', destination: 'https://buymeacoffee.com/skillhace', permanent: false }];
+  },
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }];
   },
