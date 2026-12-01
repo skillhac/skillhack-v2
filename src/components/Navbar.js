@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 
 export default function Navbar() {
@@ -9,6 +9,12 @@ export default function Navbar() {
   const navbarRef = useRef(null);
   const hamburgerRef = useRef(null);
   const pathname = usePathname();
+  const router = useRouter();
+
+  // Navigate on hover (desktop mouse only); touch keeps tap behavior
+  const hoverNav = (href) => (e) => {
+    if (e.pointerType === "mouse") router.push(href);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -36,11 +42,11 @@ export default function Navbar() {
       <nav className="nav-inner">
         <Link href="/" className="nav-logo" aria-label="Home"><img src="/images/let-him-fly-logo.png" alt="Let Him Fly" className="nav-logo-badge" /></Link>
         <ul className="nav-links">
-          <li><Link href="/">Home</Link></li>
-          <li><Link href="/learn">Learn</Link></li>
-          <li><Link href="/journey">Journey</Link></li>
-          <li><Link href={getSectionHref("#gallery")}>Gallery</Link></li>
-          <li><Link href="/news">News</Link></li>
+          <li><Link href="/" onPointerEnter={hoverNav("/")}>Home</Link></li>
+          <li><Link href="/learn" onPointerEnter={hoverNav("/learn")}>Learn</Link></li>
+          <li><Link href="/journey" onPointerEnter={hoverNav("/journey")}>Journey</Link></li>
+          <li><Link href={getSectionHref("#gallery")} onPointerEnter={hoverNav(getSectionHref("#gallery"))}>Gallery</Link></li>
+          <li><Link href="/news" onPointerEnter={hoverNav("/news")}>News</Link></li>
         </ul>
         <a 
           href="https://buymeacoffee.com/skillhace" 
