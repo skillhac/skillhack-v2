@@ -6183,3 +6183,16 @@ body {
 
 .social-strip-icons { left: auto; right: 0; transform-origin: bottom right; }
 .social-strip.align-left .social-strip-icons { left: 0; right: auto; }
+
+/* Social panel: single horizontal row, icon with small count beneath */
+.social-strip .social-strip-icons { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 2px; min-width: 0; width: max-content; max-width: calc(100vw - 20px); }
+.social-strip .social-strip-head { flex: 0 0 100%; white-space: nowrap; text-align: center; padding: 2px 8px 4px; }
+.social-strip .social-strip-icons a { flex-direction: column; justify-content: flex-start; align-items: center; gap: 4px; width: 46px; min-height: 52px; padding: 8px 0 4px; }
+.social-strip .social-strip-icons a svg { width: 24px; height: 24px; flex: 0 0 24px; }
+.social-strip .ss-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; flex: none; }
+.social-strip .ss-count { font-size: 0.68rem; line-height: 1; }
+@media (max-width: 768px) {
+  .social-strip .social-strip-icons { min-width: 0; }
+  .social-strip .social-strip-icons a { width: 44px; }
+  .social-strip .social-strip-icons a svg { width: 24px; height: 24px; }
+}
