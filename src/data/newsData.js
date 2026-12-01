@@ -27,23 +27,23 @@ export const newsData = [
 
   // --- VIDEOS ---
   { type: "video", year: 2026, title: "Inspiring skydiver overcomes disability", desc: "Mathrubhumi", url: "https://www.mathrubhumi.com/videos/specials/shyam-thiruvananthapuram-inspiring-skydiver-story-n9v9ekjo", image: "https://img.mathrubhumi.com/view/acePublic/alias/contentid/1qp5g5rrooe8xwi4wtb/0/shyam-jpg-jpeg.jpeg?$p=f162f31&f=16%3A9&w=1200&q=1" },
-  { type: "video", title: "Malayali skydiver with one leg: 2 world records", desc: "YouTube", url: "https://www.youtube.com/watch?v=aDbizqbdB9I", image: "https://img.youtube.com/vi/aDbizqbdB9I/hqdefault.jpg" },
-  { type: "video", title: "My journey through 16 surgeries and depression", desc: "YouTube", url: "https://youtu.be/YS-Z-8CzXqc", image: "https://img.youtube.com/vi/YS-Z-8CzXqc/hqdefault.jpg" },
-  { type: "video", title: "Being the youngest person to skydive solo with a prosthetic leg: my story", desc: "Happiest Health", url: "https://www.happiesthealth.com/videos/general/being-the-youngest-person-to-skydive-solo-with-a-prosthetic-leg-my-story", image: "https://www.happiesthealth.com/wp-content/uploads/2024/10/Soaring-great-heights-with-his-prosthetic-leg-Banner.webp" },
-  { type: "video", title: "Syam Kumar interview on Aback Media", desc: "YouTube", url: "https://youtu.be/WpzuXaZBmdg", image: "https://img.youtube.com/vi/WpzuXaZBmdg/hqdefault.jpg" },
-  { type: "video", title: "The Malayali who flew above adversity", desc: "YouTube", url: "https://youtu.be/6j9BMbotMj8", image: "https://img.youtube.com/vi/6j9BMbotMj8/hqdefault.jpg" },
-  { type: "video", title: "The story of a youngster who flew after 16 surgeries", desc: "YouTube", url: "https://youtu.be/2LKfg3R45No", image: "https://img.youtube.com/vi/2LKfg3R45No/hqdefault.jpg" },
-  { type: "video", title: "Turning pain into gain: Josh Talks Malayalam", desc: "YouTube", url: "https://youtu.be/h8BwVrEkfB0", image: "https://img.youtube.com/vi/h8BwVrEkfB0/hqdefault.jpg" },
-  { type: "video", title: "Target: a jump from 127,000 ft", desc: "YouTube", url: "https://youtu.be/LFXZcXAwgds", image: "https://img.youtube.com/vi/LFXZcXAwgds/hqdefault.jpg" },
-  { type: "video", title: "World's youngest amputee skydiver and paragliding pilot", desc: "YouTube", url: "https://youtu.be/aPSY_si8wnw", image: "https://img.youtube.com/vi/aPSY_si8wnw/hqdefault.jpg" },
-  { type: "video", title: "The toughest climbs in Trivandrum on one leg", desc: "YouTube", url: "https://youtu.be/uYqCRPbK_UU", image: "https://img.youtube.com/vi/uYqCRPbK_UU/hqdefault.jpg" },
-  { type: "video", title: "Cycling motivation: the unsung hero of cycling", desc: "YouTube", url: "https://youtu.be/TDPv6BDBrzQ", image: "https://img.youtube.com/vi/TDPv6BDBrzQ/hqdefault.jpg" },
-  { type: "video", title: "Skydiving with a prosthetic leg: a new face of survival", desc: "YouTube", url: "https://youtu.be/lfRD9KrbLS0", image: "https://img.youtube.com/vi/lfRD9KrbLS0/hqdefault.jpg" },
-  { type: "video", title: "World record in paragliding", desc: "YouTube", url: "https://youtu.be/UWH0CeWra8A", image: "https://img.youtube.com/vi/UWH0CeWra8A/hqdefault.jpg" },
-  { type: "video", title: "World record in paragliding: the news report", desc: "YouTube", url: "https://youtu.be/BDnuGTyGunM", image: "https://img.youtube.com/vi/BDnuGTyGunM/hqdefault.jpg" },
-  { type: "video", title: "A powerhouse of inspiration", desc: "YouTube", url: "https://youtu.be/SQGSVXbdLhI", image: "https://img.youtube.com/vi/SQGSVXbdLhI/hqdefault.jpg" },
-  { type: "video", title: "Battling odds to a paragliding world record", desc: "YouTube", url: "https://youtu.be/pOjLj3e8psg", image: "https://img.youtube.com/vi/pOjLj3e8psg/hqdefault.jpg" },
-  { type: "video", title: "Blacked out in the sky: Amrita News", desc: "YouTube", url: "https://youtu.be/2-2pDwsSTzw", image: "https://img.youtube.com/vi/2-2pDwsSTzw/hqdefault.jpg" }
+  { type: "video", year: 2026, title: "Malayali skydiver with one leg: 2 world records", desc: "YouTube", url: "https://www.youtube.com/watch?v=aDbizqbdB9I", image: "https://img.youtube.com/vi/aDbizqbdB9I/hqdefault.jpg" },
+  { type: "video", year: 2025, title: "My journey through 16 surgeries and depression", desc: "YouTube", url: "https://youtu.be/YS-Z-8CzXqc", image: "https://img.youtube.com/vi/YS-Z-8CzXqc/hqdefault.jpg" },
+  { type: "video", year: 2024, title: "Being the youngest person to skydive solo with a prosthetic leg: my story", desc: "Happiest Health", url: "https://www.happiesthealth.com/videos/general/being-the-youngest-person-to-skydive-solo-with-a-prosthetic-leg-my-story", image: "https://www.happiesthealth.com/wp-content/uploads/2024/10/Soaring-great-heights-with-his-prosthetic-leg-Banner.webp" },
+  { type: "video", year: 2024, title: "Syam Kumar interview on Aback Media", desc: "YouTube", url: "https://youtu.be/WpzuXaZBmdg", image: "https://img.youtube.com/vi/WpzuXaZBmdg/hqdefault.jpg" },
+  { type: "video", year: 2024, title: "The Malayali who flew above adversity", desc: "YouTube", url: "https://youtu.be/6j9BMbotMj8", image: "https://img.youtube.com/vi/6j9BMbotMj8/hqdefault.jpg" },
+  { type: "video", year: 2025, title: "The story of a youngster who flew after 16 surgeries", desc: "YouTube", url: "https://youtu.be/2LKfg3R45No", image: "https://img.youtube.com/vi/2LKfg3R45No/hqdefault.jpg" },
+  { type: "video", year: 2024, title: "Turning pain into gain: Josh Talks Malayalam", desc: "YouTube", url: "https://youtu.be/h8BwVrEkfB0", image: "https://img.youtube.com/vi/h8BwVrEkfB0/hqdefault.jpg" },
+  { type: "video", year: 2024, title: "Target: a jump from 127,000 ft", desc: "YouTube", url: "https://youtu.be/LFXZcXAwgds", image: "https://img.youtube.com/vi/LFXZcXAwgds/hqdefault.jpg" },
+  { type: "video", year: 2025, title: "World's youngest amputee skydiver and paragliding pilot", desc: "YouTube", url: "https://youtu.be/aPSY_si8wnw", image: "https://img.youtube.com/vi/aPSY_si8wnw/hqdefault.jpg" },
+  { type: "video", year: 2020, title: "The toughest climbs in Trivandrum on one leg", desc: "YouTube", url: "https://youtu.be/uYqCRPbK_UU", image: "https://img.youtube.com/vi/uYqCRPbK_UU/hqdefault.jpg" },
+  { type: "video", year: 2020, title: "Cycling motivation: the unsung hero of cycling", desc: "YouTube", url: "https://youtu.be/TDPv6BDBrzQ", image: "https://img.youtube.com/vi/TDPv6BDBrzQ/hqdefault.jpg" },
+  { type: "video", year: 2024, title: "Skydiving with a prosthetic leg: a new face of survival", desc: "YouTube", url: "https://youtu.be/lfRD9KrbLS0", image: "https://img.youtube.com/vi/lfRD9KrbLS0/hqdefault.jpg" },
+  { type: "video", year: 2024, title: "World record in paragliding", desc: "YouTube", url: "https://youtu.be/UWH0CeWra8A", image: "https://img.youtube.com/vi/UWH0CeWra8A/hqdefault.jpg" },
+  { type: "video", year: 2024, title: "World record in paragliding: the news report", desc: "YouTube", url: "https://youtu.be/BDnuGTyGunM", image: "https://img.youtube.com/vi/BDnuGTyGunM/hqdefault.jpg" },
+  { type: "video", year: 2024, title: "A powerhouse of inspiration", desc: "YouTube", url: "https://youtu.be/SQGSVXbdLhI", image: "https://img.youtube.com/vi/SQGSVXbdLhI/hqdefault.jpg" },
+  { type: "video", year: 2024, title: "Battling odds to a paragliding world record", desc: "YouTube", url: "https://youtu.be/pOjLj3e8psg", image: "https://img.youtube.com/vi/pOjLj3e8psg/hqdefault.jpg" },
+  { type: "video", year: 2024, title: "Blacked out in the sky: Amrita News", desc: "YouTube", url: "https://youtu.be/2-2pDwsSTzw", image: "https://img.youtube.com/vi/2-2pDwsSTzw/hqdefault.jpg" }
 ];
 
 export function newsCounts() {
