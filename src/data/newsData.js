@@ -45,3 +45,10 @@ export const newsData = [
   { type: "video", title: "Battling odds to a paragliding world record", desc: "YouTube", url: "https://youtu.be/pOjLj3e8psg", image: "https://img.youtube.com/vi/pOjLj3e8psg/hqdefault.jpg" },
   { type: "video", title: "Blacked out in the sky: Amrita News", desc: "YouTube", url: "https://youtu.be/2-2pDwsSTzw", image: "https://img.youtube.com/vi/2-2pDwsSTzw/hqdefault.jpg" }
 ];
+
+export function newsCounts() {
+  const stories = newsData.length;
+  const outlets = new Set(newsData.map((i) => i.desc)).size;
+  const years = newsData.filter((i) => i.year).map((i) => i.year);
+  return { stories, outlets, from: Math.min(...years), to: Math.max(...years) };
+}
