@@ -4846,7 +4846,7 @@ body {
   margin: 0 0 0.55rem;
 }
 
-/* Floating social strip */
+/* Floating social strip: translucent, icons only */
 .social-strip {
   position: fixed;
   right: 18px;
@@ -4855,37 +4855,28 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  z-index: 90;
+  z-index: 900;
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
 }
-.social-strip-link {
+.social-strip:hover { opacity: 1; }
+.social-strip a {
   display: flex;
   align-items: center;
-  gap: 0;
+  justify-content: center;
   width: 44px;
   height: 44px;
   border-radius: 999px;
   background: #000;
   color: var(--yellow);
-  justify-content: center;
   text-decoration: none;
-  overflow: hidden;
-  transition: width 0.25s ease, background 0.25s ease;
   box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  transition: transform 0.25s ease;
 }
-.social-strip-link:hover {
-  width: 132px;
-  padding-left: 12px;
-  justify-content: flex-start;
-  gap: 8px;
-}
-.social-strip-label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
+.social-strip a:hover { transform: scale(1.15); }
+.social-strip a svg { width: 22px; height: 22px; flex-shrink: 0; }
 @media (max-width: 768px) {
   .social-strip { right: 10px; gap: 8px; }
-  .social-strip-link { width: 38px; height: 38px; }
-  .social-strip-link:hover { width: 38px; padding-left: 0; justify-content: center; }
-  .social-strip-label { display: none; }
+  .social-strip a { width: 38px; height: 38px; }
+  .social-strip a svg { width: 19px; height: 19px; }
 }
