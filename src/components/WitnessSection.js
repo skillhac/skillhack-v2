@@ -40,17 +40,7 @@ export default function WitnessSection() {
               className="btn-fund-dream-sm"
             >
               Fuel my dream
-            </a>
-            <a 
-              href="https://buymeacoffee.com/skillhace" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="btn-fund-dream-sm"
-              style={{ marginLeft: '0.5rem' }}
-            >
-              Support the journey
-            </a>
-          </div>
+            </a>          </div>
         </div>
 
         {/* Center Column: Photo with yellow splash */}

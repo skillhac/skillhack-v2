@@ -41,15 +41,6 @@ export default function AboutHero() {
           >
             Fuel my dream
           </a>
-          <a 
-            href="https://buymeacoffee.com/skillhace" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="btn-outline-dark about-hero-btn"
-            style={{ marginLeft: '0.75rem' }}
-          >
-            Support the journey
-          </a>
         </div>
 
 
