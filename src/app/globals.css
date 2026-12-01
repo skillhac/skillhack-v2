@@ -5635,3 +5635,137 @@ body {
 .nav-learn {
   margin-right: 0.6rem;
 }
+
+/* ---- I Can Fly Skydiving page ---- */
+.skydive-hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+.skydive-hero-bg {
+  position: absolute;
+  inset: 0;
+}
+.skydive-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.skydive-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.75) 100%);
+}
+.skydive-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 8rem 4vw 5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+}
+.skydive-hero-title {
+  color: var(--yellow);
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  line-height: 1.05;
+}
+.skydive-hero-intro {
+  color: var(--off-white);
+  max-width: 640px;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+.skydive-book-cta {
+  font-size: 1.15rem;
+  padding: 0.9rem 2.6rem;
+  margin-top: 0.5rem;
+}
+.skydive-book-section {
+  background: var(--black);
+  padding: 5rem 4vw 6rem;
+  text-align: center;
+}
+.skydive-book-heading {
+  color: var(--yellow);
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  margin-bottom: 0.8rem;
+}
+.skydive-book-sub {
+  color: var(--off-white);
+  opacity: 0.85;
+  max-width: 560px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+.skydive-form {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+  text-align: left;
+}
+.skydive-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.skydive-field span {
+  color: var(--yellow);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.skydive-field input,
+.skydive-field textarea {
+  background: var(--dark);
+  border: 2px solid rgba(255, 211, 19, 0.25);
+  border-radius: 12px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.8rem 1rem;
+  outline: none;
+  transition: border var(--transition);
+  width: 100%;
+  color-scheme: dark;
+}
+.skydive-field input:focus,
+.skydive-field textarea:focus {
+  border-color: var(--yellow);
+}
+.skydive-field-full {
+  grid-column: 1 / -1;
+}
+.skydive-submit {
+  grid-column: 1 / -1;
+  justify-self: center;
+  font-size: 1.1rem;
+  padding: 0.85rem 2.8rem;
+  margin-top: 0.5rem;
+}
+.skydive-thanks {
+  max-width: 560px;
+  margin: 0 auto;
+  background: var(--dark);
+  border: 2px solid var(--yellow);
+  border-radius: var(--radius-card-lg);
+  padding: 2.5rem 2rem;
+  color: var(--off-white);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+@media (max-width: 640px) {
+  .skydive-form {
+    grid-template-columns: 1fr;
+  }
+  .skydive-hero-content {
+    padding: 7rem 5vw 4rem;
+  }
+}
