@@ -6162,3 +6162,7 @@ body {
   #navbar:not(.scrolled) .nav-inner-2 { margin-bottom: 2px; }
   .nav2-pill { transition: background var(--transition), box-shadow var(--transition), transform 0.45s ease, font-size 0.45s ease, padding 0.45s ease, translate 0.3s ease; }
 }
+
+/* ---- Gallery: tighter spacing between photos ---- */
+.gallery-stack { column-gap: 0.5rem; }
+.gallery-stack img { margin-bottom: 0.5rem; border-radius: 12px; }
