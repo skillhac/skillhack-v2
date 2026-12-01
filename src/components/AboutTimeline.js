@@ -104,6 +104,15 @@ export default function AboutTimeline() {
             13,000 ft and youngest paragliding pilot with a prosthetic leg.
           </p>
           <p>By 2024 he developed a one leg freefall method, skydiving without a prosthetic.</p>
+          <p>
+            The method did not exist before him, so his instructors had to invent it
+            as they went: new exit technique, a mandatory backflip solved by flipping
+            straight from the aircraft door on his final checkout dive, and landings
+            taught without a second leg to absorb them. By jump 32 he was standing
+            his landings up. Jonneke van Dooran, his instructor through AFF and the
+            A license, watched him progress until he was flying better than most
+            fully able bodied skydivers.
+          </p>
           <p>The sky was no longer a boundary.</p>
           <p>It was reclamation.</p>
         </>
