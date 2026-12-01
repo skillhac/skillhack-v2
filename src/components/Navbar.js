@@ -48,6 +48,9 @@ export default function Navbar() {
           <li><Link href={getSectionHref("#gallery")} onPointerEnter={hoverNav(getSectionHref("#gallery"))}>Gallery</Link></li>
           <li><Link href="/news" onPointerEnter={hoverNav("/news")}>News</Link></li>
         </ul>
+        <Link href="/learn" className="btn-fund nav-cta nav-learn" onPointerEnter={hoverNav("/learn")}>
+          Learn
+        </Link>
         <a 
           href="https://buymeacoffee.com/skillhace" 
           target="_blank" 
