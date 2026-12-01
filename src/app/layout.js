@@ -1,4 +1,4 @@
-import { Bricolage_Grotesque, Poppins, Covered_By_Your_Grace } from "next/font/google";
+import { Bricolage_Grotesque, Poppins, Covered_By_Your_Grace, Urbanist } from "next/font/google";
 import "./globals.css";
 import Loader from "@/components/Loader";
 import Navbar from "@/components/Navbar";
@@ -21,6 +21,12 @@ const coveredByYourGrace = Covered_By_Your_Grace({
   weight: "400",
 });
 
+const urbanist = Urbanist({
+  variable: "--font-old-head",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+});
+
 export const metadata = {
   title: "Syam Kumar – A Life Above Limits",
   description:
@@ -34,7 +40,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body
-        className={`${bricolage.variable} ${poppins.variable} ${coveredByYourGrace.variable}`}
+        className={`${bricolage.variable} ${poppins.variable} ${coveredByYourGrace.variable} ${urbanist.variable}`}
       >
         <Loader />
         <Navbar />
