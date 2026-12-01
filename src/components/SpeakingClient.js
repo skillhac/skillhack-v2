@@ -59,6 +59,7 @@ export default function SpeakingClient() {
                 method="POST"
               >
                 <input type="hidden" name="_subject" value="Speaking booking inquiry" />
+                <input type="hidden" name="_captcha" value="false" />
                 <input type="hidden" name="_next" value="https://skillhac.com/speaking/?booked=1" />
                 <input type="text" name="_honey" style={{ display: "none" }} />
 
