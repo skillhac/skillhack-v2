@@ -43,6 +43,7 @@ export default function HeroSection() {
 
       {/* Text overlay */}
       <div className="hero-content">
+        <img src="/images/let-him-fly-logo.png" alt="Let Him Fly logo" className="hero-logo-badge" />
         <p className="hero-greeting">Hi, I&apos;m</p>
         <h1 className="hero-name">Syam Kumar</h1>
         <p className="hero-desc">
