@@ -66,9 +66,9 @@ export default function Navbar() {
         <Link href="/skydive" className="btn-fund nav2-pill" onPointerEnter={hoverNav("/skydive")}>
           For Your Fear
         </Link>
-        <a href="mailto:skillhac@gmail.com?subject=Speaking%20booking" className="btn-fund nav2-pill nav2-center">
+        <Link href="/speaking" className="btn-fund nav2-pill nav2-center" onPointerEnter={hoverNav("/speaking")}>
           Book Now
-        </a>
+        </Link>
         <a
           href="https://buymeacoffee.com/skillhace"
           target="_blank"
