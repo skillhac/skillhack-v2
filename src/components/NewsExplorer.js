@@ -55,11 +55,12 @@ export function NewsCard({ item }) {
 
 export default function NewsExplorer() {
   const [activeCat, setActiveCat] = useState('articles');
+  const [activeYear, setActiveYear] = useState(null);
 
   const itemsFor = (cat) => newsData.filter((i) => categoryOf(i) === cat);
   const yearsFor = (cat) => [...new Set(itemsFor(cat).filter((i) => i.year).map((i) => i.year))].sort((a, b) => b - a);
 
-  const visible = itemsFor(activeCat);
+  const visible = activeYear ? itemsFor(activeCat).filter((i) => i.year === activeYear) : itemsFor(activeCat);
   const years = yearsFor(activeCat);
   const undated = visible.filter((i) => !i.year);
 
@@ -79,7 +80,8 @@ export default function NewsExplorer() {
           <div
             key={c.key}
             className={`news-cat-box ${activeCat === c.key ? 'active' : ''}`}
-            onClick={() => setActiveCat(c.key)}
+            onMouseEnter={() => { setActiveCat(c.key); setActiveYear(null); }}
+            onClick={() => { setActiveCat(c.key); setActiveYear(null); }}
           >
             <span className="news-cat-name">{c.label}</span>
             <span className="news-cat-count">{itemsFor(c.key).length}</span>
@@ -88,27 +90,21 @@ export default function NewsExplorer() {
       </div>
 
       <div className="news-year-bar">
+        <span className="news-year-label">{CATEGORIES.find((c) => c.key === activeCat).label}</span>
         {years.map((y) => (
           <button
             key={y}
-            className="news-pill"
-            onClick={() => jumpTo(y)}
+            className={`news-year ${activeYear === y ? 'active' : ''}`}
+            onMouseEnter={() => setActiveYear(y)}
+            onClick={() => setActiveYear(y)}
           >
             {y}
           </button>
         ))}
-        {undated.length > 0 && (
-          <button
-            className="news-pill"
-            onClick={() => jumpTo(null)}
-          >
-            more
-          </button>
-        )}
       </div>
 
       <div className="news-wall">
-        {years.map((y) => (
+        {(activeYear ? [activeYear] : years).map((y) => (
           <section key={y} id={`news-year-${y}`} className="news-year-group">
             <header className="news-year-header">
               <span className="news-year-big">{y}</span>
