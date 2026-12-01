@@ -28,6 +28,44 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Line the three action pills up with the links bar below:
+  // For Your Fear over "Learn with me", Book Now over the logo, Fuel my dream over "News".
+  useEffect(() => {
+    const align = () => {
+      const nb = navbarRef.current;
+      if (!nb) return;
+      const pills = nb.querySelectorAll(".nav2-pill");
+      pills.forEach((p) => { p.style.transition = "none"; p.style.translate = ""; });
+      if (window.innerWidth <= 640 || nb.classList.contains("scrolled")) {
+        pills.forEach((p) => (p.style.transition = ""));
+        return;
+      }
+      const links = nb.querySelectorAll(".nav-links li");
+      const targets = [links[0], links[2], links[4]];
+      pills.forEach((p, i) => {
+        const t = targets[i];
+        if (!t) return;
+        const a = p.getBoundingClientRect();
+        const b = t.getBoundingClientRect();
+        p.style.translate = `${Math.round(b.left + b.width / 2 - (a.left + a.width / 2))}px 0`;
+      });
+      void nb.offsetWidth;
+      pills.forEach((p) => (p.style.transition = ""));
+    };
+    align();
+    const timers = [400, 1200, 2500].map((ms) => setTimeout(align, ms));
+    window.addEventListener("load", align);
+    window.addEventListener("resize", align);
+    window.addEventListener("scroll", align, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+    return () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener("load", align);
+      window.removeEventListener("resize", align);
+      window.removeEventListener("scroll", align);
+    };
+  }, [pathname]);
+
   const toggleMenu = () => {
     setMobileOpen((prev) => !prev);
   };
