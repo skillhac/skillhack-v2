@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 
-export default function HeroSection({ raisedAmount, goalAmount, pillFillWidth }) {
+export default function HeroSection() {
   const heroVideoRef = useRef(null);
 
   useEffect(() => {
@@ -26,13 +26,6 @@ export default function HeroSection({ raisedAmount, goalAmount, pillFillWidth })
       <div className="hero-orb hero-orb-left"></div>
       <div className="hero-orb hero-orb-right"></div>
 
-      {/* Progress pill */}
-      <div className="progress-pill">
-        <div className="pill-bar">
-          <div className="pill-fill" id="heroPillFill" style={{ width: pillFillWidth }}></div>
-        </div>
-        <span className="pill-text">{raisedAmount} of {goalAmount} raised</span>
-      </div>
 
       {/* Hero background VIDEO */}
       <div className="hero-image-wrap">
@@ -56,14 +49,25 @@ export default function HeroSection({ raisedAmount, goalAmount, pillFillWidth })
           I don&apos;t want my story to inspire sympathy.<br />
           I want it to inspire millions of people to rethink their limits.
         </p>
+        <p className="hero-subtitle" style={{ marginTop: '0.9rem', letterSpacing: '0.3em', textTransform: 'uppercase', fontSize: '0.95rem', color: 'var(--yellow)', fontWeight: 600 }}>
+          Skydiving. Wingsuit. Space.
+        </p>
         <div className="hero-btns-group">
           <a 
-            href="https://milaap.org/fundraisers/support-syam-kumar-s-s?utm_source=syamkumar-site" 
+            href="https://buymeacoffee.com/skillhace" 
             target="_blank" 
             rel="noopener noreferrer" 
             className="btn-fund hero-btn"
           >
-            Fuel my dream
+            🚀 Support the journey
+          </a>
+          <a 
+            href="https://buymeacoffee.com/skillhace" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="btn-outline-dark hero-btn-secondary"
+          >
+            ☕ Fuel my dream
           </a>
           <Link href="/learn" className="btn-outline-dark hero-btn-secondary">Learn</Link>
         </div>

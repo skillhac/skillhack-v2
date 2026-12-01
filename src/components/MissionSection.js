@@ -38,6 +38,13 @@ function MissionCard({ mission, index, progress }) {
         <div className="framer-card-text">
           <p>{mission.text}</p>
           {mission.extraText && <p style={{ marginTop: '1rem' }}>{mission.extraText}</p>}
+          {mission.points && (
+            <ul style={{ marginTop: '1rem', paddingLeft: '1.2rem' }}>
+              {mission.points.map((point, i) => (
+                <li key={i} style={{ marginBottom: '0.6rem' }}>{point}</li>
+              ))}
+            </ul>
+          )}
         </div>
         <div className="framer-card-media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -62,47 +69,61 @@ export default function MissionSection() {
       id: 1,
       title: "Mission 1: The Tom Cruise Cliff Jump & Cinematic Proof of Concept",
       text: "A custom high-impact prosthetic leg - built from scratch for motocross landings, not walking. Engineered to absorb extreme forces, protect a vulnerable spine, and enable a live cinematic jump in Norway inspired by Mission: Impossible - captured for a documentary with global reach. One jump. Real risk. Real engineering. A blueprint for adaptive action sports worldwide.",
+      extraText: "Why this jump: the space mission needs funding, and funding needs the world convinced. So Syam set out to document what a body like his can do - studying the marketing power of a moment the world cannot ignore, then training in motocross to earn it. The cliff jump is that moment: undeniable proof, on film, that the 41,000 ft mission is not a dream. It is a plan.",
       image: "/images/5050c3527da97e010b06dcb26f7995b428db0689.jpeg",
     },
     {
       id: 2,
-      title: "Mission 2: Wingsuit Flight at 42,000ft - Spinal Protection & Survival",
-      text: "Wingsuit flight demands perfect bilateral symmetry. Syam has one leg and severe scoliosis - making this mission widely considered impossible. The solution: a hand-controlled mechanical leg that dynamically balances mass and restores aerodynamic control mid-flight, paired with a custom thermal suit and redundant oxygen systems.",
-      extraText: "Three years of preparation. Wind tunnel testing in Sweden. Progressive jump validation. And a target of 42,000ft - where aerospace begins.",
+      title: "Mission 2: Wingsuit Flight at 41,000 ft - Spinal Protection & Survival",
+      text: "A wingsuit turns the human body into an aircraft, and an aircraft demands symmetry. Syam flies with one leg and severe scoliosis - the combination the sport calls impossible. His answer is not willpower. It is engineering: a wingsuit prosthetic leg, designed and built with his own team, that he controls by hand in flight, shifting its mass to balance the suit and steer the way a second leg would.",
+      extraText: "At 41,000 ft the air is too thin to breathe and cold enough to kill, so the system around the leg matters as much as the leg itself: a custom thermal life-support suit and redundant oxygen. Three years of preparation - wind tunnel testing in Sweden, progressive jump validation - lead to one aircraft door opening at the edge of the stratosphere. Every test is done in public, for one reason: to convince the world this jump is possible before he ever leaves the aircraft.",
+      points: [
+        "How it convinces the world: when a body written off at birth flies where no human body has flown, the argument is over - limits are engineering problems.",
+        "What it leaves behind: every system built for this jump becomes a blueprint any adaptive athlete can use.",
+      ],
       image: "/images/97bd86a023f47a79ee9ff596f28df44efaaa7448.jpeg",
     },
   ];
 
   return (
-    <section id="mission" className="mission-section mission-section-scroll" ref={sectionRef}>
-      <div className="mission-bg-text-framer" aria-hidden="false">
-        MISSION
+    <>
+      <div className="mission-intro" style={{ maxWidth: '780px', margin: '0 auto', padding: '0 1.5rem 1rem', textAlign: 'center', position: 'relative', zIndex: 5 }}>
+        <p style={{ fontSize: '1.15rem', lineHeight: 1.7 }}>
+          Right now: qualifying for the 1st World Championships in Munich (March 15-20, 2027 -
+          registration through my Indian federation opens January), and building the wingsuit
+          prosthetic leg for a 41,000 ft jump. After that: space.
+        </p>
       </div>
-
-      {/* Sticky container that stays on screen while parsing the 250vh height */}
-      <div className="card-wrapper" style={{ position: "sticky", top: "16vh", height: "100vh", width: "100%" }}>
-        <div className="card-container" style={{
-          display: "grid",
-          gridTemplateColumns: "1fr",
-          gridTemplateRows: "1fr",
-          alignItems: "start",
-          justifyItems: "center",
-          width: "100%",
-          maxWidth: "1200px",
-          margin: "0 auto",
-          position: "relative"
-        }}>
-          {missions.map((mission, index) => (
-            <MissionCard
-              mission={mission}
-              index={index}
-              progress={scrollYProgress}
-              total={missions.length}
-              key={mission.id}
-            />
-          ))}
+      <section id="mission" className="mission-section mission-section-scroll" ref={sectionRef}>
+        <div className="mission-bg-text-framer" aria-hidden="false">
+          MISSION
         </div>
-      </div>
-    </section>
+
+        {/* Sticky container that stays on screen while parsing the 250vh height */}
+        <div className="card-wrapper" style={{ position: "sticky", top: "16vh", height: "100vh", width: "100%" }}>
+          <div className="card-container" style={{
+            display: "grid",
+            gridTemplateColumns: "1fr",
+            gridTemplateRows: "1fr",
+            alignItems: "start",
+            justifyItems: "center",
+            width: "100%",
+            maxWidth: "1200px",
+            margin: "0 auto",
+            position: "relative"
+          }}>
+            {missions.map((mission, index) => (
+              <MissionCard
+                mission={mission}
+                index={index}
+                progress={scrollYProgress}
+                total={missions.length}
+                key={mission.id}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

@@ -44,11 +44,11 @@ export default function NewsSection() {
           <button className="btn-fund">view more</button>
         </Link>
         <a 
-          href="https://milaap.org/fundraisers/support-syam-kumar-s-s?utm_source=syamkumar-site" 
+          href="https://buymeacoffee.com/skillhace" 
           target="_blank" 
           rel="noopener noreferrer"
         >
-          <button className="btn-outline-dark" style={{ borderColor: 'var(--yellow)' }}>Fuel my dream</button>
+          <button className="btn-outline-dark" style={{ borderColor: 'var(--yellow)' }}>🚀 Support the journey</button>
         </a>
       </div>
     </section>

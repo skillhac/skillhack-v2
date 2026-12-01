@@ -26,7 +26,7 @@ export default function AboutHero() {
           </h1>
 
           <p className="about-hero-desc">
-            Born with conditions that gave me a 23% chance of survival. Now jumping from 13,000 feet without a prosthetic and engineering my way to 42,000.
+            Born with conditions that gave me a 23% chance of survival. Now jumping from 13,000 feet without a prosthetic and engineering my way to 41,000.
           </p>
 
           <p className="about-hero-subtag">
@@ -34,12 +34,21 @@ export default function AboutHero() {
           </p>
 
           <a 
-            href="https://milaap.org/fundraisers/support-syam-kumar-s-s?utm_source=syamkumar-site" 
+            href="https://buymeacoffee.com/skillhace" 
             target="_blank" 
             rel="noopener noreferrer" 
             className="btn-fund about-hero-btn"
           >
-            Fuel my dream
+            🚀 Support the journey
+          </a>
+          <a 
+            href="https://buymeacoffee.com/skillhace" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="btn-outline-dark about-hero-btn"
+            style={{ marginLeft: '0.75rem' }}
+          >
+            ☕ Fuel my dream
           </a>
         </div>
 

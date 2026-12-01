@@ -3,7 +3,7 @@
 import { useRef } from "react";
 
 const stats = [
-  { label: "Surgeries", value: "10" },
+  { label: "Surgeries", value: "16" },
   { label: "Years of", highlight: "Dialysis", value: "3" },
   { label: "Right Leg", highlight: "Amputation" },
   { label: "Kidney Transplant", highlight: "Survivor" },

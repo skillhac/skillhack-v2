@@ -17,13 +17,16 @@ export default function WitnessSection() {
           <h3 className="witness-col-title">My Mission</h3>
           <div className="witness-mission-list">
             <div className="witness-mission-item">
+              <span className="witness-mission-highlight">1st World Championships</span> Munich, March 2027 (only Asian athlete)
+            </div>
+            <div className="witness-mission-item">
               <span className="witness-mission-highlight">FAI Indoor Skydiving</span> World Championship &amp; World Cups
             </div>
             <div className="witness-mission-item">
               <span className="witness-mission-highlight">Tom Cruise</span> Cliff Jump
             </div>
             <div className="witness-mission-item">
-              <span className="witness-mission-highlight">42000ft</span> Wingsuit Flying
+              <span className="witness-mission-highlight">41,000 ft</span> Wingsuit Flying
             </div>
             <div className="witness-mission-item">
               <span className="witness-mission-highlight">Life Story</span> Docufiction
@@ -31,12 +34,21 @@ export default function WitnessSection() {
           </div>
           <div className="witness-btns">
             <a 
-              href="https://milaap.org/fundraisers/support-syam-kumar-s-s?utm_source=syamkumar-site" 
+              href="https://buymeacoffee.com/skillhace" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="btn-fund-dream-sm"
             >
-              Fuel my dream
+              🚀 Support the journey
+            </a>
+            <a 
+              href="https://buymeacoffee.com/skillhace" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="btn-fund-dream-sm"
+              style={{ marginLeft: '0.5rem' }}
+            >
+              ☕ Fuel my dream
             </a>
           </div>
         </div>
@@ -67,10 +79,22 @@ export default function WitnessSection() {
           <h3 className="witness-col-title">Achievements</h3>
           <div className="witness-mission-list">
             <div className="witness-mission-item">
-              <span className="witness-mission-highlight">100+</span> Solo Skydiving
+              <span className="witness-mission-highlight">100+</span> Solo Skydives
+            </div>
+            <div className="witness-mission-item">
+              <span className="witness-mission-highlight">2</span> World Records
+            </div>
+            <div className="witness-mission-item">
+              <span className="witness-mission-highlight">B-License</span> Skydiver
+            </div>
+            <div className="witness-mission-item">
+              <span className="witness-mission-highlight">TEDx</span> Speaker
             </div>
             <div className="witness-mission-item">
               <span className="witness-mission-highlight">1000 Km</span> Cycling in 6 days
+            </div>
+            <div className="witness-mission-item">
+              <span className="witness-mission-highlight">Only Asian athlete</span> Indoor Para Skydiving World Series 2026
             </div>
           </div>
           <div className="witness-achievement-btn">

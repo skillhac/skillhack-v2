@@ -45,12 +45,12 @@ export default function Navbar() {
           <li><Link href={getSectionHref("#news")}>News</Link></li>
         </ul>
         <a 
-          href="https://milaap.org/fundraisers/support-syam-kumar-s-s?utm_source=syamkumar-site" 
+          href="https://buymeacoffee.com/skillhace" 
           target="_blank" 
           rel="noopener noreferrer" 
           className="btn-fund nav-cta"
         >
-          Fuel my dream
+          🚀 Support the journey
         </a>
         <button
           className="hamburger"
@@ -75,13 +75,13 @@ export default function Navbar() {
           <li><Link href={getSectionHref("#news")} onClick={closeMenu}>News</Link></li>
           <li>
             <a 
-              href="https://milaap.org/fundraisers/support-syam-kumar-s-s?utm_source=syamkumar-site" 
+              href="https://buymeacoffee.com/skillhace" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="btn-fund" 
               onClick={closeMenu}
             >
-              Fuel my dream
+              🚀 Support the journey
             </a>
           </li>
         </ul>

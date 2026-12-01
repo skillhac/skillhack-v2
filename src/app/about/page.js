@@ -6,11 +6,9 @@ import Footer from "@/components/Footer";
 import AboutHero from "@/components/AboutHero";
 import AboutTimeline from "@/components/AboutTimeline";
 import AboutVision from "@/components/AboutVision";
-import useMilaapFetch from "@/hooks/useMilaapFetch";
 import useScrollAnimations from "@/hooks/useScrollAnimations";
 
 export default function AboutPage() {
-  const { raisedText, goalText, fillWidth, supportersCount } = useMilaapFetch();
   useScrollAnimations();
 
   return (
@@ -54,12 +52,7 @@ export default function AboutPage() {
         <AboutVision />
       </main>
 
-      <FundCTA
-        raisedText={`${raisedText} raised`}
-        goalText={`Goal: ${goalText}`}
-        fillWidth={fillWidth}
-        supportersCount={supportersCount}
-      />
+      <FundCTA />
       
       <Footer />
     </div>

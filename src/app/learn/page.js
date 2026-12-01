@@ -3,11 +3,9 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FundCTA from "@/components/FundCTA";
-import useMilaapFetch from "@/hooks/useMilaapFetch";
 import useScrollAnimations from "@/hooks/useScrollAnimations";
 
 export default function LearnPage() {
-  const { raisedText, goalText, fillWidth, supportersCount } = useMilaapFetch();
   useScrollAnimations();
 
   const learnItems = [
@@ -170,12 +168,7 @@ export default function LearnPage() {
           </div>
         </section>
 
-        <FundCTA
-          raisedText={`${raisedText} raised`}
-          goalText={`Goal: ${goalText}`}
-          fillWidth={fillWidth}
-          supportersCount={supportersCount}
-        />
+        <FundCTA />
       </main>
 
       <Footer />

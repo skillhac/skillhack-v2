@@ -4,15 +4,11 @@ export default function AboutVision() {
   const visions = [
     {
       title: "Now - Engineering the Impossible",
-      text: "Developing adaptive systems that don't exist yet: a high-impact prosthetic leg for motocross, a hand-controlled aerodynamic leg for wing suit flight, and a thermal life-support suit for stratospheric free fall. Every piece of technology he builds is designed to be scalable - a blueprint for adaptive athletes worldwide, not just a tool for one jump."
+      text: "Developing adaptive systems that don't exist yet, built with his own team: a high-impact prosthetic leg for motocross, a hand-controlled aerodynamic leg for wing suit flight, and a thermal life-support suit for stratospheric free fall. Every piece of technology he builds is designed to be scalable - a blueprint for adaptive athletes worldwide, not just a tool for one jump. The first proof flies in Munich in March 2027, at the 1st World Championships."
     },
     {
-      title: "Next - Rebuilding Human Dignity",
-      text: "A rehabilitation centre for paralysed individuals and people with visible and invisible disabilities - built around robotics-assisted recovery, neuromuscular retraining, and performance-based rehabilitation. Not just getting people mobile. Getting them back to themselves."
-    },
-    {
-      title: "Future - Redesigning the Human Body",
-      text: "Research into mechanical urological solutions to eliminate catheter dependency. Neural robotic mobility systems. Nanobots for targeted treatment. Genomics for organ failure prevention. Syam has lived every limitation these technologies would solve. He intends to help solve them."
+      title: "Next - The Path Up",
+      text: "The mission has a ladder, and he is climbing it in the open. A B skydiving license today; C and D ahead. More tunnel hours, higher exits, harder validations - each step documented, because the world funds what it believes, and it believes what it can see."
     }
   ];
 
@@ -26,7 +22,7 @@ export default function AboutVision() {
           I am not chasing records. I&apos;m building a proof of concept - that bodies
           shaped by adversity can become platforms for technological progress.
           <br />
-          My vision has three horizons:
+          My vision has two horizons:
         </p>
       </div>
 
@@ -39,12 +35,6 @@ export default function AboutVision() {
           <div className="vision-card">
             <h3 className="vision-card-title">{visions[1].title}</h3>
             <p className="vision-card-text">{visions[1].text}</p>
-          </div>
-        </div>
-        <div className="vision-row center-row">
-          <div className="vision-card">
-            <h3 className="vision-card-title">{visions[2].title}</h3>
-            <p className="vision-card-text">{visions[2].text}</p>
           </div>
         </div>
       </div>

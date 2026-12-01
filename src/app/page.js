@@ -14,32 +14,21 @@ import FundCTA from "@/components/FundCTA";
 import NewsSection from "@/components/NewsSection";
 import Footer from "@/components/Footer";
 import HomeVision from "@/components/HomeVision";
-import useMilaapFetch from "@/hooks/useMilaapFetch";
 import useScrollAnimations from "@/hooks/useScrollAnimations";
 
 export default function HomePage() {
-  const { raisedText, goalText, fillWidth, supportersCount } = useMilaapFetch();
   useScrollAnimations();
 
   return (
     <>
-      <HeroSection
-        raisedAmount={raisedText}
-        goalAmount={goalText}
-        pillFillWidth={fillWidth}
-      />
+      <HeroSection />
       <HomeVision />
       <WitnessSection />
       <VideoSection />
       <FeaturedVideo />
 
       <MissionSection />
-      <FundCTA
-        raisedText={`${raisedText} raised`}
-        goalText={`Goal: ${goalText}`}
-        fillWidth={fillWidth}
-        supportersCount={supportersCount}
-      />
+      <FundCTA />
 
       <NewsSection />
       <div 
