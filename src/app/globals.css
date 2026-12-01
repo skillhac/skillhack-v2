@@ -4803,7 +4803,7 @@ body {
   .gallery-stack { columns: 2; }
 }
 
-/* Ladder hover reveal cards */
+/* Ladder tap reveal cards: white at rest, yellow when touched */
 .ladder-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -4812,15 +4812,38 @@ body {
   align-items: start;
 }
 .ladder-card {
+  background: var(--white);
   border: 1px solid rgba(0,0,0,0.14);
   border-radius: 14px;
   padding: 1.3rem 1.2rem;
   cursor: pointer;
   outline: none;
-  transition: box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.ladder-card:hover, .ladder-card:focus-within, .ladder-card:focus {
-  box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+.ladder-card:hover,
+.ladder-card:focus-within,
+.ladder-card:focus,
+.ladder-card.open {
+  background: var(--yellow);
+  border-color: rgba(0,0,0,0.3);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.14);
+}
+.ladder-card:hover .ladder-num,
+.ladder-card:focus-within .ladder-num,
+.ladder-card:focus .ladder-num,
+.ladder-card.open .ladder-num {
+  color: var(--black);
+}
+.ladder-card:hover .ladder-title,
+.ladder-card:focus-within .ladder-title,
+.ladder-card:focus .ladder-title,
+.ladder-card.open .ladder-title,
+.ladder-card:hover .ladder-detail p,
+.ladder-card:focus-within .ladder-detail p,
+.ladder-card:focus .ladder-detail p,
+.ladder-card.open .ladder-detail p {
+  color: var(--black);
 }
 .ladder-card-head {
   display: flex;
@@ -4845,7 +4868,8 @@ body {
 }
 .ladder-card:hover .ladder-detail,
 .ladder-card:focus-within .ladder-detail,
-.ladder-card:focus .ladder-detail {
+.ladder-card:focus .ladder-detail,
+.ladder-card.open .ladder-detail {
   max-height: 500px;
   opacity: 1;
   margin-top: 0.8rem;
@@ -4871,6 +4895,25 @@ body {
 }
 .social-strip:hover { opacity: 1; }
 .social-strip.open { opacity: 1; }
+.social-strip.free {
+  right: auto;
+  transform: none;
+}
+.social-strip.dragging {
+  opacity: 1;
+  transition: none;
+}
+.social-strip-toggle {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.social-strip.dragging .social-strip-toggle {
+  cursor: grabbing;
+  transform: scale(1.1);
+}
 .social-strip-toggle {
   display: flex;
   align-items: center;

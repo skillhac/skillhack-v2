@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 
 export default function HomeVision() {
+  const [openCard, setOpenCard] = useState(null);
   return (
     <section className="home-vision-section">
       <h2 className="hero-handwritten home-vision-title">My Vision</h2>
@@ -22,7 +24,7 @@ export default function HomeVision() {
       <div className="mission-intro" style={{ maxWidth: '1100px', margin: '0 auto 3rem', padding: '0 1.5rem', position: 'relative', zIndex: 5 }}>
         <h2 className="hero-handwritten" style={{ position: 'relative', top: 'auto', left: 'auto', transform: 'none', width: '100%', textAlign: 'center', fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', marginBottom: '2rem' }}>Climb the ladder</h2>
         <div className="ladder-grid">
-          <div className="ladder-card" tabIndex={0}>
+          <div className={`ladder-card${openCard === 1 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 1 ? null : 1)}>
             <div className="ladder-card-head">
               <span className="ladder-num">1</span>
               <h3 className="ladder-title">Skydiving Progressions</h3>
@@ -33,7 +35,7 @@ export default function HomeVision() {
               <p>This is the jump support the mission needs first.</p>
             </div>
           </div>
-          <div className="ladder-card" tabIndex={0}>
+          <div className={`ladder-card${openCard === 2 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 2 ? null : 2)}>
             <div className="ladder-card-head">
               <span className="ladder-num">2</span>
               <h3 className="ladder-title">Wingsuit Research</h3>
@@ -44,7 +46,7 @@ export default function HomeVision() {
               <p>The plan: a tie up with Ontario Tech ACE, Canada&apos;s climatic aerodynamic wind tunnel, where wingsuit world record research happens.</p>
             </div>
           </div>
-          <div className="ladder-card" tabIndex={0}>
+          <div className={`ladder-card${openCard === 3 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 3 ? null : 3)}>
             <div className="ladder-card-head">
               <span className="ladder-num">3</span>
               <h3 className="ladder-title">Convince the World</h3>
@@ -53,7 +55,7 @@ export default function HomeVision() {
               <p>With these wings, prove that a body like his can fly a wingsuit from 41,000 ft. Documented, measured, undeniable.</p>
             </div>
           </div>
-          <div className="ladder-card" tabIndex={0}>
+          <div className={`ladder-card${openCard === 4 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 4 ? null : 4)}>
             <div className="ladder-card-head">
               <span className="ladder-num">4</span>
               <h3 className="ladder-title">Space</h3>

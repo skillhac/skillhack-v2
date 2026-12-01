@@ -1,17 +1,108 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+const STORAGE_KEY = "sk-strip-pos";
+const DRAG_THRESHOLD = 6;
+const EDGE_MARGIN = 6;
+
+function clampPos(x, y, el) {
+  const w = el ? el.offsetWidth : 44;
+  const h = el ? el.offsetHeight : 44;
+  return {
+    x: Math.min(Math.max(x, EDGE_MARGIN), Math.max(EDGE_MARGIN, window.innerWidth - w - EDGE_MARGIN)),
+    y: Math.min(Math.max(y, EDGE_MARGIN), Math.max(EDGE_MARGIN, window.innerHeight - h - EDGE_MARGIN)),
+  };
+}
 
 export default function SocialStrip() {
   const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState(null); // null = default CSS docked position
+  const [dragging, setDragging] = useState(false);
+  const stripRef = useRef(null);
+  const drag = useRef({ active: false, moved: false, startX: 0, startY: 0, baseX: 0, baseY: 0 });
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY));
+      if (saved && typeof saved.x === "number" && typeof saved.y === "number") {
+        setPos(clampPos(saved.x, saved.y, stripRef.current));
+      }
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    if (!pos) return;
+    const onResize = () => setPos((p) => (p ? clampPos(p.x, p.y, stripRef.current) : p));
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [pos]);
+
+  const onPointerDown = (e) => {
+    const el = stripRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    drag.current = {
+      active: true,
+      moved: false,
+      startX: e.clientX,
+      startY: e.clientY,
+      baseX: rect.left,
+      baseY: rect.top,
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const onPointerMove = (e) => {
+    const d = drag.current;
+    if (!d.active) return;
+    const dx = e.clientX - d.startX;
+    const dy = e.clientY - d.startY;
+    if (!d.moved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+    if (!d.moved) {
+      d.moved = true;
+      setDragging(true);
+    }
+    setPos(clampPos(d.baseX + dx, d.baseY + dy, stripRef.current));
+  };
+
+  const onPointerUp = (e) => {
+    const d = drag.current;
+    d.active = false;
+    if (d.moved) {
+      d.moved = false;
+      setDragging(false);
+      setPos((p) => {
+        if (p) {
+          try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+        }
+        return p;
+      });
+      return; // suppress the click after a drag
+    }
+    setOpen((o) => !o);
+  };
+
+  const style = pos
+    ? { left: pos.x, top: pos.y, right: "auto", transform: "none" }
+    : undefined;
+
   return (
-    <div className={`social-strip${open ? " open" : ""}`} aria-label="Social links">
+    <div
+      ref={stripRef}
+      className={`social-strip${open ? " open" : ""}${dragging ? " dragging" : ""}${pos ? " free" : ""}`}
+      style={style}
+      aria-label="Social links"
+    >
       <button
         type="button"
         className="social-strip-toggle"
-        aria-label="Open social links"
+        aria-label="Open social links. Drag to move."
         aria-expanded={open}
-        title="Social links"
-        onClick={() => setOpen(!open)}
+        title="Social links - drag to move"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={() => { drag.current.active = false; setDragging(false); }}
       >
         SK
       </button>
