@@ -55,6 +55,10 @@ export default function Navbar() {
           className="btn-fund nav2-pill"
         >
           Fuel my dream
+          <span className="fuel-tip" aria-hidden="true">
+            <span className="fuel-tip-title">I want to inspire the world</span>
+            <span className="fuel-tip-line">Told I had a 23% chance of survival, I&apos;m self-funding adaptive gear so any body can fly. Help me get to Munich 2027.</span>
+          </span>
         </a>
       </nav>
       <nav className="nav-inner">

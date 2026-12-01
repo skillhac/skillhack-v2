@@ -6052,52 +6052,81 @@ body {
   }
 }
 
-.nav-inner-2 {
-  background: rgba(18, 18, 18, 0.28);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-radius: var(--radius-pill);
-}
 
 /* Hero subtitle: keep readable over bright video frames */
 .hero-subtitle {
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
 }
 
-/* Fuel my dream: quiet hover note on desktop (pointer hover only;
-   touch devices simply never see it) */
-.nav-inner-2 a[href*="buymeacoffee"] {
-  position: relative;
-}
-.nav-inner-2 a[href*="buymeacoffee"]::after {
-  content: "From a hospital bed to the sky: self-funded and aiming for a world record at Munich 2027. Every gift fuels the flight.";
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  width: 240px;
-  padding: 0.6rem 0.85rem;
-  background: rgba(18, 18, 18, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: rgba(255, 255, 255, 0.92);
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 0.78rem;
-  line-height: 1.45;
-  border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-4px);
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
-  pointer-events: none;
-  z-index: 1001;
-}
+/* Fuel my dream: hover note on desktop (pointer hover only; touch devices never see it).
+   Real element (not a pseudo) so it can carry a big yellow headline plus one line.
+   Anchored to the pill's right edge and capped to the viewport so it never clips. */
+.nav-inner-2 { position: relative; z-index: 3; }
+.fuel-tip { display: none; }
 @media (hover: hover) and (min-width: 641px) {
-  .nav-inner-2 a[href*="buymeacoffee"]:hover::after,
-  .nav-inner-2 a[href*="buymeacoffee"]:focus-visible::after {
+  .nav-inner-2 a[href*="buymeacoffee"] { position: relative; }
+  .fuel-tip {
+    display: block;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: min(300px, calc(100vw - 2rem));
+    box-sizing: border-box;
+    padding: 0.85rem 1rem 0.9rem;
+    background: rgba(18, 18, 18, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    text-align: left;
+    white-space: normal;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    pointer-events: none;
+    z-index: 1001;
+  }
+  .fuel-tip-title {
+    display: block;
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 1.35rem;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: #ffd21f;
+    margin-bottom: 0.45rem;
+  }
+  .fuel-tip-line {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .nav-inner-2 a[href*="buymeacoffee"]:hover .fuel-tip,
+  .nav-inner-2 a[href*="buymeacoffee"]:focus-visible .fuel-tip {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
   }
+}
+
+/* ---- Desktop, at rest: action pills spread over the links bar below.
+   For Your Fear over Learn/Journey (left), Book Now over the logo (centre),
+   Fuel my dream over Gallery/News (right). On scroll the pills regroup and grow. ---- */
+@media (min-width: 641px) {
+  #navbar:not(.scrolled) .nav-inner-2 {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: space-between;
+    padding: 0 3.2rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  #navbar:not(.scrolled) .nav-inner-2 > :first-child { justify-self: start; }
+  #navbar:not(.scrolled) .nav-inner-2 > :last-child { justify-self: end; }
+  #navbar:not(.scrolled) .nav-inner-2 > .nav2-center { justify-self: center; }
 }
