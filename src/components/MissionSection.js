@@ -110,7 +110,7 @@ export default function MissionSection() {
             <ul style={{ listStyle: 'none', padding: 0, fontSize: '0.98rem', lineHeight: 1.75 }}>
               <li>The engineered prosthetic leg completes in January</li>
               <li>Wind tunnel R&amp;D with Squirrel, who already support the mission</li>
-              <li>The plan: a tie up with Ontario Tech ACE, Canada&apos;s climatic wind tunnel</li>
+              <li>The plan: a tie up with Ontario Tech ACE, Canada&apos;s climatic aerodynamic wind tunnel, where wingsuit world record research happens</li>
             </ul>
           </div>
           <div style={{ border: '1px solid rgba(255,255,255,0.25)', borderRadius: '14px', padding: '1.3rem 1.2rem' }}>
