@@ -96,7 +96,7 @@ export default function MissionSection() {
         </p>
         <ol style={{ fontSize: '1.05rem', lineHeight: 1.8, paddingLeft: '1.4rem', display: 'grid', gap: '0.9rem' }}>
           <li><strong>Earn the licenses.</strong> More than 100 jumps logged and canopy training underway. From his B license toward C and D, because wingsuit flying demands the higher licenses first.</li>
-          <li><strong>Build the wing.</strong> Research and development of the hand controlled prosthetic leg with his own team and Gen Robotic Innovations. Squirrel, one of the world&apos;s leading wingsuit makers, has already voiced support, and wind tunnel validation comes next.</li>
+          <li><strong>Build the wing.</strong> Research and development of the hand controlled prosthetic leg with his own team. Squirrel, one of the world&apos;s leading wingsuit makers, has already voiced support, and wind tunnel validation comes next.</li>
           <li><strong>Fly 41,000 ft.</strong> The wingsuit jump itself, at the edge of where aerospace begins.</li>
           <li><strong>Jump from space.</strong> Once the world is convinced. More than 700 people have been to space. Only three have ever jumped from the edge of it: Joseph Kittinger, Felix Baumgartner and Alan Eustace. Syam intends to become the fourth.</li>
         </ol>

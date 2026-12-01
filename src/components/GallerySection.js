@@ -6,8 +6,8 @@ export default function GallerySection() {
       <div className="gallery-top">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/shyam-infront-of-plane.png"
-          alt="Syam Kumar with plane"
+          src="/images/new/skydiving-freefall.jpg"
+          alt="Syam Kumar in freefall on a solo skydive"
           className="gallery-main"
           loading="lazy"
         />
@@ -15,22 +15,22 @@ export default function GallerySection() {
       <div className="gallery-grid">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/shyam-in-colorful-shirt.png"
-          alt="Syam in colorful shirt"
+          src="/images/new/paragliding-flight.jpg"
+          alt="Syam Kumar flying a paraglider"
           className="gallery-item"
           loading="lazy"
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/shyam-on-stage.png"
-          alt="Syam on stage"
+          src="/images/new/mountaineering.jpg"
+          alt="Syam Kumar bouldering"
           className="gallery-item"
           loading="lazy"
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/shyam-on-bike.png"
-          alt="Syam on bike"
+          src="/images/new/scuba-diving.jpg"
+          alt="Syam Kumar scuba diving"
           className="gallery-item"
           loading="lazy"
         />
