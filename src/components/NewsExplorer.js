@@ -5,23 +5,34 @@ import Link from 'next/link';
 import { newsData } from '@/data/newsData';
 
 const INTERVIEW_URLS = [
-  'h8BwVrEkfB0', // Josh Talks Malayalam
   'WpzuXaZBmdg', // Aback Media interview
-  'YS-Z-8CzXqc', // my journey talk
+  '2-2pDwsSTzw', // Amrita News interview
   'happiesthealth.com/videos', // Happiest Health story video
 ];
 
+const TALK_URLS = [
+  'h8BwVrEkfB0', // Josh Talks Malayalam
+  'YS-Z-8CzXqc', // my journey talk
+];
+
+const MAGAZINE_OUTLETS = ['The Week', 'Vanitha', 'Vikatan'];
+
 function categoryOf(item) {
-  if (item.type === 'article') return 'articles';
-  if (INTERVIEW_URLS.some((k) => item.url.includes(k))) return 'talks';
+  if (item.type === 'article') {
+    if (MAGAZINE_OUTLETS.some((o) => item.desc.includes(o))) return 'magazines';
+    return 'articles';
+  }
+  if (INTERVIEW_URLS.some((k) => item.url.includes(k))) return 'interviews';
+  if (TALK_URLS.some((k) => item.url.includes(k))) return 'talks';
   return 'videos';
 }
 
 const CATEGORIES = [
-  { key: 'all', label: 'All stories' },
   { key: 'articles', label: 'Articles' },
-  { key: 'talks', label: 'Interviews & Talks' },
+  { key: 'interviews', label: 'Interviews' },
+  { key: 'talks', label: 'Talks' },
   { key: 'videos', label: 'Video stories' },
+  { key: 'magazines', label: 'Magazines' },
 ];
 
 export function NewsCard({ item }) {
@@ -43,19 +54,16 @@ export function NewsCard({ item }) {
 }
 
 export default function NewsExplorer() {
-  const [activeCat, setActiveCat] = useState('all');
-  const [openCat, setOpenCat] = useState(null); // which box shows its years (mobile tap / fallback)
+  const [activeCat, setActiveCat] = useState('articles');
 
-  const itemsFor = (cat) => cat === 'all' ? newsData : newsData.filter((i) => categoryOf(i) === cat);
+  const itemsFor = (cat) => newsData.filter((i) => categoryOf(i) === cat);
   const yearsFor = (cat) => [...new Set(itemsFor(cat).filter((i) => i.year).map((i) => i.year))].sort((a, b) => b - a);
 
   const visible = itemsFor(activeCat);
   const years = yearsFor(activeCat);
   const undated = visible.filter((i) => !i.year);
 
-  const jumpTo = (cat, year) => {
-    setActiveCat(cat);
-    setOpenCat(null);
+  const jumpTo = (year) => {
     requestAnimationFrame(() => {
       setTimeout(() => {
         const el = document.getElementById(year ? `news-year-${year}` : 'news-year-undated');
@@ -71,36 +79,32 @@ export default function NewsExplorer() {
           <div
             key={c.key}
             className={`news-cat-box ${activeCat === c.key ? 'active' : ''}`}
-            onMouseEnter={() => setOpenCat(c.key)}
-            onMouseLeave={() => setOpenCat((o) => (o === c.key ? null : o))}
-            onClick={() => setOpenCat((o) => (o === c.key ? null : c.key))}
+            onClick={() => setActiveCat(c.key)}
           >
             <span className="news-cat-name">{c.label}</span>
             <span className="news-cat-count">{itemsFor(c.key).length}</span>
-            <div className={`news-cat-years ${openCat === c.key ? 'open' : ''}`}>
-              <span className="news-cat-years-label">by year</span>
-              <div className="news-cat-years-pills">
-                {yearsFor(c.key).map((y) => (
-                  <button
-                    key={y}
-                    className="news-pill"
-                    onClick={(e) => { e.stopPropagation(); jumpTo(c.key, y); }}
-                  >
-                    {y}
-                  </button>
-                ))}
-                {itemsFor(c.key).some((i) => !i.year) && (
-                  <button
-                    className="news-pill"
-                    onClick={(e) => { e.stopPropagation(); jumpTo(c.key, null); }}
-                  >
-                    more
-                  </button>
-                )}
-              </div>
-            </div>
           </div>
         ))}
+      </div>
+
+      <div className="news-year-bar">
+        {years.map((y) => (
+          <button
+            key={y}
+            className="news-pill"
+            onClick={() => jumpTo(y)}
+          >
+            {y}
+          </button>
+        ))}
+        {undated.length > 0 && (
+          <button
+            className="news-pill"
+            onClick={() => jumpTo(null)}
+          >
+            more
+          </button>
+        )}
       </div>
 
       <div className="news-wall">

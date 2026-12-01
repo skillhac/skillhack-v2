@@ -4935,7 +4935,7 @@ body {
 /* News category boxes + year-grouped wall */
 .news-cat-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 1rem;
   margin: 2rem 0 0.5rem;
 }
@@ -5051,3 +5051,11 @@ body {
   }
 }
 
+
+/* Always-visible year bar under the category boxes */
+.news-year-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+}
