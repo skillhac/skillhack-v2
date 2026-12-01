@@ -639,8 +639,9 @@ img {
 .hero-stats-item {
   color: var(--yellow);
   font-family: var(--font-head);
-  font-weight: 900;
-  font-size: clamp(1.2rem, 2.5vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: clamp(0.9rem, 1.5vw, 1.2rem);
   text-transform: capitalize;
   letter-spacing: -0.01em;
 }
@@ -4770,12 +4771,11 @@ body {
   margin-bottom: 2.5rem;
 }
 
-/* Gallery: full pictures, one after another */
+/* Gallery: compact masonry, natural aspect ratios, all photos visible */
 .gallery-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  max-width: 1000px;
+  columns: 3;
+  column-gap: 1rem;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.5rem 3rem;
 }
@@ -4786,6 +4786,11 @@ body {
   object-fit: contain;
   border-radius: 14px;
   display: block;
+  margin-bottom: 1rem;
+  break-inside: avoid;
+}
+@media (max-width: 900px) {
+  .gallery-stack { columns: 2; }
 }
 
 /* Ladder hover reveal cards */
@@ -4839,4 +4844,48 @@ body {
   font-size: 0.98rem;
   line-height: 1.75;
   margin: 0 0 0.55rem;
+}
+
+/* Floating social strip */
+.social-strip {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 90;
+}
+.social-strip-link {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #000;
+  color: var(--yellow);
+  justify-content: center;
+  text-decoration: none;
+  overflow: hidden;
+  transition: width 0.25s ease, background 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+.social-strip-link:hover {
+  width: 132px;
+  padding-left: 12px;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.social-strip-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 768px) {
+  .social-strip { right: 10px; gap: 8px; }
+  .social-strip-link { width: 38px; height: 38px; }
+  .social-strip-link:hover { width: 38px; padding-left: 0; justify-content: center; }
+  .social-strip-label { display: none; }
 }

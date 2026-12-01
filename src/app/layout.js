@@ -2,6 +2,7 @@ import { Bricolage_Grotesque, Poppins, Covered_By_Your_Grace, Urbanist } from "n
 import "./globals.css";
 import Loader from "@/components/Loader";
 import Navbar from "@/components/Navbar";
+import SocialStrip from "@/components/SocialStrip";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-head",
@@ -44,6 +45,7 @@ export default function RootLayout({ children }) {
       >
         <Loader />
         <Navbar />
+        <SocialStrip />
         {children}
       </body>
     </html>
