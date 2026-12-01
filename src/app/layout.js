@@ -70,7 +70,6 @@ const personJsonLd = {
   sameAs: [
     "https://www.instagram.com/skillhac/",
     "https://www.linkedin.com/in/syam-kumar-s-s-016279266",
-    "https://www.youtube.com/@skillhac",
     "https://tedxkanke.com/events/anEraofAI.html",
     "https://www.theweek.in/health/cover/2024/07/27/youngest-person-to-skydive-solo-with-a-prosthetic-leg-syamkumar-s-s.html",
     "https://www.newindianexpress.com/cities/kochi/2025/Jan/17/skys-the-limit-2",
