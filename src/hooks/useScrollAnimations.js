@@ -11,7 +11,7 @@ export default function useScrollAnimations() {
     const timer = setTimeout(() => {
       const fadeEls = document.querySelectorAll(
         ".witness-section, .video-section, .featured-video-section, " +
-        ".projects-section, .timeline-section, .gallery-section, " +
+        ".projects-section, .timeline-section, " +
         ".mission-section, .fund-section, .news-section, " +
         ".tcard, .video-card, .gallery-item, .gallery-main, .project-card, " +
         ".phase-wrap, .news-card"
