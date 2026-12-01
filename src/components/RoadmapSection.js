@@ -4,16 +4,18 @@ import { useState } from "react";
 
 export default function RoadmapSection() {
   const [openStep, setOpenStep] = useState(null);
+  const [showAll, setShowAll] = useState(false);
   return (
     <div className="roadmap-section" style={{ maxWidth: '900px', margin: '0 auto 3rem', padding: '0 1.5rem', position: 'relative', zIndex: 5 }}>
         <h2 className="hero-handwritten" style={{ position: 'relative', top: 'auto', left: 'auto', transform: 'none', width: '100%', textAlign: 'center', fontSize: 'clamp(2rem, 4.5vw, 3rem)', marginBottom: '0.9rem' }}>The road to 41,000 ft</h2>
+        <div onMouseEnter={() => setShowAll(true)} onMouseLeave={() => setShowAll(false)}>
         <div style={{ textAlign: 'center', marginBottom: '0.5rem' }}>
-          <span style={{ color: '#f5c400', background: '#000', display: 'inline-block', padding: '0.2rem 1.2rem', borderRadius: '999px', fontWeight: 700, letterSpacing: '0.06em', fontSize: '0.95rem', textTransform: 'uppercase' }}>Step by step</span>
+          <span onClick={() => setShowAll(!showAll)} style={{ color: '#f5c400', background: '#000', display: 'inline-block', padding: '0.2rem 1.2rem', borderRadius: '999px', fontWeight: 700, letterSpacing: '0.06em', fontSize: '0.95rem', textTransform: 'uppercase', cursor: 'pointer' }}>Step by step</span>
         </div>
         <p style={{ textAlign: 'center', maxWidth: '640px', margin: '0.9rem auto 2.5rem', color: 'rgba(0,0,0,0.75)' }}>
           Every step is a real requirement with a number attached. This is what support makes possible.
         </p>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+        {showAll && <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           {[
             ["1", "Where I stand", "USPA B license (B-64775), 100+ solo jumps from 13,000 ft, my own one leg freefall method. Landings were the hardest skill: without a second leg to absorb them, my instructors taught me to land protecting my spine. By jump 32 I was standing landings up."],
             ["2", "C license", "200 jumps total, 60 minutes of controlled freefall, 25 landings within 2 meters of a target, 50 pre-planned formation jumps, and a closed-book written exam. Every jump logged and signed."],
@@ -36,6 +38,7 @@ export default function RoadmapSection() {
               </div>
             </div>
           ))}
+        </div>}
         </div>
       </div>
   );
