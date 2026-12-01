@@ -53,17 +53,7 @@ export default function HeroSection() {
         <p className="hero-subtitle" style={{ marginTop: '0.9rem', letterSpacing: '0.3em', textTransform: 'uppercase', fontSize: '0.95rem', color: 'var(--yellow)', fontWeight: 600 }}>
           Skydiving. Wingsuit. Space.
         </p>
-        <div className="hero-btns-group">
-          <a 
-            href="https://buymeacoffee.com/skillhace" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="btn-fund hero-btn"
-          >
-            Fuel my dream
-          </a>
-          <Link href="/learn" className="btn-outline-dark hero-btn-secondary">Learn</Link>
-        </div>
+
       </div>
 
 
