@@ -93,11 +93,12 @@ export default function SocialStrip() {
   const style = pos
     ? { left: pos.x, top: pos.y, right: "auto", transform: "none" }
     : undefined;
+  const dropUp = pos && typeof window !== "undefined" && pos.y > window.innerHeight - 430;
 
   return (
     <div
       ref={stripRef}
-      className={`social-strip${open ? " open" : ""}${dragging ? " dragging" : ""}${pos ? " free" : ""}`}
+      className={`social-strip${open ? " open" : ""}${dragging ? " dragging" : ""}${pos ? " free" : ""}${dropUp ? " drop-up" : ""}`}
       style={style}
       aria-label="Social links"
     >
