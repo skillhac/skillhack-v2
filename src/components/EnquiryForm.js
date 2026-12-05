@@ -27,8 +27,9 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, s
   const [failed, setFailed] = useState(null);
   const [ref, setRef] = useState("");
   const [sentRef, setSentRef] = useState("");
-  const wantKind = mode === "tunnel" ? "Wind tunnel" : "Dropzone";
-  const kindVenues = VENUES.filter((v) => v.kind === wantKind);
+  const wantKinds = mode === "tunnel" ? ["Wind tunnel"] : mode === "tandem" ? ["Dropzone"] : ["Dropzone", "Wind tunnel"];
+  const wantLabel = mode === "tunnel" ? "wind tunnels" : mode === "tandem" ? "dropzones" : "dropzones and wind tunnels";
+  const kindVenues = VENUES.filter((v) => wantKinds.includes(v.kind));
   const kindCountries = [...new Set(kindVenues.map((v) => v.c))].sort();
   useEffect(() => { if (country) setMore(true); }, [country]);
   const [more, setMore] = useState(false);
@@ -105,7 +106,7 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, s
           <label className="skydive-field">
             <span>Dropzone or wind tunnel</span>
             <select value="" onChange={(e) => { if (e.target.value) { setFull(false); if (!selected.includes(e.target.value)) { if (selected.length >= MAX) setFull(true); else setSelected([...selected, e.target.value]); } } }}>
-              <option value="">{`Choose to add (${kindVenues.filter((v) => !country || v.c === country).length} ${wantKind === "Dropzone" ? "dropzones" : "wind tunnels"})`}</option>
+              <option value="">{`Choose to add (${kindVenues.filter((v) => !country || v.c === country).length} ${wantLabel})`}</option>
               {kindVenues.filter((v) => !country || v.c === country).map((v) => <option key={v.id} value={v.id}>{v.n} ({v.kind}, {v.c})</option>)}
             </select>
           </label>

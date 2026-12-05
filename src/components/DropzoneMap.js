@@ -47,7 +47,7 @@ export default function DropzoneMap() {
     if (!near) return [];
     const out = [];
     if (mode !== "tunnel") near.z.forEach((d) => out.push({ id: `dz:${DROPZONES.findIndex((x) => x.n === d.n)}`, kind: "Dropzone", n: d.n, sub: loc(d) }));
-    if (mode === "tunnel") near.t.forEach((t) => out.push({ id: `tn:${TUNNELS.findIndex((x) => x.n === t.n)}`, kind: "Wind tunnel", n: t.n, sub: t.c }));
+    if (mode !== "tandem") near.t.forEach((t) => out.push({ id: `tn:${TUNNELS.findIndex((x) => x.n === t.n)}`, kind: "Wind tunnel", n: t.n, sub: t.c }));
     return out;
   }, [near, mode]);
 
@@ -115,7 +115,7 @@ export default function DropzoneMap() {
     const l = L.current;
     layer.current.clearLayers();
     const zs = mode === "tunnel" ? [] : near ? near.z : dz;
-    const ts = mode !== "tunnel" ? [] : near ? near.t : TUNNELS;
+    const ts = mode === "tandem" ? [] : near ? near.t : TUNNELS;
     const pin = (x, k) => l.marker([x.la, x.lo], { icon: l.divIcon({ className: "", html: `<span class="fmap-pin fmap-pin-${k}"></span>`, iconSize: [20, 20] }), interactive: false, keyboard: false }).addTo(layer.current);
     if (show !== "tn") zs.forEach((d) => pin(d, "dz"));
     if (show !== "dz") ts.forEach((t) => pin(t, "tn"));
@@ -201,7 +201,7 @@ export default function DropzoneMap() {
         <div className="fmap-mapbox"><div className="fmap-map" ref={el}></div>{hint && <div className="fmap-hint">Use two fingers to move and zoom the map</div>}</div>
         <div className="fmap-key" role="group" aria-label="Show on the map">
           <button type="button" disabled={mode === "tunnel"} className={show === "dz" ? "on" : ""} aria-pressed={show === "dz"} onClick={() => setShow(show === "dz" ? "both" : "dz")}><span className="fmap-pin fmap-pin-dz"></span> Dropzone</button>
-          <button type="button" disabled={mode !== "tunnel"} className={show === "tn" ? "on" : ""} aria-pressed={show === "tn"} onClick={() => setShow(show === "tn" ? "both" : "tn")}><span className="fmap-pin fmap-pin-tn"></span> Wind tunnel</button>
+          <button type="button" disabled={mode === "tandem"} className={show === "tn" ? "on" : ""} aria-pressed={show === "tn"} onClick={() => setShow(show === "tn" ? "both" : "tn")}><span className="fmap-pin fmap-pin-tn"></span> Wind tunnel</button>
           <span className="fmap-keyhint">{show === "both" ? "Tap one to show only that kind. Tap it again to show both." : "Tap it again to show both."}</span>
         </div>
 
