@@ -21,6 +21,19 @@ export default function NewsSection() {
               <span className="news-year-big">{y}</span>
               <span className="news-year-count">{highlights.filter((i) => i.year === y).length} {highlights.filter((i) => i.year === y).length === 1 ? 'story' : 'stories'}</span>
             </header>
+            {y === 2026 && (
+              <div className="news-replies" style={{ margin: '0 auto 1.5rem', maxWidth: 900, padding: '0 1rem' }}>
+                <p style={{ fontWeight: 700, marginBottom: '0.5rem' }}>
+                  Replies to my enquiries so far (conversations only, nothing agreed)
+                </p>
+                <ul style={{ listStyle: 'disc', paddingLeft: '1.25rem', lineHeight: 1.6 }}>
+                  <li><strong>Hurricane Factory Berlin:</strong> replied that they offer adaptive indoor skydiving and coaching, including for flyers with prosthetic limbs, and passed my message to the owner for a fuller reply.</li>
+                  <li><strong>Wingsuit.cloud (Osky):</strong> replied with general guidance on readiness for a wingsuit first flight course.</li>
+                  <li><strong>Skydiving Thailand:</strong> replied to my wingsuit pathway enquiry.</li>
+                  <li><strong>Dan Darby, Arcus Flight:</strong> replied and is open to talking about wingsuit coaching.</li>
+                </ul>
+              </div>
+            )}
             <div className="news-grid news-page-grid">
               {highlights.filter((i) => i.year === y).map((item, i) => (
                 <NewsCard item={item} key={i} />
