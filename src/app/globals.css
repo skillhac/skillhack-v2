@@ -6432,3 +6432,7 @@ body {
 .loader-character:has(.loader-chute.open) .loader-video { opacity: 0; transition: opacity 0.15s; }
 .loader-chute.open .chute-canopy, .loader-chute.open .chute-lines, .loader-chute.open .chute-pilot { display: none !important; }
 @keyframes openPop { 0% { opacity: 0; transform: scale(0.3); } 100% { opacity: 1; transform: scale(1); } }
+
+/* Tiny blurred stand-ins (about 170 bytes each) paint with the first response, before the real posters arrive. */
+.hero-video { background: #1b2a3a url("data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADQBQCdASogABIAPu1mqk+ppSOiMBgIATAdiWIAnTLSb/4F38zZNYIt7P6zEcKNINgyZv07M41WAP1FKX0/nr6ioCv35jjiDCcIfNmJIk10mj6OA89RHFD6qDNiK0AzLgfLBzxrBn0Is9LQTxdCs2XuML/IewxN3BJ+o7WHKGOtvge2lcITyz55U+aIAVUOUQGfSp2ccKkPN/AQAAA=") center / cover no-repeat; }
+.featured-video-player { background: #1b2a3a url("data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACQBACdASogABIAPu1kp02ppaOmMAgBMB2JYgC7ACKIE9N4yCcdPKbMlDs7iuAA/lh6gnIU+RYnFsvyMGfloaq1WA3o26S6FsLp5aDsUwHogPerQhl9AdCH9/2vFGcJbRRxNJWel9wctcw/i3tYrYrhuXg1yBM74TThuiYA") center / cover no-repeat; }

@@ -140,8 +140,8 @@ export default function Loader() {
             <path d="M50.0 45 L113 121" /><path d="M123 45 L115 122" /><path d="M196.0 45 L117 122" /><path d="M87 44 L114 121" /><path d="M159 44 L116 121" />
           </g>
         </svg>
-        <img className="loader-open" src="/images/loading-open.webp" alt="" width="156" height="196" aria-hidden="true" />
-        <img src="/images/loading-reach.webp" alt="" width="1" height="1" style={{ position: "absolute", opacity: 0, pointerEvents: "none" }} aria-hidden="true" />
+        <img className="loader-open" fetchPriority="low" loading="lazy" src="/images/loading-open.webp" alt="" width="156" height="196" aria-hidden="true" />
+        <img src="/images/loading-reach.webp" fetchPriority="low" alt="" width="1" height="1" style={{ position: "absolute", opacity: 0, pointerEvents: "none" }} aria-hidden="true" />
         <div className="char-shadow"></div>
       </div>
       <p className="loader-alt" aria-label="Altitude in feet"><span className="loader-alt-num">{feet.toLocaleString("en-US")}</span> <span className="loader-alt-unit">ft</span></p>

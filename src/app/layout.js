@@ -21,6 +21,7 @@ const coveredByYourGrace = Covered_By_Your_Grace({
   variable: "--font-hand",
   subsets: ["latin"],
   weight: "400",
+  preload: false,
 });
 
 export const metadata = {
