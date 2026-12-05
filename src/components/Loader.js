@@ -22,7 +22,8 @@ export default function Loader() {
     // Wait for the whole page to load and for the hero videos (home page) to be
     // ready to play through. Long fallback so a blocked or failed video can never
     // trap a visitor on this screen.
-    const FALLBACK_MS = 30000;
+    // The 30 s cap counts from the start of the visit (navigation), not from when this code runs.
+    const FALLBACK_MS = Math.max(2500, 29000 - Math.round(performance.now()));
     const MIN_MS = 1000;
     const startedAt = Date.now();
     let finished = false;
@@ -75,7 +76,7 @@ export default function Loader() {
       const v = vidState();
       const load = document.readyState === "complete" ? 1 : document.readyState === "interactive" ? 0.5 : 0.1;
       const pg = pagesSettled / PAGES.length;
-      return { p: 0.15 * load + 0.25 * pg + 0.6 * v.p, ok: load === 1 && pagesSettled === PAGES.length && v.ok };
+      return { p: 0.15 * load + 0.25 * pg + 0.6 * v.p, ok: (load === 1 || (slowLink() && load >= 0.5)) && pagesSettled === PAGES.length && v.ok };
     };
 
     // Altitude: 14,000 ft at the start, 4,500 ft only when everything is loaded.

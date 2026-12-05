@@ -74,6 +74,20 @@ function upgrader(video, base, getTier, setTier) {
         const url = URL.createObjectURL(blob);
         const old = video.src;
         const wasPaused = video.paused, t = video.currentTime;
+        // Hold the current frame as the poster so the swap never shows a blank.
+        const oldPoster = video.getAttribute("poster");
+        try {
+          const c = document.createElement("canvas");
+          c.width = video.videoWidth; c.height = video.videoHeight;
+          c.getContext("2d").drawImage(video, 0, 0);
+          video.poster = c.toDataURL("image/jpeg", 0.8);
+        } catch {}
+        const restore = () => {
+          video.removeEventListener("playing", restore);
+          video.removeEventListener("seeked", restore);
+          setTimeout(() => { if (oldPoster) video.setAttribute("poster", oldPoster); else video.removeAttribute("poster"); }, 300);
+        };
+        video.addEventListener("seeked", restore);
         const onMeta = () => {
           video.removeEventListener("loadedmetadata", onMeta);
           try { video.currentTime = t; } catch {}
