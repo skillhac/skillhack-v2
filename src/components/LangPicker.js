@@ -6,7 +6,7 @@ import { LANGUAGES } from "@/lib/languages";
 // Free language chooser. Nothing is sent to Google until the visitor picks a language.
 // After a pick, Google's translate script loads and translates the page text in the browser.
 const KEY = "sk_lang";
-const NO_TRANSLATE = ".fmap-cards b, .fmap-cards span, .fmap-chosen li, .leaflet-container, .skydive-thanks strong, .nav-logo, .fuel-tip, [data-keep]";
+const NO_TRANSLATE = ".ss-count, .social-strip > button, .social-strip-btn, .loader-alt, .fmap-cards b, .fmap-cards span, .fmap-chosen li, .leaflet-container, .skydive-thanks strong, .nav-logo, .fuel-tip, [data-keep]";
 
 function setCookie(value) {
   const base = "googtrans=" + value + "; path=/; max-age=31536000; SameSite=Lax";
