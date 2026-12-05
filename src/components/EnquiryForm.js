@@ -53,10 +53,11 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, s
     e.preventDefault();
     if (sending) return;
     const form = e.currentTarget;
-    setSending(true);
-    setFailed(null);
     const code = ref || makeRef();
     setRef(code);
+    if (typeof navigator !== "undefined" && !navigator.onLine) { setFailed(fallbackLinks(`${SUBJECT} ${code}`, form)); return; }
+    setSending(true);
+    setFailed(null);
     const { ok } = await submitForm(form, `${SUBJECT} ${code}${chosen.length ? ` - ${chosen.length <= 3 ? names : chosen.length + " places"}` : ""}`);
     setSending(false);
     if (ok) {

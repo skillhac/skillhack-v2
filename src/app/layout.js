@@ -1,6 +1,7 @@
 import { Bricolage_Grotesque, Poppins, Covered_By_Your_Grace } from "next/font/google";
 import "./globals.css";
 import Loader from "@/components/Loader";
+import SwRegister from "@/components/SwRegister";
 import Navbar from "@/components/Navbar";
 import SocialStrip from "@/components/SocialStrip";
 
@@ -100,6 +101,7 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
+        <SwRegister />
         <Loader />
         <Navbar />
         <SocialStrip />

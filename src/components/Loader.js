@@ -52,7 +52,7 @@ export default function Loader() {
 
     const vidState = () => {
       const vids = document.querySelectorAll("video.hero-video, video.featured-video-player");
-      if (!vids.length) return { p: 1, ok: true };
+      if (!vids.length || !navigator.onLine) return { p: 1, ok: true };
       let sum = 0;
       let ok = true;
       vids.forEach((v) => {
