@@ -13,7 +13,6 @@ export const BENEFITS = [
 
 const V_VIEWS = "About 3.8 million public video views, counted Dec 5 2026: Instagram reels featuring him on his profile about 3.7 million (129 reels, including collabs with partner pages, of which at least 1.63 million on his own page, a floor from rounded counters), YouTube videos about him about 117,000 (15 videos), his own YouTube channel 4,559.";
 const V_PRESS = "24 articles in 15 outlets, 2018 to 2026, including The Week, Mathrubhumi and Onmanorama.";
-const V_PRESS_SCALE = "Scale of some outlets, from the Audit Bureau of Circulations (Jul to Dec 2022 average paid copies): Mathrubhumi daily 1,084,215 copies, The Week 76,641 copies. Onmanorama, an online outlet, has about 3.8 million visits a month in Oct 2026 (Semrush, a third-party estimate). These show how big the outlets are. They are not readers of his articles, and no counter exists for those.";
 const V_NOTE = "The 3.6 million (Insights, last 2 years, his own account) and the 3.7 million (public Reels tab, collabs and older reels included) overlap and use different counts, so they are never added together. Public view counters, some rounded. Views are not unique people, and Instagram figures include collab reels.";
 export const VISIBILITY = {
   "Investors": [V_VIEWS, V_PRESS, V_NOTE],
@@ -56,6 +55,6 @@ export const TOTAL = {
     ["24 articles", "in 15 outlets, 2018 to 2026", "Counted from the press list on skillhac.com. No readership counters exist"],
   ],
   audience: "Social media reach: 218,963 Instagram views and 36,113 viewers in the last 90 days (Insights), 65,872 Instagram followers, 4,559 views on his own YouTube channel (public counter, Dec 5 2026). Audience (Insights): 77% men, 60% aged 25 to 34, 73.7% in India and 10.6% in the UAE.",
-  visibility: [V_VIEWS, V_PRESS, V_PRESS_SCALE, V_NOTE, "The 218,963 and 36,113 Instagram figures cover the last 90 days only. The 3.6 million covers the last 2 years. Neither is all time. Press count is the number of articles, not readers."],
+  visibility: [V_VIEWS, V_PRESS, V_NOTE, "The 218,963 and 36,113 Instagram figures cover the last 90 days only. The 3.6 million covers the last 2 years. Neither is all time. The press figure is a count of articles."],
   expected: ["Everyone is shown together, so the same reach is shared and is not added up per partner.", "A milestone such as a record flight would add new content and coverage, but no count can be promised."],
 };
