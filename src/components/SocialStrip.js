@@ -1,4 +1,5 @@
 "use client";
+import FallingChar from "./FallingChar";
 import { useEffect, useRef, useState } from "react";
 
 // YouTube row enabled: owner confirmed the channel.
@@ -140,7 +141,9 @@ export default function SocialStrip() {
         onClick={onClick}
         onPointerCancel={() => { drag.current.active = false; setDragging(false); }}
       >
-        SK
+        <span className="sk-glow" aria-hidden="true" />
+        <span className="sk-wind" aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>
+        <FallingChar uid="sk" className="sk-char" />
       </button>
       <div className="social-strip-icons">
         <span className="social-strip-head">Follow for more</span>
