@@ -1,70 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { submitForm, fallbackLinks } from "@/lib/submitForm";
 import Footer from "@/components/Footer";
 import DropzoneMap from "@/components/DropzoneMap";
-import { DROPZONES, TUNNELS } from "@/data/dropzones";
-
-const VENUES = [
-  ...DROPZONES.map((d, i) => ({ id: `dz:${i}`, kind: "Dropzone", n: d.n, c: d.c, u: d.u || "" })),
-  ...TUNNELS.map((t, i) => ({ id: `tn:${i}`, kind: "Wind tunnel", n: t.n, c: t.c, u: t.u || "" })),
-].sort((a, b) => a.c.localeCompare(b.c) || a.n.localeCompare(b.n));
-const COUNTRIES = [...new Set(VENUES.map((v) => v.c))].sort();
-const makeRef = () => {
-  const a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-  let r = "";
-  for (let i = 0; i < 4; i++) r += a[Math.floor(Math.random() * a.length)];
-  return `SKH-${r}`;
-};
-
-const SUBJECT = "Skydiving enquiry";
 
 export default function SkydiveClient() {
-  const [booked, setBooked] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [failed, setFailed] = useState(null);
-  const [venue, setVenue] = useState("");
-  const [country, setCountry] = useState("");
-  const [ref, setRef] = useState("");
-  const [sentRef, setSentRef] = useState("");
-  const chosen = VENUES.find((v) => v.id === venue);
-
-  const onSubmit = async (e) => {
-    e.preventDefault();
-    if (sending) return;
-    const form = e.currentTarget;
-    setSending(true);
-    setFailed(null);
-    const code = ref || makeRef();
-    setRef(code);
-    const { ok } = await submitForm(form, `${SUBJECT} ${code}${chosen ? ` - ${chosen.n}` : ""}`);
-    setSending(false);
-    if (ok) {
-      setSentRef(code);
-      setBooked(true);
-      try { window.scrollTo({ top: document.getElementById("book")?.offsetTop - 80 || 0, behavior: "smooth" }); } catch {}
-    } else {
-      setFailed(fallbackLinks(SUBJECT, form));
-    }
-  };
-
-  useEffect(() => {
-    setRef(makeRef());
-    const h = (e) => {
-      const v = VENUES.find((x) => x.id === e.detail);
-      if (v) { setCountry(v.c); setVenue(v.id); }
-    };
-    window.addEventListener("skh-enquire", h);
-    return () => window.removeEventListener("skh-enquire", h);
-  }, []);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      setBooked(new URLSearchParams(window.location.search).get("booked") === "1");
-    }
-  }, []);
-
   return (
     <div className="skydive-page">
       <main>
@@ -95,34 +34,6 @@ export default function SkydiveClient() {
         </section>
 
         <DropzoneMap />
-
-        <section className="skydive-section skydive-section-alt" id="need-first">
-          <div className="container skydive-narrow">
-            <h2 className="skydive-heading">What you need first</h2>
-            <p className="skydive-text">
-              There are three ways to start skydiving. For tandem you jump
-              attached to an instructor. The other two are student routes:
-              accelerated freefall (AFF) and instructor-assisted deployment or
-              static line. In the USA, the student routes are part of
-              USPA&apos;s Integrated Student Program, the first step to the A
-              licence. <a href="https://www.uspa.org/members/pathways/your-first-skydive" target="_blank" rel="noopener">USPA: your first skydive</a>
-            </p>
-            <p className="skydive-text">
-              For a USPA A licence you must be a USPA member, complete the
-              A-License Progression Card and reach 25 jumps.{" "}
-              <a href="https://www.uspa.org/members/licenses/a-license-requirements-and-forms" target="_blank" rel="noopener">USPA: A licence requirements</a>{" "}
-              The training steps are set out in the{" "}
-              <a href="https://www.uspa.org/skydiveschool/1" target="_blank" rel="noopener">Integrated Student Program</a>.
-            </p>
-            <p className="skydive-text">
-              Minimum age, medical and weight limits, and what gear you need
-              differ by dropzone and country, so ask the dropzone before you
-              travel. Wind tunnel time is extra training that many skydivers
-              choose, not a rule. These notes follow USPA (USA). Other
-              countries have their own rules.
-            </p>
-          </div>
-        </section>
 
         <section className="skydive-section">
           <div className="container skydive-narrow">
@@ -175,99 +86,34 @@ export default function SkydiveClient() {
           </div>
         </section>
 
-        <section className="skydive-book-section" id="book">
-          <div className="container">
-            <h2 className="skydive-book-heading">Send an enquiry</h2>
-            <p className="skydive-book-sub">
-              This sends me an enquiry only. It is not a booking. Tell me who you
-              are and what you are looking for, and I will write back personally.
+        <section className="skydive-section skydive-section-alt" id="need-first">
+          <div className="container skydive-narrow">
+            <h2 className="skydive-heading">What you need first</h2>
+            <p className="skydive-text">
+              There are three ways to start skydiving. For tandem you jump
+              attached to an instructor. The other two are student routes:
+              accelerated freefall (AFF) and instructor-assisted deployment or
+              static line. In the USA, the student routes are part of
+              USPA&apos;s Integrated Student Program, the first step to the A
+              licence. <a href="https://www.uspa.org/members/pathways/your-first-skydive" target="_blank" rel="noopener">USPA: your first skydive</a>
             </p>
-
-            {booked ? (
-              <div className="skydive-thanks">
-                <p>Thank you. Your enquiry is on its way to me. I will get back to you soon.</p>
-                {sentRef && <p>Your reference is <strong>{sentRef}</strong>. Quote it if you write to us or to the venue.</p>}
-              </div>
-            ) : (
-              <form
-                className="skydive-form"
-                action="https://formsubmit.co/skillhac@gmail.com"
-                method="POST"
-                onSubmit={onSubmit}
-              >
-                <input type="hidden" name="_subject" value="Skydiving enquiry" />
-                <input type="hidden" name="_next" value="https://skillhac.com/skydive/?booked=1" />
-                <input type="text" name="_honey" style={{ display: "none" }} />
-
-                <input type="hidden" name="reference" value={ref} />
-                <input type="hidden" name="venue_name" value={chosen ? chosen.n : ""} />
-                <input type="hidden" name="venue_type" value={chosen ? chosen.kind : ""} />
-                <input type="hidden" name="venue_country" value={chosen ? chosen.c : ""} />
-                <input type="hidden" name="venue_website" value={chosen ? chosen.u : ""} />
-                <input type="hidden" name="passed_to_venue_consent" value="Visitor agreed their details may be passed to the chosen venue" />
-
-                <label className="skydive-field">
-                  <span>Country (to narrow the list)</span>
-                  <select value={country} onChange={(e) => { setCountry(e.target.value); setVenue(""); }}>
-                    <option value="">All countries</option>
-                    {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
-                  </select>
-                </label>
-
-                <label className="skydive-field">
-                  <span>Dropzone or wind tunnel</span>
-                  <select value={venue} onChange={(e) => setVenue(e.target.value)}>
-                    <option value="">No one in particular, just ask Syam</option>
-                    {VENUES.filter((v) => !country || v.c === country).map((v) => <option key={v.id} value={v.id}>{v.n} ({v.kind}, {v.c})</option>)}
-                  </select>
-                </label>
-
-                <label className="skydive-field">
-                  <span>Your name</span>
-                  <input type="text" name="name" required />
-                </label>
-
-                <label className="skydive-field">
-                  <span>Email</span>
-                  <input type="email" name="email" required />
-                </label>
-
-                <label className="skydive-field">
-                  <span>Phone</span>
-                  <input type="tel" name="phone" />
-                </label>
-
-                <label className="skydive-field skydive-field-full">
-                  <span>Message</span>
-                  <textarea name="message" rows="4" placeholder="What would you like to ask?"></textarea>
-                </label>
-
-                <label className="skydive-consent">
-                  <input type="checkbox" name="consent" required />
-                  <span>I agree that my name, email, phone and message will be passed to {chosen ? chosen.n : "the venue I chose"} so they can reply to me. Syam may also keep a copy to follow up. I know this is an enquiry, not a booking.</span>
-                </label>
-
-                <button type="submit" className="btn-fund skydive-submit" disabled={sending}>
-                  {sending ? "Sending..." : "Send enquiry"}
-                </button>
-
-                {sending && (
-                  <p className="skydive-sending" role="status">Sending your message. This can take up to a minute, please keep this page open.</p>
-                )}
-
-                {failed && (
-                  <div className="skydive-error" role="alert">
-                    <p><strong>Sorry, your message did not go through.</strong> Nothing you typed is lost. Please try again, or reach me directly:</p>
-                    <p className="skydive-error-links">
-                      <a href={failed.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp group</a>
-                      <a href={failed.mailto}>Email skillhac@gmail.com</a>
-                    </p>
-                  </div>
-                )}
-              </form>
-            )}
+            <p className="skydive-text">
+              For a USPA A licence you must be a USPA member, complete the
+              A-License Progression Card and reach 25 jumps.{" "}
+              <a href="https://www.uspa.org/members/licenses/a-license-requirements-and-forms" target="_blank" rel="noopener">USPA: A licence requirements</a>{" "}
+              The training steps are set out in the{" "}
+              <a href="https://www.uspa.org/skydiveschool/1" target="_blank" rel="noopener">Integrated Student Program</a>.
+            </p>
+            <p className="skydive-text">
+              Minimum age, medical and weight limits, and what gear you need
+              differ by dropzone and country, so ask the dropzone before you
+              travel. Wind tunnel time is extra training that many skydivers
+              choose, not a rule. These notes follow USPA (USA). Other
+              countries have their own rules.
+            </p>
           </div>
         </section>
+
       </main>
       <Footer />
     </div>

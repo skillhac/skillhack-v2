@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 import { DROPZONES, TUNNELS } from "@/data/dropzones";
+import EnquiryForm from "@/components/EnquiryForm";
 
 const km = (a, b, c, d) => {
   const r = Math.PI / 180;
@@ -10,39 +11,7 @@ const km = (a, b, c, d) => {
   return 12742 * Math.asin(Math.sqrt(x));
 };
 const loc = (d) => (d.t.endsWith(d.c) ? d.t : `${d.t}, ${d.c}`);
-const money = (n) => "$" + n.toLocaleString("en-US");
-const tag = (u) => {
-  try {
-    const x = new URL(u);
-    x.searchParams.set("utm_source", "skillhac.com");
-    x.searchParams.set("utm_medium", "referral");
-    x.searchParams.set("utm_campaign", "map");
-    return x.toString();
-  } catch { return u; }
-};
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
-function dzHtml(d) {
-  const price = d.p
-    ? `<b>Learn (AFF course): about ${money(d.p)}</b>${d.pn ? ` <i>(${esc(d.pn)})</i>` : ""}`
-    : "<b>Price on request</b>, ask the dropzone";
-  return `<div class="fmap-pop"><h4>${esc(d.n)}</h4><p>${esc(loc(d))}</p>
-  <p>${price}</p>
-  ${d.pb ? `<p class="fmap-small">As published: ${esc(d.pb)}</p>` : ""}
-  <p class="fmap-small">Tandem: ${d.tw ? "mentioned on their site" : "check their site"}${d.m ? ` · Open: ${esc(d.m)}` : ""}</p>
-  ${d.tn ? `<p class="fmap-small">Nearest tunnel: ${esc(d.tn)}${d.tk ? `, about ${esc(d.tk)} km` : ""}</p>` : ""}
-  <p class="fmap-small">${d.x ? "Details from their own website, Dec 2026. Price: see their site." : d.v ? "Price checked on the official site" : "Price from our research, Nov 2026. Not rechecked, please confirm."}</p>
-  ${d.u ? `<a class="fmap-link" href="${esc(tag(d.u))}" target="_blank" rel="noopener">Visit their site</a>` : ""}
-  <button type="button" class="fmap-enq" data-enq="dz:${DROPZONES.indexOf(d)}">Send an enquiry about this one</button></div>`;
-}
-function tHtml(t) {
-  return `<div class="fmap-pop"><h4>${esc(t.n)}</h4><p>${esc(t.c)}</p>
-  <p><b>${t.p ? `About ${money(t.p)} an hour` : "Price: see their site"}</b></p>
-  <p class="fmap-small">${t.p ? "From Syam's own plan, Dec 2026. Confirm with the tunnel." : t.x ? "Listed from their own website, Dec 2026." : "No price in our data yet."}</p>
-  <a class="fmap-link" href="${esc(tag(t.u))}" target="_blank" rel="noopener">Visit their site</a>
-  <button type="button" class="fmap-enq" data-enq="tn:${TUNNELS.indexOf(t)}">Send an enquiry about this one</button></div>`;
-}
-
 const BROWSE = [...new Set([...DROPZONES, ...TUNNELS].map((x) => (x.c === "United States" ? "USA" : x.c)))]
   .filter((c) => c !== "Russia" && c !== "Belarus").sort()
   .map((c) => [c, c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")]);
@@ -61,6 +30,7 @@ export default function DropzoneMap() {
   const [hint, setHint] = useState(false);
   const [where, setWhere] = useState("");
   const [show, setShow] = useState("both");
+  const [selected, setSelected] = useState([]);
 
   const dz = useMemo(() => DROPZONES.filter((d) => (mode === "tandem" ? d.tw : mode === "learn" ? d.lr : true)), [mode]);
   const near = useMemo(() => {
@@ -68,6 +38,14 @@ export default function DropzoneMap() {
     const f = (a) => a.map((x) => ({ ...x, d: km(me[0], me[1], x.la, x.lo) })).sort((a, b) => a.d - b.d);
     return { t: f(TUNNELS).slice(0, 3), z: f(dz).slice(0, 6) };
   }, [me, dz]);
+
+  const cards = useMemo(() => {
+    if (!near) return [];
+    const out = [];
+    if (show !== "tn") near.z.forEach((d) => out.push({ id: `dz:${DROPZONES.findIndex((x) => x.n === d.n)}`, kind: "Dropzone", n: d.n, sub: loc(d) }));
+    if (show !== "dz") near.t.forEach((t) => out.push({ id: `tn:${TUNNELS.findIndex((x) => x.n === t.n)}`, kind: "Wind tunnel", n: t.n, sub: t.c }));
+    return out;
+  }, [near, show]);
 
   useEffect(() => {
     let dead = false;
@@ -131,30 +109,15 @@ export default function DropzoneMap() {
   }, []);
 
   useEffect(() => {
-    const h = (e) => {
-      const b = e.target.closest && e.target.closest("[data-enq]");
-      if (!b) return;
-      window.dispatchEvent(new CustomEvent("skh-enquire", { detail: b.getAttribute("data-enq") }));
-      const f = document.getElementById("book");
-      if (f) f.scrollIntoView({ behavior: "smooth", block: "start" });
-    };
-    document.addEventListener("click", h);
-    return () => document.removeEventListener("click", h);
-  }, []);
-
-  useEffect(() => {
     if (!ready) return;
     const l = L.current;
     layer.current.clearLayers();
-    if (show !== "tn") dz.forEach((d) => {
-      l.marker([d.la, d.lo], { icon: l.divIcon({ className: "", html: '<span class="fmap-pin fmap-pin-dz"></span>', iconSize: [20, 20] }), title: d.n })
-        .bindPopup(dzHtml(d), { maxWidth: 260 }).addTo(layer.current);
-    });
-    if (show !== "dz") TUNNELS.forEach((t) => {
-      l.marker([t.la, t.lo], { icon: l.divIcon({ className: "", html: '<span class="fmap-pin fmap-pin-tn"></span>', iconSize: [20, 20] }), title: t.n })
-        .bindPopup(tHtml(t), { maxWidth: 260 }).addTo(layer.current);
-    });
-  }, [ready, dz, show]);
+    const zs = near ? near.z : dz;
+    const ts = near ? near.t : TUNNELS;
+    const pin = (x, k) => l.marker([x.la, x.lo], { icon: l.divIcon({ className: "", html: `<span class="fmap-pin fmap-pin-${k}"></span>`, iconSize: [20, 20] }), interactive: false, keyboard: false }).addTo(layer.current);
+    if (show !== "tn") zs.forEach((d) => pin(d, "dz"));
+    if (show !== "dz") ts.forEach((t) => pin(t, "tn"));
+  }, [ready, dz, show, near]);
 
   useEffect(() => {
     if (!ready || !me || !near) return;
@@ -195,18 +158,11 @@ export default function DropzoneMap() {
       { timeout: 10000 }
     );
   };
-  const open = (x, z) => {
-    if (!map.current) return;
-    map.current.setView([x.la, x.lo], 10);
-    L.current.popup({ maxWidth: 260 }).setLatLng([x.la, x.lo]).setContent(z ? dzHtml(x) : tHtml(x)).openOn(map.current);
-    el.current.scrollIntoView({ behavior: "smooth", block: "center" });
-  };
-
   return (
     <section className="fmap" id="map" aria-label="Find a wind tunnel and a dropzone">
       <div className="container fmap-wrap">
         <h2 className="fmap-title">Find your wind tunnel and dropzone</h2>
-        <p className="fmap-sub">Pick what you want, then type where you are. Tap a pin for details. Zoom with the + and - buttons. On a phone you can also pinch with two fingers. On a laptop, click the map once, then scroll.</p>
+        <p className="fmap-sub">Pick what you want, then type where you are. The pins show where they are. Zoom with the + and - buttons. On a phone you can also pinch with two fingers. On a laptop, click the map once, then scroll.</p>
         <div className="fmap-modes" role="group" aria-label="What do you want to do">
           <button type="button" className={mode === "learn" ? "on" : ""} aria-pressed={mode === "learn"} onClick={() => { setMode("learn"); setShow("both"); }}>Learn to skydive</button>
           <button type="button" className={mode === "tandem" ? "on" : ""} aria-pressed={mode === "tandem"} onClick={() => { setMode("tandem"); setShow("both"); }}>Tandem</button>
@@ -235,24 +191,7 @@ export default function DropzoneMap() {
           <span className="fmap-keyhint">{show === "both" ? "Tap one to show only that kind. Tap it again to show both." : "Tap it again to show both."}</span>
         </div>
 
-        {near && (
-          <div className="fmap-results">
-            <p className="fmap-where">Nearest to {where}, across borders. Distances are in a straight line.</p>
-            {show !== "dz" && <div>
-              <h3>Nearest wind tunnels</h3>
-              {near.t[0].d > 1500 && <p className="fmap-small">No tunnel in our list is close to you. These are the nearest, in other countries or far away.</p>}
-              <ul>{near.t.map((t) => (
-                <li key={t.n}><button type="button" onClick={() => open(t, false)}><b>{t.n}</b><span>{t.c}, about {Math.round(t.d).toLocaleString("en-US")} km · {t.p ? `about ${money(t.p)} an hour` : "price: see their site"}</span></button></li>
-              ))}</ul>
-            </div>}
-            {show !== "tn" && <div>
-              <h3>{mode === "tandem" ? "Nearest dropzones with tandem" : "Nearest dropzones to learn"}</h3>
-              <ul>{near.z.map((d) => (
-                <li key={d.n}><button type="button" onClick={() => open(d, true)}><b>{d.n}</b><span>{loc(d)}, about {Math.round(d.d).toLocaleString("en-US")} km · {mode === "tandem" ? "tandem price: see their site" : d.p ? `learn from about ${money(d.p)}` : d.x ? "price: see their site" : "price on request"}</span></button></li>
-              ))}</ul>
-            </div>}
-          </div>
-        )}
+        <EnquiryForm cards={cards} where={where} selected={selected} setSelected={setSelected} />
         <p className="fmap-note">
           {DROPZONES.length} dropzones and {TUNNELS.length} wind tunnels so far, most in the USA and Europe, more being added. Pins are placed by town, so they are approximate. Prices are in dollars, taken from our own research in November 2026 and not rechecked on each dropzone&apos;s site, except where marked. Other currencies are converted at the November 2026 rate. Please confirm every price and date with the dropzone. Learn to skydive shows only dropzones whose own site mentions student training (such as AFF or static line). Tandem shows only where the dropzone&apos;s site mentions it. Some dropzones were found through OpenStreetMap and confirmed on their own websites. Map data from OpenStreetMap contributors.
         </p>

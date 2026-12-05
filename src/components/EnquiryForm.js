@@ -1,0 +1,177 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { submitForm, fallbackLinks } from "@/lib/submitForm";
+import { DROPZONES, TUNNELS } from "@/data/dropzones";
+
+const SUBJECT = "Skydiving enquiry";
+const MAX = 3;
+export const VENUES = [
+  ...DROPZONES.map((d, i) => ({ id: `dz:${i}`, kind: "Dropzone", n: d.n, c: d.c, u: d.u || "" })),
+  ...TUNNELS.map((t, i) => ({ id: `tn:${i}`, kind: "Wind tunnel", n: t.n, c: t.c, u: t.u || "" })),
+].sort((a, b) => a.c.localeCompare(b.c) || a.n.localeCompare(b.n));
+const BY_ID = Object.fromEntries(VENUES.map((v) => [v.id, v]));
+const COUNTRIES = [...new Set(VENUES.map((v) => v.c))].sort();
+const makeRef = () => {
+  const a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  let r = "";
+  for (let i = 0; i < 4; i++) r += a[Math.floor(Math.random() * a.length)];
+  return `SKH-${r}`;
+};
+
+export default function EnquiryForm({ cards, where, selected, setSelected }) {
+  const [booked, setBooked] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(null);
+  const [ref, setRef] = useState("");
+  const [sentRef, setSentRef] = useState("");
+  const [country, setCountry] = useState("");
+  const [more, setMore] = useState(false);
+  const [full, setFull] = useState(false);
+
+  useEffect(() => {
+    setRef(makeRef());
+    setBooked(new URLSearchParams(window.location.search).get("booked") === "1");
+  }, []);
+
+  const chosen = selected.map((id) => BY_ID[id]).filter(Boolean);
+  const toggle = (id) => {
+    setFull(false);
+    if (selected.includes(id)) return setSelected(selected.filter((x) => x !== id));
+    if (selected.length >= MAX) return setFull(true);
+    setSelected([...selected, id]);
+  };
+  const names = chosen.map((v) => v.n).join("; ");
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    if (sending) return;
+    const form = e.currentTarget;
+    setSending(true);
+    setFailed(null);
+    const code = ref || makeRef();
+    setRef(code);
+    const { ok } = await submitForm(form, `${SUBJECT} ${code}${names ? ` - ${names}` : ""}`);
+    setSending(false);
+    if (ok) {
+      setSentRef(code);
+      setBooked(true);
+      try { window.scrollTo({ top: document.getElementById("book")?.offsetTop - 80 || 0, behavior: "smooth" }); } catch {}
+    } else {
+      setFailed(fallbackLinks(`${SUBJECT} ${code}`, form));
+    }
+  };
+
+  return (
+    <div className="fmap-enq-wrap" id="book">
+      <h2 className="fmap-title">Send an enquiry</h2>
+      <p className="fmap-sub">
+        This sends me an enquiry only. It is not a booking. Pick up to {MAX} places below, tell me who you are, and I will write back personally.
+      </p>
+
+      <h3 className="fmap-cards-title">{where ? `Nearest to ${where}` : "Nearest places"}</h3>
+      {cards.length === 0 ? (
+        <p className="fmap-small fmap-cards-empty">Type your city or country above and press Show nearest, or press Use my location. The nearest places appear here for you to choose.</p>
+      ) : (
+        <ul className="fmap-cards">
+          {cards.map((c) => (
+            <li key={c.id}>
+              <button type="button" className={selected.includes(c.id) ? "on" : ""} aria-pressed={selected.includes(c.id)} onClick={() => toggle(c.id)}>
+                <b>{c.n}</b>
+                <span>{c.sub}</span>
+                <em>{c.kind}</em>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {full && <p className="fmap-msg" role="status">You can pick up to {MAX}. Tap one you picked to remove it.</p>}
+
+      <p className="fmap-more"><button type="button" className="fmap-linkbtn" onClick={() => setMore(!more)} aria-expanded={more}>{more ? "Hide the full list" : "Not here? Choose another place"}</button></p>
+      {more && (
+        <div className="skydive-form fmap-pick">
+          <label className="skydive-field">
+            <span>Country</span>
+            <select value={country} onChange={(e) => setCountry(e.target.value)}>
+              <option value="">All countries</option>
+              {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+          </label>
+          <label className="skydive-field">
+            <span>Dropzone or wind tunnel</span>
+            <select value="" onChange={(e) => { if (e.target.value) { setFull(false); if (!selected.includes(e.target.value)) { if (selected.length >= MAX) setFull(true); else setSelected([...selected, e.target.value]); } } }}>
+              <option value="">Choose to add</option>
+              {VENUES.filter((v) => !country || v.c === country).map((v) => <option key={v.id} value={v.id}>{v.n} ({v.kind}, {v.c})</option>)}
+            </select>
+          </label>
+        </div>
+      )}
+
+      {booked ? (
+        <div className="skydive-thanks">
+          <p>Thank you. Your enquiry is on its way to me. I will get back to you soon.</p>
+          {sentRef && <p>Your reference is <strong>{sentRef}</strong>. Quote it if you write to us or to the venue.</p>}
+        </div>
+      ) : (
+        <form className="skydive-form" action="https://formsubmit.co/skillhac@gmail.com" method="POST" onSubmit={onSubmit}>
+          <input type="hidden" name="_subject" value="Skydiving enquiry" />
+          <input type="hidden" name="_next" value="https://skillhac.com/skydive/?booked=1" />
+          <input type="text" name="_honey" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
+          <input type="hidden" name="reference" value={ref} />
+          <input type="hidden" name="venue_names" value={names} />
+          <input type="hidden" name="venue_types" value={chosen.map((v) => v.kind).join("; ")} />
+          <input type="hidden" name="venue_countries" value={chosen.map((v) => v.c).join("; ")} />
+          <input type="hidden" name="venue_websites" value={chosen.map((v) => v.u).join("; ")} />
+          <input type="hidden" name="passed_to_venue_consent" value="Visitor agreed their details may be passed to the chosen venues" />
+
+          <div className="skydive-field skydive-field-full">
+            <span>Your choices</span>
+            {chosen.length === 0 ? (
+              <p className="fmap-small">Nothing picked yet. You can also send the enquiry without picking, and I will suggest places.</p>
+            ) : (
+              <ul className="fmap-chosen">
+                {chosen.map((v) => (
+                  <li key={v.id}>{v.n} <button type="button" onClick={() => toggle(v.id)} aria-label={`Remove ${v.n}`}>×</button></li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <label className="skydive-field">
+            <span>Your name</span>
+            <input type="text" name="name" required />
+          </label>
+          <label className="skydive-field">
+            <span>Email</span>
+            <input type="email" name="email" required />
+          </label>
+          <label className="skydive-field">
+            <span>Phone</span>
+            <input type="tel" name="phone" />
+          </label>
+          <label className="skydive-field skydive-field-full">
+            <span>Message</span>
+            <textarea name="message" rows="4" placeholder="What would you like to ask?"></textarea>
+          </label>
+
+          <label className="skydive-consent">
+            <input type="checkbox" name="consent" required />
+            <span>I agree that my name, email, phone and message will be passed to {chosen.length ? names : "the places I chose"} so they can reply to me. Syam may also keep a copy to follow up. I know this is an enquiry, not a booking.</span>
+          </label>
+
+          <button type="submit" className="btn-fund skydive-submit" disabled={sending}>{sending ? "Sending..." : "Send enquiry"}</button>
+          {sending && <p className="skydive-sending" role="status">Sending your message. This can take up to a minute, please keep this page open.</p>}
+          {failed && (
+            <div className="skydive-error" role="alert">
+              <p><strong>Sorry, your message did not go through.</strong> Nothing you typed is lost. Please try again, or reach me directly:</p>
+              <p className="skydive-error-links">
+                <a href={failed.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp group</a>
+                <a href={failed.mailto}>Email skillhac@gmail.com</a>
+              </p>
+            </div>
+          )}
+        </form>
+      )}
+    </div>
+  );
+}
