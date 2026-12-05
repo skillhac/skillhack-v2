@@ -37,7 +37,7 @@ export default function HomeVision() {
               <p>B license done, 100+ jumps. Next: C license at 200 jumps with 25 precision landings, then D license at 500.</p>
               <p>Accuracy landing training, a parachute downsizing course, and serious wind tunnel work, vertical and horizontal.</p>
               <p>This is the jump support the mission needs first.</p>
-              <p><strong>When and cost:</strong> now to 2028, about Rs 12 to 26 lakh ($12,900 to 28,000) to reach D. Canopy: 190 sq ft today, then 170 and 150 sq ft, each new main about $2,800 (Rs 2.6 lakh). Estimates.</p>
+              <p><strong>When and cost:</strong> now to 2028, about $12,900 to 28,000 to reach D. Canopy: 190 sq ft today, then 170 and 150 sq ft, each new main about $2,800. Estimates.</p>
             </div>
           </div>
           <div className={`ladder-card${openCard === 2 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 2 ? null : 2)}>
@@ -49,7 +49,7 @@ export default function HomeVision() {
               <p>The engineered prosthetic leg completes in January 2027.</p>
               <p>Wind tunnel research and development with Squirrel, who already support the mission.</p>
               <p>The plan: a tie up with Ontario Tech ACE, Canada&apos;s climatic aerodynamic wind tunnel, where wingsuit world record research happens.</p>
-              <p><strong>When and cost:</strong> leg January 2027, research 2028, about Rs 3 to 25 lakh ($3,200 to 26,900). Wingsuit and container about Rs 5 lakh ($5,400). Estimates.</p>
+              <p><strong>When and cost:</strong> leg January 2027, research 2028, about $3,200 to 26,900. Wingsuit and container about $5,400. Estimates.</p>
             </div>
           </div>
           <div className={`ladder-card${openCard === 3 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 3 ? null : 3)}>
@@ -59,7 +59,7 @@ export default function HomeVision() {
             </div>
             <div className="ladder-detail">
               <p>With these wings, prove that a body like mine can fly a wingsuit from 41,000 ft. Documented, measured, undeniable.</p>
-              <p><strong>When and cost:</strong> 2029, aircraft slot about Rs 14 to 22 lakh ($15,000 to 23,700). Total with the leg research Rs 45 to 70 lakh ($48,400 to 75,300). Estimates.</p>
+              <p><strong>When and cost:</strong> 2029, aircraft slot about $15,000 to 23,700. Total with the leg research $48,400 to 75,300. Estimates.</p>
             </div>
           </div>
           <div className={`ladder-card${openCard === 4 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 4 ? null : 4)}>

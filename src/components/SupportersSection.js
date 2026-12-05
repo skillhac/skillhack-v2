@@ -12,6 +12,9 @@ export default function SupportersSection() {
     ["Communities", "Local and international communities walking this road with me."],
     ["Partners", "Organisations and community partners who work with the mission."],
     ["Media partners", "Press, channels and creators who tell the story."],
+    ["Prosthetics and engineering partners", "Makers of limbs, harnesses and flight gear who build with the mission."],
+    ["Coaching and performance team", "Coaches, tunnel instructors, therapists and trainers behind each jump."],
+    ["Foundations and charities", "Foundations and charities that back the mission and the people it serves."],
     ["Gear and technology partners", "Parachute, wingsuit, oxygen, tunnel and tech partners who equip the mission."],
     ["Medical and research partners", "Hospitals, doctors and universities who study and safeguard the flight."],
   ];
