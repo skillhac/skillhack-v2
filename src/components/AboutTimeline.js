@@ -137,8 +137,8 @@ export default function AboutTimeline() {
             closer.
           </p>
           <p>
-            My nephrologist at KIMS Health certified me in June 2025 as fit to continue skydives at higher altitudes, and I was the
-            only Asian athlete selected for the 2026 International Indoor Para Skydiving
+            My nephrologist at KIMS Health certified me in June 2025 as fit to continue skydives at higher altitudes, and I was
+            selected for the 2026 International Indoor Para Skydiving
             World Series in France. I have stood on the TEDx stage, and 65.9K people
             follow the journey on Instagram.
           </p>
@@ -162,16 +162,16 @@ export default function AboutTimeline() {
       text: (
         <>
           <p>
-            First, Munich. In March 2027 I compete at the 1st World Championships of
-            Para Skydiving, carrying the mission onto the sport&apos;s biggest stage.
+            First, Munich. In March 2027 I am aiming to compete at the Indoor Para Skydiving
+            World Championships near Munich, entry through the Aero Club of India, carrying the mission onto the sport&apos;s biggest stage.
           </p>
           <p>
             Then the jump the whole mission points toward: a wingsuit flight from
             41,000 ft, the edge of the stratosphere. The path there is engineering, not
-            willpower. Wind tunnel research and development with Squirrel, who already
-            support the mission. A planned tie up with Ontario Tech ACE, Canada&apos;s
-            climatic aerodynamic wind tunnel, where wingsuit world record research
-            happens. A thermal life support suit and redundant oxygen. Progressive jump
+            willpower. Wind tunnel research and development, with wingsuit maker Squirrel
+            (in conversation, nothing agreed in writing yet). I hope to approach a
+            climatic wind tunnel such as Ontario Tech ACE in Canada; there is no
+            agreement yet. A thermal life support suit and redundant oxygen. Progressive jump
             validation, every test done in public.
           </p>
           <p>

@@ -50,7 +50,7 @@ export default function SpeakingClient() {
               <span className="skydive-h1-sub">Bring my story to your stage</span>
             </h1>
             <p className="skydive-hero-intro">
-              I am Syam Kumar S S, India&apos;s first para skydiver. I speak about
+              I am Syam Kumar S S, a para skydiver from India. I speak about
               courage, resilience, and what is still possible when the body you are
               born with does not get the final word. Tell me about your event and I
               will write back personally.

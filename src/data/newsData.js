@@ -35,7 +35,6 @@ export const newsData = [
   { type: "video", year: 2024, title: "The Malayali who flew above adversity", desc: "YouTube", url: "https://youtu.be/6j9BMbotMj8", image: "https://img.youtube.com/vi/6j9BMbotMj8/hqdefault.jpg" },
   { type: "video", year: 2025, title: "The story of a youngster who flew after 16 surgeries", desc: "YouTube", url: "https://youtu.be/2LKfg3R45No", image: "https://img.youtube.com/vi/2LKfg3R45No/hqdefault.jpg" },
   { type: "video", year: 2024, title: "Turning pain into gain: Josh Talks Malayalam", desc: "YouTube", url: "https://youtu.be/h8BwVrEkfB0", image: "https://img.youtube.com/vi/h8BwVrEkfB0/hqdefault.jpg" },
-  { type: "video", year: 2024, title: "Target: a jump from 127,000 ft", desc: "YouTube", url: "https://youtu.be/LFXZcXAwgds", image: "https://img.youtube.com/vi/LFXZcXAwgds/hqdefault.jpg" },
   { type: "video", year: 2025, title: "World's youngest amputee skydiver and paragliding pilot", desc: "YouTube", url: "https://youtu.be/aPSY_si8wnw", image: "https://img.youtube.com/vi/aPSY_si8wnw/hqdefault.jpg" },
   { type: "video", year: 2020, title: "The toughest climbs in Trivandrum on one leg", desc: "YouTube", url: "https://youtu.be/uYqCRPbK_UU", image: "https://img.youtube.com/vi/uYqCRPbK_UU/hqdefault.jpg" },
   { type: "video", year: 2020, title: "Cycling motivation: the unsung hero of cycling", desc: "YouTube", url: "https://youtu.be/TDPv6BDBrzQ", image: "https://img.youtube.com/vi/TDPv6BDBrzQ/hqdefault.jpg" },

@@ -23,15 +23,15 @@ const coveredByYourGrace = Covered_By_Your_Grace({
 });
 
 export const metadata = {
-  title: "Syam Kumar S S | India's First Para Skydiver",
+  title: "Syam Kumar S S | Para Skydiver from India",
   description:
-    "Syam Kumar S S is India's first para skydiver, a world record holder and TEDx speaker. Born with spina bifida, he survived 16 surgeries and a kidney transplant. Now he is preparing to fly a wingsuit from 41,000 ft on a prosthetic leg.",
+    "Syam Kumar S S is a para skydiver from India, an International Book of Records entry holder and TEDx speaker. Born with spina bifida, he survived 16 surgeries and a kidney transplant. Now he is preparing to fly a wingsuit from 41,000 ft on a prosthetic leg.",
   metadataBase: new URL("https://skillhac.com"),
   alternates: { canonical: "https://skillhac.com/" },
   openGraph: {
-    title: "Syam Kumar S S | India's First Para Skydiver",
+    title: "Syam Kumar S S | Para Skydiver from India",
     description:
-      "World record holder and TEDx speaker. Born with spina bifida, 16 surgeries, a kidney transplant. Now preparing to fly a wingsuit from 41,000 ft on a prosthetic leg.",
+      "International Book of Records entry holder and TEDx speaker. Born with spina bifida, 16 surgeries, a kidney transplant. Now preparing to fly a wingsuit from 41,000 ft on a prosthetic leg.",
     url: "https://skillhac.com",
     siteName: "Syam Kumar S S",
     type: "website",
@@ -40,15 +40,15 @@ export const metadata = {
         url: "/images/highlight-image.png",
         width: 1200,
         height: 1200,
-        alt: "Syam Kumar S S, India's first para skydiver",
+        alt: "Syam Kumar S S, a para skydiver from India",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Syam Kumar S S | India's First Para Skydiver",
+    title: "Syam Kumar S S | Para Skydiver from India",
     description:
-      "World record holder and TEDx speaker preparing to fly a wingsuit from 41,000 ft on a prosthetic leg.",
+      "International Book of Records entry holder and TEDx speaker preparing to fly a wingsuit from 41,000 ft on a prosthetic leg.",
     images: ["/images/highlight-image.png"],
   },
   icons: {
@@ -62,7 +62,7 @@ const personJsonLd = {
   name: "Syam Kumar S S",
   alternateName: "Syam Kumar",
   description:
-    "Indian para skydiver, world record holder and TEDx speaker. Born with spina bifida, survived 16 surgeries and a kidney transplant, and now preparing to fly a wingsuit from 41,000 ft on a prosthetic leg.",
+    "Indian para skydiver, International Book of Records entry holder and TEDx speaker. Born with spina bifida, survived 16 surgeries and a kidney transplant, and now preparing to fly a wingsuit from 41,000 ft on a prosthetic leg.",
   url: "https://skillhac.com",
   image: "https://skillhac.com/images/highlight-image.png",
   jobTitle: "Para Skydiver",

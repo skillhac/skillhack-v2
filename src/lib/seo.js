@@ -3,7 +3,7 @@ const IMG = {
   url: "/images/highlight-image.png",
   width: 1200,
   height: 1200,
-  alt: "Syam Kumar S S, India's first para skydiver",
+  alt: "Syam Kumar S S, a para skydiver from India",
 };
 
 export function seo({ title, description, path }) {

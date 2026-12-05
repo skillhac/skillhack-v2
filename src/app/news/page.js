@@ -2,7 +2,7 @@ import { seo } from "@/lib/seo";
 export const metadata = seo({
   title: "In the News | Syam Kumar S S",
   description:
-    "Press coverage of Syam Kumar S S, India's first para skydiver: articles, interviews, talks and video stories from 2018 to today.",
+    "Press coverage of Syam Kumar S S, a para skydiver from India: articles, interviews, talks and video stories from 2018 to today.",
   path: "/news/",
 });
 

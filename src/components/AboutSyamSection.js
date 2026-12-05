@@ -8,7 +8,7 @@ export default function AboutSyamSection() {
         I was born with spina bifida. Sixteen surgeries, the amputation
         of my right leg, three years on dialysis, and a kidney transplant from
         my mother in 2022 could not stop me. Today I am a licensed skydiver,
-        a paragliding pilot with two world records, and a TEDx speaker. My next
+        a paragliding pilot with two International Book of Records entries, and a TEDx speaker. My next
         target is a wingsuit jump from 41,000 ft, and one day, space.
       </p>
       <div className="home-vision-btn-wrap">

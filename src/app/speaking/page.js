@@ -4,7 +4,7 @@ import SpeakingClient from "@/components/SpeakingClient";
 export const metadata = seo({
   title: "Book Syam Kumar S S | Speaking",
   description:
-    "Book Syam Kumar S S, India's first para skydiver and TEDx speaker, for your event. Talks on courage, resilience, and what is still possible.",
+    "Book Syam Kumar S S, a para skydiver from India and TEDx speaker, for your event. Talks on courage, resilience, and what is still possible.",
   path: "/speaking/",
 });
 

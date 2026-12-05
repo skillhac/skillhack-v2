@@ -47,8 +47,8 @@ export default function HomeVision() {
             </div>
             <div className="ladder-detail">
               <p>The engineered prosthetic leg completes in January 2027.</p>
-              <p>Wind tunnel research and development with Squirrel, who already support the mission.</p>
-              <p>The plan: a tie up with Ontario Tech ACE, Canada&apos;s climatic aerodynamic wind tunnel, where wingsuit world record research happens.</p>
+              <p>Wind tunnel research and development, with wingsuit maker Squirrel (in conversation, nothing agreed in writing yet).</p>
+              <p>I hope to approach a climatic wind tunnel such as Ontario Tech ACE in Canada. There is no agreement yet.</p>
               <p><strong>When and cost:</strong> leg January 2027, research 2028, about $3,200 to 26,900. Wingsuit and container about $5,400. Estimates.</p>
             </div>
           </div>

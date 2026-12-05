@@ -20,13 +20,13 @@ export default function WitnessSection() {
           <h3 className="witness-col-title">My Mission</h3>
           <div className="witness-mission-list">
             <div className="witness-mission-item">
-              <span className="witness-mission-highlight">1st World Championships</span> Munich, March 2027 (only Asian athlete)
+              <span className="witness-mission-highlight">World Championships</span> Munich, March 2027 (aiming to compete)
             </div>
             <div className="witness-mission-item">
               <span className="witness-mission-highlight">FAI Indoor Skydiving</span> World Championship &amp; World Cups
             </div>
             <div className="witness-mission-item">
-              <span className="witness-mission-highlight">Tom Cruise</span> Cliff Jump
+              <span className="witness-mission-highlight">Cliff Jump</span> Film Idea
             </div>
             <div className="witness-mission-item">
               <span className="witness-mission-highlight">41,000 ft</span> Wingsuit Flying
@@ -76,7 +76,7 @@ export default function WitnessSection() {
               <span className="witness-mission-highlight">100+</span> Solo Skydives
             </div>
             <div className="witness-mission-item">
-              <span className="witness-mission-highlight">2</span> World Records
+              <span className="witness-mission-highlight">2</span> International Book of Records entries
             </div>
             <div className="witness-mission-item">
               <span className="witness-mission-highlight">B License</span> Skydiver
@@ -88,7 +88,7 @@ export default function WitnessSection() {
               <span className="witness-mission-highlight">1,000 km</span> Cycling in 6 days
             </div>
             <div className="witness-mission-item">
-              <span className="witness-mission-highlight">Only Asian athlete</span> Indoor Para Skydiving World Series 2026
+              <span className="witness-mission-highlight">Indoor Para Skydiving</span> World Series 2026, France
             </div>
           </div>
           <div className="witness-achievement-btn">
