@@ -11,9 +11,9 @@ export const BENEFITS = [
   ["Medical research partners", "Possible benefit: a rare case to study, with the athlete's consent and under your own ethics rules.", "In return: his cooperation and, where agreed, flight and performance data from the wind-tunnel and wingsuit work, and credit on any published result."],
 ];
 
-const V_VIEWS = "About 841,000 public video views across sampled Instagram reels and YouTube videos about Syam (Instagram reels 786,528 across 51 reels; YouTube videos on other channels 49,615; own channel 4,464).";
+const V_VIEWS = "About 3.8 million public video views, counted Dec 5 2026: Instagram reels shown on his profile about 3.7 million (129 reels, including collabs with partner pages, a floor from rounded counters), YouTube videos about him about 117,000 (15 videos), his own YouTube channel 4,559.";
 const V_PRESS = "24 articles in 15 outlets, 2018 to 2026, including The Week, Mathrubhumi and Onmanorama.";
-const V_NOTE = "Public view counters as of 4 December 2026. Some counters are rounded and views are not unique people.";
+const V_NOTE = "Public view counters, some rounded. Views are not unique people, and Instagram figures include collab reels.";
 export const VISIBILITY = {
   "Investors": [V_VIEWS, V_PRESS, V_NOTE],
   "Sponsors": [V_VIEWS, V_PRESS, V_NOTE],
@@ -29,7 +29,7 @@ export const VISIBILITY = {
 
 
 // Expected visibility: estimates only, never promises. Each line shows its basis.
-const E_MATH = "Basis: Syam's counted Instagram reels average about 15,000 views each (786,528 views over 51 reels). If a milestone produces 10 to 20 new reels or videos at that average, that is roughly 150,000 to 300,000 public views. The 10 to 20 is an assumption, and an average can hide a few big reels and many small ones.";
+const E_MATH = "Basis: reels shown on his profile average about 28,000 views each (3.7 million views over 129 reels, collabs included). If a milestone produces 10 to 20 new reels or videos at that average, that is roughly 280,000 to 560,000 public views. The 10 to 20 is an assumption, and an average can hide a few big reels and many small ones.";
 const E_SCALE = "For scale only: Red Bull Stratos in 2012, backed by a major brand, had more than 8 million concurrent live viewers on YouTube at its peak (Guinness World Records). That is a different budget and media scale and is not an expectation for this mission.";
 const E_PRESS = "Basis: 24 articles in 15 outlets between 2018 and 2026, with his past outlets as the starting point. A milestone such as a record flight may draw more coverage, but no article count can be promised.";
 export const EXPECTED = {
@@ -49,12 +49,12 @@ export const EXPECTED = {
 export const TOTAL = {
   inReturn: "Everyone who stands with the mission, partners and volunteers together, gets named credit on skillhac.com, progress updates at each milestone, and a place in the story and content as it happens. Volunteers also take part from the inside through the volunteer group.",
   highlights: [
-    ["218,963", "Instagram views, last 90 days", "Instagram Insights, last 90 days"],
-    ["36,113", "Instagram viewers, last 90 days", "Instagram Insights, last 90 days"],
-    ["65,872", "Instagram followers", "Instagram Insights"],
-    ["24 articles", "in 15 outlets, 2018 to 2026", "Counted from the press list on skillhac.com"],
+    ["3.7 million", "views on reels shown on his Instagram profile, collabs with partner pages included", "Counted from the Reels tab on Dec 5 2026, 129 reels, a floor from rounded counters"],
+    ["218,963", "Instagram views in the last 90 days, seen by 36,113 viewers", "Instagram Insights, last 90 days"],
+    ["116,984", "views on 15 YouTube videos and podcasts by others about him", "Counted from public YouTube counters on Dec 5 2026, 97K of it on two 2020 videos"],
+    ["24 articles", "in 15 outlets, 2018 to 2026", "Counted from the press list on skillhac.com. No readership counters exist"],
   ],
-  audience: "Instagram audience (Insights): 77% men, 60% aged 25 to 34, 73.7% in India and 10.6% in the UAE.",
-  visibility: [V_PRESS, "Instagram figures are from the account's own Insights for the last 90 days, not all time. Press count is the number of articles, not readers."],
+  audience: "Social media reach: 36,113 Instagram viewers in the last 90 days (Insights), 65,872 Instagram followers, 4,559 views on his own YouTube channel (public counter, Dec 5 2026). Audience (Insights): 77% men, 60% aged 25 to 34, 73.7% in India and 10.6% in the UAE.",
+  visibility: [V_VIEWS, V_PRESS, V_NOTE, "Instagram Insights figures cover the last 90 days only, not all time. Press count is the number of articles, not readers."],
   expected: ["Everyone is shown together, so the same reach is shared and is not added up per partner.", "A milestone such as a record flight would add new content and coverage, but no count can be promised."],
 };
