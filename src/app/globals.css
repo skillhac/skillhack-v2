@@ -6236,23 +6236,23 @@ body {
 .ladder-card .ladder-detail { max-height: none; opacity: 1; margin-top: 0.8rem; }
 @media (max-width: 700px) { .supporters-grid > .supporters-card { grid-column: auto !important; } }
 
-/* Attention ring on the SK button: bright rotating dashed yellow ring with a pulsing glow. Off for reduced motion. */
+/* Attention ring on the SK button: bright rotating dashed parrot green ring with a pulsing glow. Off for reduced motion. */
 .social-strip-toggle { position: relative; }
 .social-strip-toggle::after {
   content: "";
   position: absolute;
   inset: -9px;
   border-radius: 999px;
-  border: 4px dashed #FFE600;
-  box-shadow: 0 0 14px 3px rgba(255, 230, 0, 0.9), inset 0 0 10px 1px rgba(255, 230, 0, 0.7);
+  border: 4px dashed #76FF03;
+  box-shadow: 0 0 14px 3px rgba(118, 255, 3, 0.9), inset 0 0 10px 1px rgba(118, 255, 3, 0.7);
   pointer-events: none;
   animation: sk-ring-spin 4s linear infinite, sk-ring-glow 1.4s ease-in-out infinite;
 }
 .social-strip.open .social-strip-toggle::after { animation-duration: 8s, 1.4s; }
 @keyframes sk-ring-spin { to { transform: rotate(360deg); } }
 @keyframes sk-ring-glow {
-  0%, 100% { box-shadow: 0 0 10px 2px rgba(255, 230, 0, 0.7), inset 0 0 8px 1px rgba(255, 230, 0, 0.5); }
-  50% { box-shadow: 0 0 26px 8px rgba(255, 230, 0, 1), inset 0 0 14px 3px rgba(255, 230, 0, 0.9); }
+  0%, 100% { box-shadow: 0 0 10px 2px rgba(118, 255, 3, 0.7), inset 0 0 8px 1px rgba(118, 255, 3, 0.5); }
+  50% { box-shadow: 0 0 26px 8px rgba(118, 255, 3, 1), inset 0 0 14px 3px rgba(118, 255, 3, 0.9); }
 }
 @media (prefers-reduced-motion: reduce) {
   .social-strip-toggle::after { animation: none; }
