@@ -12,19 +12,19 @@ export default function LearnPage() {
     {
       title: "Skydiving",
       description: "Experience the ultimate freedom of flight. Syam, an adaptive skydiver, shares his journey and offers guidance for those looking to defy gravity.",
-      image: "/images/skydiving.JPG",
+      image: "/images/skydiving.webp",
       whatsappMsg: "Hi Syam, I'm interested in learning more about Skydiving!"
     },
     {
       title: "Calisthenics",
       description: "Master your bodyweight. Learn the fundamentals of strength, balance, and control from someone who has rebuilt his physical capabilities from scratch.",
-      image: "/images/handstand.jpg",
+      image: "/images/handstand.webp",
       whatsappMsg: "Hi Syam, I'm interested in learning more about Calisthenics!"
     },
     {
       title: "Scuba Diving",
       description: "Dive into the depths. Discover the serene world underwater and learn adaptive diving techniques that prove the ocean is accessible to everyone.",
-      image: "/images/scubadiving.JPG",
+      image: "/images/scubadiving.webp",
       whatsappMsg: "Hi Syam, I'm interested in learning more about Scuba Diving!"
     },
     {
@@ -61,7 +61,7 @@ export default function LearnPage() {
         {/* Section 01: Skydiving */}
         <section className="sport-section skydiving-section">
           <div className="sport-bg-image-wrap">
-            <img src="/images/skydiving.JPG" alt="Skydiving" className="sport-bg-image" />
+            <img src="/images/skydiving.webp" alt="Skydiving" className="sport-bg-image" />
             <div className="sport-overlay-dark"></div>
           </div>
           <div className="sport-container container">
@@ -107,7 +107,7 @@ export default function LearnPage() {
                 </a>
               </div>
               <div className="sport-image-box">
-                <img src="/images/handstand.jpg" alt="Calisthenics" className="sport-featured-img" />
+                <img src="/images/handstand.webp" alt="Calisthenics" className="sport-featured-img" />
               </div>
             </div>
           </div>
@@ -116,7 +116,7 @@ export default function LearnPage() {
         {/* Section 03: Scuba Diving */}
         <section className="sport-section scuba-section">
           <div className="sport-bg-image-wrap">
-            <img src="/images/scubadiving.JPG" alt="Scuba Diving" className="sport-bg-image" />
+            <img src="/images/scubadiving.webp" alt="Scuba Diving" className="sport-bg-image" />
             <div className="sport-overlay-darker"></div>
           </div>
           <div className="sport-container container">

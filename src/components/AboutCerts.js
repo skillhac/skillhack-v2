@@ -13,10 +13,10 @@ export default function AboutCerts() {
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
             {[
-              { src: '/images/new/uspa-license.jpg', alt: 'USPA skydiving license of Syam Kumar S S', label: 'USPA Skydiving License' },
-              { src: '/images/new/paragliding-license.jpg', alt: 'Paragliding pilot certificate of Syam Kumar S S', label: 'Paragliding Pilot Certificate' },
-              { src: '/images/new/high-altitude-fitness-cert.png', alt: 'KIMS medical fitness certificate clearing Syam Kumar S S for high altitude skydives after kidney transplant', label: 'High Altitude Fitness Certificate' },
-              { src: '/images/new/aff-training-certificate.jpg', alt: 'KIMS medical certificate for AFF skydiving training, Syam Kumar S S', label: 'AFF Training Medical Certificate' },
+              { src: '/images/new/uspa-license.webp', alt: 'USPA skydiving license of Syam Kumar S S', label: 'USPA Skydiving License' },
+              { src: '/images/new/paragliding-license.webp', alt: 'Paragliding pilot certificate of Syam Kumar S S', label: 'Paragliding Pilot Certificate' },
+              { src: '/images/new/high-altitude-fitness-cert.webp', alt: 'KIMS medical fitness certificate clearing Syam Kumar S S for high altitude skydives after kidney transplant', label: 'High Altitude Fitness Certificate' },
+              { src: '/images/new/aff-training-certificate.webp', alt: 'KIMS medical certificate for AFF skydiving training, Syam Kumar S S', label: 'AFF Training Medical Certificate' },
             ].map((cert) => (
               <div key={cert.src}
                 onMouseEnter={() => setOpenCert(cert.src)}

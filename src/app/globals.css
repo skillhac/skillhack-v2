@@ -4891,7 +4891,7 @@ body {
 .ladder-card:focus-within .ladder-detail,
 .ladder-card:focus .ladder-detail,
 .ladder-card.open .ladder-detail {
-  max-height: 500px;
+  max-height: 3000px;
   opacity: 1;
   margin-top: 0.8rem;
 }

@@ -36,7 +36,7 @@ export default function HeroSection() {
           muted
           loop
           playsInline
-            poster="/images/hero-bg-poster.jpg"
+            poster="/images/hero-bg-poster.webp"
           preload="metadata"
           ref={heroVideoRef}
         ></video>

@@ -38,7 +38,7 @@ export default function SpeakingClient() {
       <main>
         <section className="skydive-hero">
           <div className="skydive-hero-bg">
-            <img src="/images/skydiving.JPG" alt="Syam Kumar S S speaking on stage" />
+            <img src="/images/skydiving.webp" alt="Syam Kumar S S speaking on stage" />
             <div className="skydive-hero-overlay"></div>
           </div>
           <div className="container skydive-hero-content">

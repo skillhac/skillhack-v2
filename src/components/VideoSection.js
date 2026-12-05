@@ -77,7 +77,7 @@ export default function VideoSection() {
                   <div
                     className="video-thumb-v2"
                     style={{
-                      backgroundImage: `url(https://img.youtube.com/vi/${video.id}/maxresdefault.jpg)`,
+                      backgroundImage: `url(https://img.youtube.com/vi/${video.id}/hqdefault.jpg)`,
                       backgroundSize: 'cover',
                       backgroundPosition: 'center',
                       border: 'none'

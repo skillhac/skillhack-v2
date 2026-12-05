@@ -1,25 +1,25 @@
 export default function GallerySection() {
   const gridImages = [
-    { src: "/images/new/paragliding-flight.jpg", alt: "Syam Kumar S S paragliding over the hills" },
-    { src: "/images/new/mountaineering.jpg", alt: "Syam Kumar S S climbing a rock face" },
-    { src: "/images/new/scuba-diving.jpg", alt: "Syam Kumar S S scuba diving underwater" },
+    { src: "/images/new/paragliding-flight.webp", alt: "Syam Kumar S S paragliding over the hills" },
+    { src: "/images/new/mountaineering.webp", alt: "Syam Kumar S S climbing a rock face" },
+    { src: "/images/new/scuba-diving.webp", alt: "Syam Kumar S S scuba diving underwater" },
     { src: "/images/gallery/2026-03-13 15.26.39.jpg", alt: "Syam Kumar S S doing a full split during martial arts training" },
-    { src: "/images/gallery/468736856_18077413537582004_8244983304258252165_n.jpg", alt: "Syam Kumar S S standing on a mountain summit" },
-    { src: "/images/gallery/622224988_17992893488879149_6758278340386891342_n.jpg", alt: "Syam Kumar S S walking through a mountain meadow" },
-    { src: "/images/gallery/623240702_18125911384534693_7967987714229509798_n.jpg", alt: "Studio portrait of Syam Kumar S S" },
-    { src: "/images/gallery/627085404_18377699149090912_2557601467035327277_n.jpg", alt: "Fitness portrait of Syam Kumar S S" },
-    { src: "/images/gallery/636766536_18400877689180003_7659442306966175574_n.jpg", alt: "Syam Kumar S S playing football" },
-    { src: "/images/gallery/SRE_8562 (1).JPG", alt: "Syam Kumar S S celebrating outdoors after a jump" },
-    { src: "/images/gallery/Vanitha magazine picture  (1).jpg", alt: "Syam Kumar S S with his bicycle, featured in Vanitha magazine" },
-    { src: "/images/gallery/handstand .jpg", alt: "Syam Kumar S S holding a handstand" },
-    { src: "/images/gallery/picture of syam  (1).JPG", alt: "Syam Kumar S S by the sea" },
-    { src: "/images/gallery/picture of syam (1).jpeg", alt: "Syam Kumar S S boarding a small aircraft" },
-    { src: "/images/gallery/running .jpeg", alt: "Syam Kumar S S sprinting on a football pitch" },
-    { src: "/images/gallery/running .jpg", alt: "Syam Kumar S S running on a track at dusk" },
-    { src: "/images/gallery/scuba diving .JPG", alt: "Syam Kumar S S scuba diving" },
-    { src: "/images/gallery/skating .jpg", alt: "Syam Kumar S S skateboarding" },
-    { src: "/images/gallery/syam with his mother .jpg", alt: "Syam Kumar S S with his mother" },
-    { src: "/images/gallery/with skydiving rig.JPG", alt: "Syam Kumar S S wearing a skydiving rig" },
+    { src: "/images/gallery/468736856_18077413537582004_8244983304258252165_n.webp", alt: "Syam Kumar S S standing on a mountain summit" },
+    { src: "/images/gallery/622224988_17992893488879149_6758278340386891342_n.webp", alt: "Syam Kumar S S walking through a mountain meadow" },
+    { src: "/images/gallery/623240702_18125911384534693_7967987714229509798_n.webp", alt: "Studio portrait of Syam Kumar S S" },
+    { src: "/images/gallery/627085404_18377699149090912_2557601467035327277_n.webp", alt: "Fitness portrait of Syam Kumar S S" },
+    { src: "/images/gallery/636766536_18400877689180003_7659442306966175574_n.webp", alt: "Syam Kumar S S playing football" },
+    { src: "/images/gallery/SRE_8562 (1).webp", alt: "Syam Kumar S S celebrating outdoors after a jump" },
+    { src: "/images/gallery/Vanitha magazine picture  (1).webp", alt: "Syam Kumar S S with his bicycle, featured in Vanitha magazine" },
+    { src: "/images/gallery/handstand .webp", alt: "Syam Kumar S S holding a handstand" },
+    { src: "/images/gallery/picture of syam  (1).webp", alt: "Syam Kumar S S by the sea" },
+    { src: "/images/gallery/picture of syam (1).webp", alt: "Syam Kumar S S boarding a small aircraft" },
+    { src: "/images/gallery/running .webp", alt: "Syam Kumar S S sprinting on a football pitch" },
+    { src: "/images/gallery/running .webp", alt: "Syam Kumar S S running on a track at dusk" },
+    { src: "/images/gallery/scuba diving .webp", alt: "Syam Kumar S S scuba diving" },
+    { src: "/images/gallery/skating .webp", alt: "Syam Kumar S S skateboarding" },
+    { src: "/images/gallery/syam with his mother .webp", alt: "Syam Kumar S S with his mother" },
+    { src: "/images/gallery/with skydiving rig.webp", alt: "Syam Kumar S S wearing a skydiving rig" },
   ];
 
   return (
@@ -27,7 +27,7 @@ export default function GallerySection() {
       <div className="gallery-top">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/new/skydiving-freefall.jpg"
+          src="/images/new/skydiving-freefall.webp"
           alt="Syam Kumar S S in freefall on a solo skydive"
           className="gallery-main"
           style={{ objectPosition: 'center 30%' }}

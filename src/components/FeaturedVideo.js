@@ -67,7 +67,7 @@ export default function FeaturedVideo() {
             muted
             loop
             playsInline
-            poster="/images/featured-poster.jpg"
+            poster="/images/featured-poster.webp"
             preload="metadata"
           ></video>
         </div>
