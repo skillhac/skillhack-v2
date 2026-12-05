@@ -6372,3 +6372,4 @@ body {
 .fmap-lbl span { display: block; transform: translate(-50%, -50%); white-space: nowrap; font-family: var(--font-body); font-weight: 600; font-size: 11px; color: #000; text-shadow: 0 0 3px #FFD313, 0 0 3px #FFD313; letter-spacing: .02em; }
 .fmap-mapbox { position: relative; }
 .fmap-hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.65); color: var(--yellow); font-weight: 600; text-align: center; padding: 1rem; border-radius: var(--radius-card); pointer-events: none; z-index: 500; }
+.fmap-where { grid-column: 1 / -1; color: var(--yellow); margin: 0; text-align: center; font-weight: 600; }

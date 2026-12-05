@@ -53,6 +53,7 @@ export default function DropzoneMap() {
   const [msg, setMsg] = useState("");
   const [ready, setReady] = useState(false);
   const [hint, setHint] = useState(false);
+  const [where, setWhere] = useState("");
 
   const dz = useMemo(() => DROPZONES.filter((d) => (mode === "tandem" ? d.tw : true)), [mode]);
   const near = useMemo(() => {
@@ -146,21 +147,31 @@ export default function DropzoneMap() {
 
   const search = async (e) => {
     e.preventDefault();
-    if (!place.trim()) return;
+    const q = place.trim();
+    if (!q) return;
     setMsg("Looking…");
-    try {
-      const r = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(place.trim()));
+    const tryNom = async () => {
+      const r = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=en&q=" + encodeURIComponent(q));
       const j = await r.json();
-      if (!j.length) { setMsg("I could not find that place. Try a city and country."); return; }
-      setMe([parseFloat(j[0].lat), parseFloat(j[0].lon)]);
-      setMsg("");
-    } catch { setMsg("Place search is not available now. You can still tap the pins."); }
+      return j.length ? { c: [parseFloat(j[0].lat), parseFloat(j[0].lon)], n: j[0].display_name } : null;
+    };
+    const tryPho = async () => {
+      const r = await fetch("https://photon.komoot.io/api/?limit=1&lang=en&q=" + encodeURIComponent(q));
+      const j = await r.json();
+      const f = j.features && j.features[0];
+      return f ? { c: [f.geometry.coordinates[1], f.geometry.coordinates[0]], n: [f.properties.name, f.properties.state, f.properties.country].filter(Boolean).join(", ") } : null;
+    };
+    let hit = null, failed = false;
+    try { hit = await tryNom(); } catch { failed = true; }
+    if (!hit) { try { hit = await tryPho(); failed = false; } catch { failed = true; } }
+    if (hit) { setMe(hit.c); setWhere(hit.n.split(",").slice(0, 3).join(",")); setMsg(""); }
+    else setMsg(failed ? "Place search is not available now. You can still tap the pins." : "I could not find that place. Try a city and country.");
   };
   const locate = () => {
     if (!navigator.geolocation) { setMsg("Your browser cannot share a location."); return; }
     setMsg("Asking your browser…");
     navigator.geolocation.getCurrentPosition(
-      (p) => { setMe([p.coords.latitude, p.coords.longitude]); setMsg(""); },
+      (p) => { setMe([p.coords.latitude, p.coords.longitude]); setWhere("your location"); setMsg(""); },
       () => setMsg("Location was not shared. Type a place instead."),
       { timeout: 10000 }
     );
@@ -202,6 +213,7 @@ export default function DropzoneMap() {
 
         {near && (
           <div className="fmap-results">
+            <p className="fmap-where">Nearest to {where}, across borders. Distances are in a straight line.</p>
             <div>
               <h3>Nearest wind tunnels</h3>
               {near.t[0].d > 1500 && <p className="fmap-small">No tunnel in our list is close to you. These are the nearest, in other countries or far away.</p>}
@@ -212,7 +224,7 @@ export default function DropzoneMap() {
             <div>
               <h3>{mode === "tandem" ? "Nearest dropzones with tandem" : "Nearest dropzones to learn"}</h3>
               <ul>{near.z.map((d) => (
-                <li key={d.n}><button type="button" onClick={() => open(d, true)}><b>{d.n}</b><span>{loc(d)}, about {Math.round(d.d).toLocaleString("en-US")} km · {d.p ? `learn from about ${money(d.p)}` : "price on request"}</span></button></li>
+                <li key={d.n}><button type="button" onClick={() => open(d, true)}><b>{d.n}</b><span>{loc(d)}, about {Math.round(d.d).toLocaleString("en-US")} km · {mode === "tandem" ? "tandem price: see their site" : d.p ? `learn from about ${money(d.p)}` : "price on request"}</span></button></li>
               ))}</ul>
             </div>
           </div>
