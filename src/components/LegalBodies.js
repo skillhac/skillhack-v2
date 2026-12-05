@@ -53,6 +53,7 @@ export function PrivacyBody() {
           <h2>Who handles it</h2>
           <p>Form messages are passed to my email through the FormSubmit service. The site is hosted on GitHub Pages and served through Cloudflare, which process basic technical data such as your IP address and browser to deliver and protect the pages. YouTube videos and images are loaded from YouTube and other outside hosts, and links to Instagram, LinkedIn, WhatsApp and Buy Me a Coffee take you to those services. Each of them has its own privacy policy and I do not control them.</p>
           <p>Your details can be stored outside India because of these services.</p>
+          <p>The map on the For Your Fear page loads map tiles and place search from OpenStreetMap. When you use the map, your browser contacts OpenStreetMap, which sees your IP address. If you type a place or tap &quot;use my location&quot;, that place is sent to OpenStreetMap only to find it on the map. I do not receive, store or see it. Links from the map to dropzones and tunnels carry a plain skillhac.com tag so they can see the visit came from this site. Those websites have their own privacy policies.</p>
 
           <h2>How long I keep it</h2>
           <p>I keep enquiry messages only as long as needed to deal with them and for a reasonable period after, then delete them. You can ask me to delete yours at any time.</p>

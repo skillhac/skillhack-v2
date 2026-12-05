@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { submitForm, fallbackLinks } from "@/lib/submitForm";
 import Footer from "@/components/Footer";
+import DropzoneMap from "@/components/DropzoneMap";
 
 const SUBJECT = "Skydiving enquiry";
 
@@ -59,6 +60,36 @@ export default function SkydiveClient() {
             <a href="#book" className="btn-fund skydive-book-cta">
               Send an enquiry
             </a>
+          </div>
+        </section>
+
+        <DropzoneMap />
+
+        <section className="skydive-section skydive-section-alt" id="need-first">
+          <div className="container skydive-narrow">
+            <h2 className="skydive-heading">What you need first</h2>
+            <p className="skydive-text">
+              There are three ways to start skydiving. For tandem you jump
+              attached to an instructor. The other two are student routes:
+              accelerated freefall (AFF) and instructor-assisted deployment or
+              static line. In the USA, the student routes are part of
+              USPA&apos;s Integrated Student Program, the first step to the A
+              licence. <a href="https://www.uspa.org/members/pathways/your-first-skydive" target="_blank" rel="noopener">USPA: your first skydive</a>
+            </p>
+            <p className="skydive-text">
+              For a USPA A licence you must be a USPA member, complete the
+              A-License Progression Card and reach 25 jumps.{" "}
+              <a href="https://www.uspa.org/members/licenses/a-license-requirements-and-forms" target="_blank" rel="noopener">USPA: A licence requirements</a>{" "}
+              The training steps are set out in the{" "}
+              <a href="https://www.uspa.org/skydiveschool/1" target="_blank" rel="noopener">Integrated Student Program</a>.
+            </p>
+            <p className="skydive-text">
+              Minimum age, medical and weight limits, and what gear you need
+              differ by dropzone and country, so ask the dropzone before you
+              travel. Wind tunnel time is extra training that many skydivers
+              choose, not a rule. These notes follow USPA (USA). Other
+              countries have their own rules.
+            </p>
           </div>
         </section>
 
