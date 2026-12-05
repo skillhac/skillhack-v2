@@ -6377,3 +6377,8 @@ body {
 .fmap-mapbox { position: relative; }
 .fmap-hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.65); color: var(--yellow); font-weight: 600; text-align: center; padding: 1rem; border-radius: var(--radius-card); pointer-events: none; z-index: 500; }
 .fmap-where { grid-column: 1 / -1; color: var(--yellow); margin: 0; text-align: center; font-weight: 600; }
+
+.skydive-consent { grid-column: 1 / -1; display: flex; gap: .7rem; align-items: flex-start; font-size: .92rem; opacity: .9; }
+.skydive-consent input { width: auto; margin-top: .25rem; flex: none; }
+.skydive-consent span { color: var(--off-white); font-family: var(--font-body); font-weight: 400; font-size: .92rem; }
+.fmap-enq { display: block; margin-top: .5rem; font: inherit; font-weight: 600; cursor: pointer; border: 0; background: var(--yellow); color: #000; border-radius: 9999px; padding: .4rem .9rem; }

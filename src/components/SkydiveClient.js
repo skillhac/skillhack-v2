@@ -4,6 +4,19 @@ import { useEffect, useState } from "react";
 import { submitForm, fallbackLinks } from "@/lib/submitForm";
 import Footer from "@/components/Footer";
 import DropzoneMap from "@/components/DropzoneMap";
+import { DROPZONES, TUNNELS } from "@/data/dropzones";
+
+const VENUES = [
+  ...DROPZONES.map((d, i) => ({ id: `dz:${i}`, kind: "Dropzone", n: d.n, c: d.c, u: d.u || "" })),
+  ...TUNNELS.map((t, i) => ({ id: `tn:${i}`, kind: "Wind tunnel", n: t.n, c: t.c, u: t.u || "" })),
+].sort((a, b) => a.c.localeCompare(b.c) || a.n.localeCompare(b.n));
+const COUNTRIES = [...new Set(VENUES.map((v) => v.c))].sort();
+const makeRef = () => {
+  const a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  let r = "";
+  for (let i = 0; i < 4; i++) r += a[Math.floor(Math.random() * a.length)];
+  return `SKH-${r}`;
+};
 
 const SUBJECT = "Skydiving enquiry";
 
@@ -11,6 +24,11 @@ export default function SkydiveClient() {
   const [booked, setBooked] = useState(false);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(null);
+  const [venue, setVenue] = useState("");
+  const [country, setCountry] = useState("");
+  const [ref, setRef] = useState("");
+  const [sentRef, setSentRef] = useState("");
+  const chosen = VENUES.find((v) => v.id === venue);
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -18,15 +36,28 @@ export default function SkydiveClient() {
     const form = e.currentTarget;
     setSending(true);
     setFailed(null);
-    const { ok } = await submitForm(form, SUBJECT);
+    const code = ref || makeRef();
+    setRef(code);
+    const { ok } = await submitForm(form, `${SUBJECT} ${code}${chosen ? ` - ${chosen.n}` : ""}`);
     setSending(false);
     if (ok) {
+      setSentRef(code);
       setBooked(true);
       try { window.scrollTo({ top: document.getElementById("book")?.offsetTop - 80 || 0, behavior: "smooth" }); } catch {}
     } else {
       setFailed(fallbackLinks(SUBJECT, form));
     }
   };
+
+  useEffect(() => {
+    setRef(makeRef());
+    const h = (e) => {
+      const v = VENUES.find((x) => x.id === e.detail);
+      if (v) { setCountry(v.c); setVenue(v.id); }
+    };
+    window.addEventListener("skh-enquire", h);
+    return () => window.removeEventListener("skh-enquire", h);
+  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -155,6 +186,7 @@ export default function SkydiveClient() {
             {booked ? (
               <div className="skydive-thanks">
                 <p>Thank you. Your enquiry is on its way to me. I will get back to you soon.</p>
+                {sentRef && <p>Your reference is <strong>{sentRef}</strong>. Quote it if you write to us or to the venue.</p>}
               </div>
             ) : (
               <form
@@ -166,6 +198,29 @@ export default function SkydiveClient() {
                 <input type="hidden" name="_subject" value="Skydiving enquiry" />
                 <input type="hidden" name="_next" value="https://skillhac.com/skydive/?booked=1" />
                 <input type="text" name="_honey" style={{ display: "none" }} />
+
+                <input type="hidden" name="reference" value={ref} />
+                <input type="hidden" name="venue_name" value={chosen ? chosen.n : ""} />
+                <input type="hidden" name="venue_type" value={chosen ? chosen.kind : ""} />
+                <input type="hidden" name="venue_country" value={chosen ? chosen.c : ""} />
+                <input type="hidden" name="venue_website" value={chosen ? chosen.u : ""} />
+                <input type="hidden" name="passed_to_venue_consent" value="Visitor agreed their details may be passed to the chosen venue" />
+
+                <label className="skydive-field">
+                  <span>Country (to narrow the list)</span>
+                  <select value={country} onChange={(e) => { setCountry(e.target.value); setVenue(""); }}>
+                    <option value="">All countries</option>
+                    {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                  </select>
+                </label>
+
+                <label className="skydive-field">
+                  <span>Dropzone or wind tunnel</span>
+                  <select value={venue} onChange={(e) => setVenue(e.target.value)}>
+                    <option value="">No one in particular, just ask Syam</option>
+                    {VENUES.filter((v) => !country || v.c === country).map((v) => <option key={v.id} value={v.id}>{v.n} ({v.kind}, {v.c})</option>)}
+                  </select>
+                </label>
 
                 <label className="skydive-field">
                   <span>Your name</span>
@@ -185,6 +240,11 @@ export default function SkydiveClient() {
                 <label className="skydive-field skydive-field-full">
                   <span>Message</span>
                   <textarea name="message" rows="4" placeholder="What would you like to ask?"></textarea>
+                </label>
+
+                <label className="skydive-consent">
+                  <input type="checkbox" name="consent" required />
+                  <span>I agree that my name, email, phone and message will be passed to {chosen ? chosen.n : "the venue I chose"} so they can reply to me. Syam may also keep a copy to follow up. I know this is an enquiry, not a booking.</span>
                 </label>
 
                 <button type="submit" className="btn-fund skydive-submit" disabled={sending}>
