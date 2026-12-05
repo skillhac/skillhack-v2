@@ -37,7 +37,7 @@ export default function HomeVision() {
               <p>B license done, 100+ jumps. Next: C license at 200 jumps with 25 precision landings, then D license at 500.</p>
               <p>Accuracy landing training, a parachute downsizing course, and serious wind tunnel work, vertical and horizontal.</p>
               <p>This is the jump support the mission needs first.</p>
-              <p><strong>When and cost:</strong> now to 2028, about $12,900 to 28,000 to reach D. Canopy: 190 sq ft today, then 170 and 150 sq ft, each new main about $2,800. Estimates.</p>
+              <p><strong>When and cost:</strong> now to 2028, about $12,900 to 28,000 to reach D. Canopy: 190 sq ft today (about 0.7 wing loading at an assumed 60 kg exit weight), stepping down to about 150, 132 and 117 sq ft, each new main about $2,400 to 2,800. Estimates.</p>
             </div>
           </div>
           <div className={`ladder-card${openCard === 2 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 2 ? null : 2)}>

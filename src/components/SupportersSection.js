@@ -1,11 +1,9 @@
-// PLACEHOLDER: set the public WhatsApp number here, digits only with country code (example format: 911234567890). Leave empty until Syam confirms the number.
-const VOLUNTEER_WHATSAPP_NUMBER = "";
-const VOLUNTEER_MESSAGE = "I want to volunteer with the mission";
+// PLACEHOLDER: paste the volunteer WhatsApp GROUP invite link here (format https://chat.whatsapp.com/XXXX). Leave empty until Syam creates the group.
+// Fallback only, not in use: a direct wa.me chat link built from a phone number. Do not use unless Syam says so.
+const VOLUNTEER_GROUP_INVITE_LINK = "";
 
 export default function SupportersSection() {
-  const volunteerHref = VOLUNTEER_WHATSAPP_NUMBER
-    ? `https://wa.me/${VOLUNTEER_WHATSAPP_NUMBER}?text=${encodeURIComponent(VOLUNTEER_MESSAGE)}`
-    : null;
+  const volunteerHref = VOLUNTEER_GROUP_INVITE_LINK || null;
   const groups = [
     ["Sponsors", "Private and international companies that stand with the mission."],
     ["Official endorsements", "Government and official bodies: seals, logos and letters of endorsement."],
@@ -38,8 +36,8 @@ export default function SupportersSection() {
         ))}
         <div className="supporters-card" style={{ gridColumn: 'span 2', background: '#ffffff', border: '1px solid rgba(0,0,0,0.12)', borderRadius: '14px', padding: '0.8rem 1rem', boxShadow: '0 2px 10px rgba(0,0,0,0.06)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
           <h3 style={{ margin: '0 0 0.35rem', fontSize: '1.15rem', color: '#000000' }}>Volunteer with the mission</h3>
-          <p style={{ margin: '0 0 0.8rem', fontSize: '0.88rem', lineHeight: 1.5, color: 'rgba(0,0,0,0.7)' }}>Students and others who want to help: message me on WhatsApp.</p>
-          <a href={volunteerHref || "#volunteer-number-pending"} {...(volunteerHref ? { target: "_blank", rel: "noopener noreferrer" } : {})} style={{ color: '#f5c400', background: '#000', display: 'inline-block', padding: '0.35rem 1.4rem', borderRadius: '999px', fontWeight: 700, letterSpacing: '0.06em', fontSize: '0.95rem', textTransform: 'uppercase', textDecoration: 'none' }}>Volunteer on WhatsApp</a>
+          <p style={{ margin: '0 0 0.8rem', fontSize: '0.88rem', lineHeight: 1.5, color: 'rgba(0,0,0,0.7)' }}>Students and others who want to help: join the volunteer group on WhatsApp.</p>
+          <a href={volunteerHref || "#volunteer-link-pending"} {...(volunteerHref ? { target: "_blank", rel: "noopener noreferrer" } : {})} style={{ color: '#f5c400', background: '#000', display: 'inline-block', padding: '0.35rem 1.4rem', borderRadius: '999px', fontWeight: 700, letterSpacing: '0.06em', fontSize: '0.95rem', textTransform: 'uppercase', textDecoration: 'none' }}>Join the volunteer group</a>
         </div>
       </div>
     </section>

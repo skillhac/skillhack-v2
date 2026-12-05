@@ -5,7 +5,7 @@ import { useState } from "react";
 export default function VideoSection() {
   const [activeVideo, setActiveVideo] = useState(null);
   const [openCard, setOpenCard] = useState(null);
-  const [showAll, setShowAll] = useState(false);
+  const [showAll, setShowAll] = useState(true);
 
   const videos = [
     {
@@ -52,11 +52,11 @@ export default function VideoSection() {
       <section id="journey" className="video-section">
         <div className="video-section-blend"></div>
         <div className="video-section-content">
-          <div onMouseEnter={() => setShowAll(true)} onMouseLeave={() => setShowAll(false)}>
+          <div>
           <button
             type="button"
             className={`hero-handwritten testimonials-toggle${showAll ? " toggle-open" : ""}`}
-            onClick={() => setShowAll(!showAll)}
+            onClick={() => {}}
             aria-expanded={showAll}
           >
             <span className="witness-dot" aria-hidden="true"></span>
@@ -71,7 +71,7 @@ export default function VideoSection() {
                   aria-label={`Play video: ${video.name}, ${video.role}`}
                   onMouseEnter={() => setOpenCard(video.id)}
                   onMouseLeave={() => setOpenCard(null)}
-                  onClick={() => (openCard === video.id ? openModal(video.id) : setOpenCard(video.id))}
+                  onClick={() => openModal(video.id)}
                   onKeyDown={(e) => handleKeyDown(e, video.id)}
                 >
                   <div
@@ -92,7 +92,7 @@ export default function VideoSection() {
                   <p className="video-caption-v2">
                     {video.name}<br />
                     <span className="video-role">{video.role}</span>
-                    <span className="video-hint">{openCard === video.id ? "tap to play" : "hover or tap"}</span>
+                    <span className="video-hint">tap to play</span>
                   </p>
                 </div>
               ))}
