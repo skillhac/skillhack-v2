@@ -105,6 +105,12 @@ export default function RootLayout({ children }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
+              'try{if(window.top!==window.self){var h=function(){var s=document.createElement("style");s.textContent="html{display:none!important}";document.head.appendChild(s)};h();window.top.location.replace(window.self.location.href)}}catch(e){var s=document.createElement("style");s.textContent="html{display:none!important}";document.head.appendChild(s)}',
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
               'setTimeout(function(){if(window.__hyd)return;var l=document.getElementById("loader");if(l)l.style.display="none";document.body.style.overflow=""},Math.max(0,29000-Math.round(performance.now())));',
           }}
         />
