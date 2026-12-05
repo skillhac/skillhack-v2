@@ -6493,3 +6493,8 @@ body { top: 0 !important; }
 .social-strip .social-strip-icons a .ss-count { grid-column: 1; grid-row: 1; order: 0; }
 .social-strip .social-strip-icons a .ss-label { grid-column: 2; grid-row: 1; position: static; width: auto; height: auto; overflow: visible; clip: auto; text-align: center; color: #fff; font-size: 0.82rem; font-weight: 600; }
 .social-strip .social-strip-icons a svg { grid-column: 3; grid-row: 1; order: 0; margin-left: 0; }
+
+/* Book Now (speaking) form sits on a dark section: show the field names in white */
+.skydive-book-section .skydive-field > span { color: #fff; }
+.skydive-book-section .skydive-field input::placeholder, .skydive-book-section .skydive-field textarea::placeholder { color: #666; }
+.skydive-book-section .skydive-sending { color: var(--yellow); }
