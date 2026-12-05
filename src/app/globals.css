@@ -6459,7 +6459,7 @@ body {
 
 /* Parachute that opens when loading is finished */
 .loader-chute { position: absolute; top: 0; left: 50%; margin-left: -100px; width: 200px; height: 200px; overflow: visible; pointer-events: none; }
-.loader-chute .chute-canopy, .loader-chute .chute-lines { opacity: 0; transform-box: view-box; transform-origin: 123px 90px; transform: scale(0.05); }
+.loader-chute .chute-canopy, .loader-chute .chute-lines { opacity: 0; transform-box: view-box; transform-origin: 120px 97px; transform: scale(0.05); }
 .loader-chute.open .chute-canopy { animation: chuteOpen 0.8s cubic-bezier(0.2, 1.3, 0.4, 1) forwards; }
 .loader-chute.open .chute-lines { animation: chuteOpen 0.8s cubic-bezier(0.2, 1.3, 0.4, 1) forwards; }
 @keyframes chuteOpen { 0% { opacity: 1; transform: scale(0.05); } 100% { opacity: 1; transform: scale(1); } }
