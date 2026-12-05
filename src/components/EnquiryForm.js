@@ -182,6 +182,18 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, s
             <span>Phone</span>
             <input maxLength={30} type="tel" name="phone" />
           </label>
+          <label className="skydive-field">
+            <span>Preferred jump date</span>
+            <input type="date" name="preferred_jump_date" min={new Date().toISOString().slice(0, 10)} max="2100-12-31" />
+          </label>
+          <label className="skydive-field">
+            <span>Age</span>
+            <input maxLength={3} type="number" inputMode="numeric" name="age" min="1" max="120" />
+          </label>
+          <label className="skydive-field">
+            <span>Weight (kg)</span>
+            <input maxLength={3} type="number" inputMode="numeric" name="weight_kg" min="1" max="300" />
+          </label>
           <label className="skydive-field skydive-field-full">
             <span>Message</span>
             <textarea maxLength={2000} name="message" rows="4" placeholder="What would you like to ask?"></textarea>
@@ -189,7 +201,7 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, s
 
           <label className="skydive-consent">
             <input maxLength={200} type="checkbox" name="consent" required />
-            <span>I agree that my name, email, phone and message will be passed to {chosen.length && chosen.length <= 5 ? names : "the places I chose (listed above)"} so they can reply to me. I also agree that the city and country my place search found (not my exact position) is included, so Syam can see where I am writing from. Syam may keep a copy to follow up. I know this is an enquiry, not a booking.</span>
+            <span>I agree that my name, email, phone, preferred jump date, age, weight and message will be passed to {chosen.length && chosen.length <= 5 ? names : "the places I chose (listed above)"} so they can reply to me. I also agree that the city and country my place search found (not my exact position) is included, so Syam can see where I am writing from. Syam may keep a copy to follow up. I know this is an enquiry, not a booking.</span>
           </label>
 
           <button type="submit" className="btn-fund skydive-submit" disabled={sending}>{sending ? "Sending..." : "Send enquiry"}</button>

@@ -35,7 +35,7 @@ export async function submitForm(formEl, subject) {
 
 export function fallbackLinks(subject, formEl) {
   const get = (n) => (formEl && formEl.elements[n] ? String(formEl.elements[n].value || "").trim() : "");
-  const lines = [subject, get("name") && `Name: ${get("name")}`, get("email") && `Email: ${get("email")}`, get("phone") && `Phone: ${get("phone")}`, get("message") && `Message: ${get("message")}`].filter(Boolean);
+  const lines = [subject, get("name") && `Name: ${get("name")}`, get("email") && `Email: ${get("email")}`, get("phone") && `Phone: ${get("phone")}`, get("preferred_jump_date") && `Preferred jump date: ${get("preferred_jump_date")}`, get("age") && `Age: ${get("age")}`, get("weight_kg") && `Weight (kg): ${get("weight_kg")}`, get("message") && `Message: ${get("message")}`].filter(Boolean);
   const text = encodeURIComponent(lines.join("\n"));
   return {
     whatsapp: WHATSAPP_GROUP,
