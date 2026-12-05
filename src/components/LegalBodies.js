@@ -16,6 +16,15 @@ export function TermsBody() {
           <h2>Enquiries, bookings and travel arrangements</h2>
           <p>Forms on this site only send me an enquiry. They do not create a booking, a contract or a promise of a place, a licence, a price or a date. Nothing is confirmed until it is confirmed to you in writing. Any skydiving training is given by licensed instructors at dropzones, not by me, and each dropzone sets its own fees, rules, waivers and refund terms. Where I help with travel, stay or logistics, I will say so in writing, tell you what is included and tell you if I earn a commission, before you pay anything.</p>
 
+          <h2>Dropzone and wind tunnel map</h2>
+          <p>The map on the For Your Fear page is a guide only. It lists dropzones and wind tunnels that I found through my own research. I do not own, run, license or endorse any of them, and they have not approved their listing. Locations are approximate, and prices, dates, tandem and training offers are taken from my research and the operators&apos; own websites at the time shown. They change. Always confirm everything, including safety, licensing, age, weight and medical rules, with the operator before you travel or pay. I am not responsible for what an operator offers or does.</p>
+
+          <h2>Rules, permissions and affiliations</h2>
+          <p>The general notes on this site follow published USPA (United States Parachute Association) material and are for the USA. Other countries, including India, have their own rules and licensing, which can differ. I am not part of, approved by or speaking for USPA, FAI, the Aero Club of India or any operator. I have asked, or may ask, some of them for permission or recognition. Nothing is granted unless it is confirmed in writing and stated here.</p>
+
+          <h2>Referrals and commission</h2>
+          <p>I may ask dropzones and other operators for a referral commission when a visitor of this site books with them. No commission terms are agreed unless confirmed in writing. If I earn anything from a referral, I will say so. It will not change the price you pay, and I do not promise any operator, price or outcome. Links to operators carry a skillhac.com tag so they can see the visit came from this site.</p>
+
           <h2>Skydiving risk and health</h2>
           <p>Please read the <a href="/skydiving-risk">Skydiving Risk and Medical Notice</a>. Nothing on this site is medical, training or safety advice.</p>
 
