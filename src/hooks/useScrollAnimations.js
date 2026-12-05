@@ -9,13 +9,13 @@ export default function useScrollAnimations() {
     // Add a small delay to ensure Next.js route transition
     // and scroll restoration are complete before observing
     const timer = setTimeout(() => {
-      const fadeEls = document.querySelectorAll(
+      const fadeEls = [...document.querySelectorAll(
         ".witness-section, .video-section, .featured-video-section, " +
         ".projects-section, .timeline-section, " +
         ".mission-section, .fund-section, " +
         ".tcard, .video-card, .gallery-item, .gallery-main, .project-card, " +
         ".phase-wrap, .news-card"
-      );
+      )].filter((el) => !(el.classList.contains("news-card") && el.closest(".news-section")));
 
       const io = new IntersectionObserver(
         (entries) => {

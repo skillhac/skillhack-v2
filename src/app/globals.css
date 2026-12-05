@@ -5330,19 +5330,27 @@ body {
   opacity: 1;
   margin: 0.55rem 0 0;
 }
-/* Rotating yellow ring around the "Step by step" pill. Off for reduced motion. */
+/* Rotating yellow ring around the "Step by step" pill: dashed ring whose dashes march around the pill, plus a soft glow. Static dashed ring under reduced motion. */
 .roadmap-stepbystep-pill { position: relative; }
+.roadmap-stepbystep-pill::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 999px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect x='2' y='2' width='96' height='96' rx='48' fill='none' stroke='%23FFE600' stroke-width='3' stroke-dasharray='7 5' vector-effect='non-scaling-stroke'%3E%3Canimate attributeName='stroke-dashoffset' from='0' to='-120' dur='4s' repeatCount='indefinite'/%3E%3C/rect%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
 .roadmap-stepbystep-pill::after {
   content: "";
   position: absolute;
-  inset: -8px;
+  inset: -9px;
   border-radius: 999px;
-  border: 3px dashed #FFE600;
-  box-shadow: 0 0 12px 3px rgba(255, 230, 0, 0.85);
   pointer-events: none;
-  animation: sk-ring-spin 6s linear infinite;
+  box-shadow: 0 0 12px 3px rgba(255, 230, 0, 0.85);
+  animation: sk-ring-glow 1.4s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
+  .roadmap-stepbystep-pill::before { background: none; border: 3px dashed #FFE600; }
   .roadmap-stepbystep-pill::after { animation: none; }
 }
 
