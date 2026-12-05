@@ -17,6 +17,7 @@ export default function Loader() {
       return;
     }
 
+    window.__hyd = true;
     document.body.style.overflow = "hidden";
 
     // Wait for the whole page to load and for the hero videos (home page) to be
