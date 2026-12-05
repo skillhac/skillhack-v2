@@ -36,16 +36,16 @@ export default function DropzoneMap() {
   const near = useMemo(() => {
     if (!me) return null;
     const f = (a) => a.map((x) => ({ ...x, d: km(me[0], me[1], x.la, x.lo) })).sort((a, b) => a.d - b.d);
-    return { t: f(TUNNELS).slice(0, 3), z: f(dz).slice(0, 6) };
-  }, [me, dz]);
+    return { t: f(TUNNELS).slice(0, mode === "tunnel" ? 6 : 3), z: f(dz).slice(0, 6) };
+  }, [me, dz, mode]);
 
   const cards = useMemo(() => {
     if (!near) return [];
     const out = [];
-    if (show !== "tn") near.z.forEach((d) => out.push({ id: `dz:${DROPZONES.findIndex((x) => x.n === d.n)}`, kind: "Dropzone", n: d.n, sub: loc(d) }));
-    if (show !== "dz") near.t.forEach((t) => out.push({ id: `tn:${TUNNELS.findIndex((x) => x.n === t.n)}`, kind: "Wind tunnel", n: t.n, sub: t.c }));
+    if (mode !== "tunnel") near.z.forEach((d) => out.push({ id: `dz:${DROPZONES.findIndex((x) => x.n === d.n)}`, kind: "Dropzone", n: d.n, sub: loc(d) }));
+    if (mode === "tunnel") near.t.forEach((t) => out.push({ id: `tn:${TUNNELS.findIndex((x) => x.n === t.n)}`, kind: "Wind tunnel", n: t.n, sub: t.c }));
     return out;
-  }, [near, show]);
+  }, [near, mode]);
 
   useEffect(() => {
     let dead = false;
