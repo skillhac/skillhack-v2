@@ -69,6 +69,24 @@ export default function Navbar() {
     };
   }, [pathname]);
 
+  // With the phone menu open, keep the action pills below the menu list instead of over it.
+  useEffect(() => {
+    const nb = navbarRef.current;
+    if (!nb) return;
+    const row = nb.querySelector(".nav-inner-2");
+    const panel = nb.querySelector(".nav-mobile");
+    if (!row || !panel) return;
+    const apply = () => {
+      row.style.marginTop = "";
+      if (!mobileOpen) return;
+      const need = panel.getBoundingClientRect().bottom - row.getBoundingClientRect().top + 24;
+      if (need > 0 && need < 600) row.style.marginTop = Math.round(need) + "px";
+    };
+    apply();
+    window.addEventListener("resize", apply);
+    return () => { window.removeEventListener("resize", apply); row.style.marginTop = ""; };
+  }, [mobileOpen]);
+
   const toggleMenu = () => {
     setMobileOpen((prev) => !prev);
   };

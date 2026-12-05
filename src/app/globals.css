@@ -6719,3 +6719,6 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 .nav-mobile a .nav-hit { display: block; pointer-events: none; }
 .nav-mobile li { min-height: 44px; }
 .nav-mobile a { min-height: 44px; display: flex; align-items: center; }
+
+/* Glass bar stays readable on light pages: a soft dark base under the same glass. */
+.nav-inner { background-color: rgba(10,10,10,0.30); }
