@@ -6313,3 +6313,16 @@ body {
 .footer-legal-scroll { max-height: 55vh; overflow-y: auto; font-size: 0.9rem; line-height: 1.55; }
 .footer-legal-scroll h2 { font-size: 1.05rem; margin: 0.9rem 0 0.25rem; }
 .footer-legal-scroll p { margin: 0 0 0.5rem; }
+
+/* Responsive safety (no visual change at normal widths) */
+.news-actions { flex-wrap: wrap; }
+.about-timeline-section, .about-timeline-container, .about-timeline-card { max-width: 100%; box-sizing: border-box; }
+@media (max-width: 480px) {
+  .about-timeline-card { padding: 3rem 1.1rem 1.6rem; }
+  .about-timeline-card.right-aligned .timeline-title { margin-right: 0; }
+  .about-timeline-card .timeline-title { overflow-wrap: anywhere; }
+  .about-timeline-card p { overflow-wrap: anywhere; }
+}
+.about-content > * { min-width: 0; max-width: 100%; }
+#licenses { box-sizing: border-box; width: 100%; }
+#licenses * { max-width: 100%; }

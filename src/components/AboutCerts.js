@@ -11,7 +11,7 @@ export default function AboutCerts() {
           <p style={{ textAlign: 'center', fontSize: '1.05rem', lineHeight: 1.7, marginBottom: '2rem' }}>
             Licensed skydiver with the United States Parachute Association and trained paragliding pilot with the Billing Paragliding Association (Bir Billing, January 2024). Certified fit for high altitude skydives by my nephrologist at KIMS Health after the transplant.
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
             {[
               { src: '/images/new/uspa-license.jpg', alt: 'USPA skydiving license of Syam Kumar S S', label: 'USPA Skydiving License' },
               { src: '/images/new/paragliding-license.jpg', alt: 'Paragliding pilot certificate of Syam Kumar S S', label: 'Paragliding Pilot Certificate' },

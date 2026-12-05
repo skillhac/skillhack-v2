@@ -22,7 +22,7 @@ export default function SupportersSection() {
       <p style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 1.3rem', color: 'rgba(0,0,0,0.75)' }}>
         This space is open to everyone who chooses to stand with this mission: companies, official bodies, communities, partners, media and students.
       </p>
-      <div className="supporters-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.9rem' }}>
+      <div className="supporters-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.9rem' }}>
         {groups.map(([t, d]) => (
           <div key={t} className="supporters-card" style={{ background: '#ffffff', border: '1px solid rgba(0,0,0,0.12)', borderRadius: '14px', padding: '0.8rem 1rem', boxShadow: '0 2px 10px rgba(0,0,0,0.06)' }}>
             <h3 style={{ margin: '0 0 0.35rem', fontSize: '1.15rem', color: '#000000' }}>{t}</h3>
