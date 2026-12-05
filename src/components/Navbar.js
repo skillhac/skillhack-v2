@@ -39,6 +39,8 @@ export default function Navbar() {
       if (flat) {
         // sticky / phone bar: Book Now sits dead centre of the bar, equal gaps either side
         const row = pills[0].parentElement.getBoundingClientRect();
+        // Long translations can make the pills wider than the bar: leave them to flex-wrap instead of translating them off screen.
+        if (r[0].width + r[1].width + r[2].width + 16 > row.width) return;
         cx = row.left + row.width / 2;
         gap = Math.max(4, Math.round(((r[1].left - r[0].right) + (r[2].left - r[1].right)) / 2));
       } else {
