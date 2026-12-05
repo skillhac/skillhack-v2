@@ -6326,3 +6326,10 @@ body {
 .about-content > * { min-width: 0; max-width: 100%; }
 #licenses { box-sizing: border-box; width: 100%; }
 #licenses * { max-width: 100%; }
+
+/* Keep the floating SK button from covering footer content at the page bottom */
+.footer-bottom-bar { padding-right: 64px; box-sizing: border-box; }
+@media (max-width: 768px) {
+  .footer-bottom-bar { padding-right: 0; }
+  .footer-new-wrap { padding-bottom: 160px; }
+}
