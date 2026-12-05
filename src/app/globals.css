@@ -6498,3 +6498,14 @@ body { top: 0 !important; }
 .skydive-book-section .skydive-field > span { color: #fff; }
 .skydive-book-section .skydive-field input::placeholder, .skydive-book-section .skydive-field textarea::placeholder { color: #666; }
 .skydive-book-section .skydive-sending { color: var(--yellow); }
+
+
+/* Printing and Save as PDF: no floating buttons repeated on every page, and text that stays readable on white paper */
+@media print {
+  #navbar, .nav-mobile, .lang-pill, .social-strip, .loader-overlay, #loader, .fuel-tip, video, .hero-video { display: none !important; }
+  html, body { background: #fff !important; }
+  .skydive-hero-content, .skydive-hero-content *, .skydive-book-section, .skydive-book-section *, .hero-content, .hero-content * { color: #000 !important; text-shadow: none !important; }
+  .skydive-hero, .skydive-book-section { min-height: 0 !important; height: auto !important; }
+  .skydive-hero-bg img, .skydive-hero-overlay { display: none !important; }
+  section, .skydive-section { break-inside: avoid-page; }
+}
