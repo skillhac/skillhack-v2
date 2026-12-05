@@ -17,7 +17,7 @@ export default function HomeVision() {
         kidney removed, a kidney transplant, sixteen surgeries, and catheterisation
         for life.
         <br /><br />
-        When I was at my lowest, nobody was a hope for me. I had no hope.
+        When I was at my lowest, I had no hope.
         <br /><br />
         My vision is to be that hope now: for everyone living with chronic illness,
         physical limitation, and the extremes of suffering. I fly so they can see

@@ -69,9 +69,9 @@ export default function LearnPage() {
               <span className="sport-number">01</span>
               <h2 className="sport-title">Skydiving</h2>
               <p className="sport-text">
-                Experience the ultimate freedom of flight. Syam, an adaptive skydiver,
-                shares his journey and offers guidance for those looking to defy gravity.
-                Learn about safety, technique, and the mindset required for the jump.
+                Skydiving taught me how to face instinctive fear. I share what I
+                have learned about safety, technique and mindset, and I help you
+                find licensed instructors and dropzones.
               </p>
               <a
                 href={getWhatsAppLink(learnItems[0].whatsappMsg)}
@@ -93,9 +93,9 @@ export default function LearnPage() {
                 <span className="sport-number text-dark">02</span>
                 <h2 className="sport-title text-dark">Calisthenics</h2>
                 <p className="sport-text text-dark">
-                  Master your bodyweight. Learn the fundamentals of strength, balance,
-                  and control from someone who has rebuilt his physical capabilities
-                  from scratch. Adaptive techniques for every level.
+                  Strength, balance and control, rebuilt step by step after sixteen
+                  surgeries. I share the adaptive techniques that worked for me,
+                  at every level.
                 </p>
                 <a
                   href={getWhatsAppLink(learnItems[1].whatsappMsg)}
@@ -124,9 +124,8 @@ export default function LearnPage() {
               <span className="sport-number">03</span>
               <h2 className="sport-title">Scuba Diving</h2>
               <p className="sport-text">
-                Dive into the depths. Discover the serene world underwater and learn
-                adaptive diving techniques that prove the ocean is accessible to
-                everyone. Explore a new dimension of freedom.
+                Discover the world underwater and the adaptive techniques that
+                can open it to everyone.
               </p>
               <a
                 href={getWhatsAppLink(learnItems[2].whatsappMsg)}
@@ -151,9 +150,8 @@ export default function LearnPage() {
                 <span className="sport-number text-dark">04</span>
                 <h2 className="sport-title text-dark">Paragliding</h2>
                 <p className="sport-text text-dark">
-                  Soar with the winds. Get insights into the world of paragliding and
-                  how to start your journey into the skies. Experience flight in its
-                  purest form.
+                  Paragliding showed me flight in its simplest form. I share how
+                  to start and what to expect.
                 </p>
                 <a
                   href={getWhatsAppLink(learnItems[3].whatsappMsg)}
