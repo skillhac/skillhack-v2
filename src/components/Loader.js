@@ -109,7 +109,7 @@ export default function Loader() {
 
   return (
     <div 
-      id="loader" 
+      id="loader" translate="no" 
       className={`loader-overlay${isDone ? " done" : ""}`} 
       role="status" 
       aria-label="Loading"
