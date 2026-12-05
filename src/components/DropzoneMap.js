@@ -56,7 +56,7 @@ export default function DropzoneMap() {
   const [where, setWhere] = useState("");
   const [show, setShow] = useState("both");
 
-  const dz = useMemo(() => DROPZONES.filter((d) => (mode === "tandem" ? d.tw : true)), [mode]);
+  const dz = useMemo(() => DROPZONES.filter((d) => (mode === "tandem" ? d.tw : mode === "learn" ? d.lr : true)), [mode]);
   const near = useMemo(() => {
     if (!me) return null;
     const f = (a) => a.map((x) => ({ ...x, d: km(me[0], me[1], x.la, x.lo) })).sort((a, b) => a.d - b.d);
@@ -190,8 +190,9 @@ export default function DropzoneMap() {
         <h2 className="fmap-title">Find your wind tunnel and dropzone</h2>
         <p className="fmap-sub">Pick what you want, then type where you are. Tap a pin for details. Zoom with the + and - buttons. On a phone you can also pinch with two fingers. On a laptop, click the map once, then scroll.</p>
         <div className="fmap-modes" role="group" aria-label="What do you want to do">
-          <button type="button" className={mode === "learn" ? "on" : ""} aria-pressed={mode === "learn"} onClick={() => setMode("learn")}>Learn to skydive</button>
-          <button type="button" className={mode === "tandem" ? "on" : ""} aria-pressed={mode === "tandem"} onClick={() => setMode("tandem")}>Tandem</button>
+          <button type="button" className={mode === "learn" ? "on" : ""} aria-pressed={mode === "learn"} onClick={() => { setMode("learn"); setShow("both"); }}>Learn to skydive</button>
+          <button type="button" className={mode === "tandem" ? "on" : ""} aria-pressed={mode === "tandem"} onClick={() => { setMode("tandem"); setShow("both"); }}>Tandem</button>
+          <button type="button" className={mode === "tunnel" ? "on" : ""} aria-pressed={mode === "tunnel"} onClick={() => { setMode("tunnel"); setShow("tn"); }}>Wind tunnel</button>
         </div>
         <form className="fmap-form" onSubmit={search}>
           <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Your city and country" aria-label="Your city and country" />
@@ -235,7 +236,7 @@ export default function DropzoneMap() {
           </div>
         )}
         <p className="fmap-note">
-          {DROPZONES.length} dropzones and {TUNNELS.length} wind tunnels so far, most in the USA and Europe, more being added. Pins are placed by town, so they are approximate. Prices are in dollars, taken from our own research in November 2026 and not rechecked on each dropzone&apos;s site, except where marked. Other currencies are converted at the November 2026 rate. Please confirm every price and date with the dropzone. Tandem shows only where the dropzone&apos;s site mentions it. Some dropzones were found through OpenStreetMap and confirmed on their own websites. Map data from OpenStreetMap contributors.
+          {DROPZONES.length} dropzones and {TUNNELS.length} wind tunnels so far, most in the USA and Europe, more being added. Pins are placed by town, so they are approximate. Prices are in dollars, taken from our own research in November 2026 and not rechecked on each dropzone&apos;s site, except where marked. Other currencies are converted at the November 2026 rate. Please confirm every price and date with the dropzone. Learn to skydive shows only dropzones whose own site mentions student training (such as AFF or static line). Tandem shows only where the dropzone&apos;s site mentions it. Some dropzones were found through OpenStreetMap and confirmed on their own websites. Map data from OpenStreetMap contributors.
         </p>
       </div>
     </section>
