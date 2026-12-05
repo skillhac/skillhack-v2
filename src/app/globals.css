@@ -6691,3 +6691,31 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
   .about-vision-intro { max-width: 880px; }
   .fmap-note { max-width: 960px; }
 }
+
+/* Side-gap audit: comfortable reading width (about 75 to 85 characters) on wide screens, tighter side margins on phones. */
+@media (min-width: 900px) {
+  .hero-desc { max-width: 700px; }
+  .supporters-section > p, .supporters-section .container > p, .roadmap-steps-block > p { max-width: 780px; }
+  .fund-desc { max-width: 760px; }
+  .skydive-book-sub { max-width: 700px; }
+  .skydive-narrow { max-width: 840px; }
+}
+@media (max-width: 600px) {
+  .container { padding-left: 1rem; padding-right: 1rem; }
+}
+
+@media (min-width: 900px) {
+  .supporters-section p, .roadmap-steps-block > p { max-width: 780px !important; }
+  .fund-inner { max-width: 760px !important; }
+  .roadmap-section { max-width: 980px !important; }
+  .about-syam-section { max-width: 900px !important; }
+}
+@media (max-width: 600px) {
+  section[class] > .container, .container > .container { padding-left: 0.75rem; padding-right: 0.75rem; }
+}
+
+/* Phone menu: the whole row is tappable, not only the word. */
+.nav-mobile a { pointer-events: auto; display: block; cursor: pointer; -webkit-tap-highlight-color: rgba(255,211,19,0.25); }
+.nav-mobile a .nav-hit { display: block; pointer-events: none; }
+.nav-mobile li { min-height: 44px; }
+.nav-mobile a { min-height: 44px; display: flex; align-items: center; }
