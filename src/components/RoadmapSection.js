@@ -4,16 +4,23 @@ import { useState } from "react";
 
 export default function RoadmapSection() {
   const [openStep, setOpenStep] = useState(null);
+  const [listOpen, setListOpen] = useState(false);
   return (
     <div className="roadmap-section" style={{ maxWidth: '900px', margin: '0 auto 3rem', padding: '0 1.5rem', position: 'relative', zIndex: 5 }}>
         <h2 className="hero-handwritten" style={{ position: 'relative', top: 'auto', left: 'auto', transform: 'none', width: '100%', textAlign: 'center', fontSize: 'clamp(2rem, 4.5vw, 3rem)', marginBottom: '0.9rem' }}>The road to 41,000 ft</h2>
-        <div >
+        <div className={`roadmap-steps-block${listOpen ? " list-open" : ""}`}>
         <div style={{ textAlign: 'center', marginBottom: '0.5rem' }}>
-          <span className="roadmap-stepbystep-pill" style={{ color: '#f5c400', background: '#000', display: 'inline-block', padding: '0.4rem 1.6rem', borderRadius: '999px', fontWeight: 700, letterSpacing: '0.06em', fontSize: 'clamp(1.2rem, 3.2vw, 1.65rem)', textTransform: 'uppercase', }}>Step by step</span>
+          <span className="roadmap-stepbystep-pill"
+            role="button"
+            tabIndex={0}
+            aria-expanded={listOpen}
+            onClick={() => setListOpen((v) => !v)}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setListOpen((v) => !v); } }} style={{ color: '#f5c400', background: '#000', display: 'inline-block', padding: '0.4rem 1.6rem', borderRadius: '999px', fontWeight: 700, letterSpacing: '0.06em', fontSize: 'clamp(1.2rem, 3.2vw, 1.65rem)', textTransform: 'uppercase', }}>Step by step</span>
         </div>
         <p style={{ textAlign: 'center', maxWidth: '640px', margin: '0.9rem auto 2.5rem', color: 'rgba(0,0,0,0.75)' }}>
           Every step is a real requirement with a number attached. This is what support makes possible.
         </p>
+        <div className="roadmap-steps-wrap">
         {<div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
           {[
             ["1", "Where I stand", "USPA B license (B-64775), 100+ solo jumps from 13,000 ft, my own one leg freefall method. Landings were the hardest skill: without a second leg to absorb them, my instructors taught me to land protecting my spine. By jump 32 I was standing landings up.", "Now, December 2026 onward.", "About $41 to 44 a jump at Dubai or Thailand. 8 to 10 jumps a month is about $380 to 430 a month.", "190 sq ft main, which I jump today. At an exit weight of about 60 kg (132 lb, assumed, to be confirmed on a scale with gear) that is about 0.7 wing loading, very gentle. The USPA limit for B licence jumpers is 1.0. I rent a rig where I can (West Tennessee rents one for $30 a jump), so no purchase yet."],
@@ -58,6 +65,7 @@ export default function RoadmapSection() {
           <p style={{ margin: 0, fontSize: '0.85rem', color: 'rgba(0,0,0,0.65)' }}>All figures are planning estimates, not quotes. All amounts in US dollars. Dates move with funding, medical clearance and the leg.</p>
           </div>
         </div>}
+        </div>
         </div>
       </div>
   );

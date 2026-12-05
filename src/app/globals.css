@@ -6267,3 +6267,18 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .social-strip-toggle::after { background: none; border: 3px dashed #FFE600; animation: none; }
 }
+
+/* Step by step: the whole step list is hidden until the pill is hovered (tap toggles on touch). */
+.roadmap-steps-block .roadmap-steps-wrap {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.6s ease, opacity 0.4s ease;
+}
+.roadmap-steps-block:hover .roadmap-steps-wrap,
+.roadmap-steps-block:focus-within .roadmap-steps-wrap,
+.roadmap-steps-block.list-open .roadmap-steps-wrap {
+  max-height: 8000px;
+  opacity: 1;
+}
+.roadmap-stepbystep-pill { cursor: pointer; user-select: none; }

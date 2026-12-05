@@ -18,7 +18,7 @@ export default function SupportersSection() {
   ];
   return (
     <section className="supporters-section" style={{ maxWidth: '1100px', margin: '0 auto 3rem', padding: '0 1.5rem', position: 'relative', zIndex: 5 }}>
-      <h2 className="hero-handwritten" style={{ position: 'relative', top: 'auto', left: 'auto', transform: 'none', width: '100%', textAlign: 'center', fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', marginBottom: '0.8rem' }}>Who stands with me</h2>
+      <h2 className="hero-handwritten" style={{ position: 'relative', top: 'auto', left: 'auto', transform: 'none', width: '100%', textAlign: 'center', fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', marginBottom: '0.8rem' }}>The team behind the mission</h2>
       <p style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 1.3rem', color: 'rgba(0,0,0,0.75)' }}>
         This space is open to everyone who chooses to stand with this mission: companies, official bodies, communities, partners, media and students.
       </p>
