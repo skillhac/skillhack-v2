@@ -31,13 +31,13 @@ function dzHtml(d) {
   ${d.pb ? `<p class="fmap-small">As published: ${esc(d.pb)}</p>` : ""}
   <p class="fmap-small">Tandem: ${d.tw ? "mentioned on their site" : "check their site"}${d.m ? ` · Open: ${esc(d.m)}` : ""}</p>
   ${d.tn ? `<p class="fmap-small">Nearest tunnel: ${esc(d.tn)}${d.tk ? `, about ${esc(d.tk)} km` : ""}</p>` : ""}
-  <p class="fmap-small">${d.v ? "Price checked on the official site" : "Price from our research, Nov 2026. Not rechecked, please confirm."}</p>
+  <p class="fmap-small">${d.x ? "Details from their own website, Dec 2026. Price: see their site." : d.v ? "Price checked on the official site" : "Price from our research, Nov 2026. Not rechecked, please confirm."}</p>
   ${d.u ? `<a class="fmap-link" href="${esc(tag(d.u))}" target="_blank" rel="noopener">Visit their site</a>` : ""}</div>`;
 }
 function tHtml(t) {
   return `<div class="fmap-pop"><h4>${esc(t.n)}</h4><p>${esc(t.c)}</p>
   <p><b>${t.p ? `About ${money(t.p)} an hour` : "Price: see their site"}</b></p>
-  <p class="fmap-small">${t.p ? "From Syam's own plan, Dec 2026. Confirm with the tunnel." : "No price in our data yet."}</p>
+  <p class="fmap-small">${t.p ? "From Syam's own plan, Dec 2026. Confirm with the tunnel." : t.x ? "Listed from their own website, Dec 2026." : "No price in our data yet."}</p>
   <a class="fmap-link" href="${esc(tag(t.u))}" target="_blank" rel="noopener">Visit their site</a></div>`;
 }
 
@@ -229,7 +229,7 @@ export default function DropzoneMap() {
             {show !== "tn" && <div>
               <h3>{mode === "tandem" ? "Nearest dropzones with tandem" : "Nearest dropzones to learn"}</h3>
               <ul>{near.z.map((d) => (
-                <li key={d.n}><button type="button" onClick={() => open(d, true)}><b>{d.n}</b><span>{loc(d)}, about {Math.round(d.d).toLocaleString("en-US")} km · {mode === "tandem" ? "tandem price: see their site" : d.p ? `learn from about ${money(d.p)}` : "price on request"}</span></button></li>
+                <li key={d.n}><button type="button" onClick={() => open(d, true)}><b>{d.n}</b><span>{loc(d)}, about {Math.round(d.d).toLocaleString("en-US")} km · {mode === "tandem" ? "tandem price: see their site" : d.p ? `learn from about ${money(d.p)}` : d.x ? "price: see their site" : "price on request"}</span></button></li>
               ))}</ul>
             </div>}
           </div>
