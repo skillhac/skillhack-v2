@@ -69,7 +69,7 @@ export default function DropzoneMap() {
       L.current = m.default || m;
       const l = L.current;
       const touch = typeof window !== "undefined" && ("ontouchstart" in window || navigator.maxTouchPoints > 0);
-      map.current = l.map(el.current, { worldCopyJump: true, minZoom: 2, zoomSnap: 0.5, zoomDelta: 0.5, wheelPxPerZoomLevel: 90, scrollWheelZoom: false, touchZoom: true, doubleClickZoom: true, zoomControl: false, dragging: !touch, tap: false }).setView([25, 20], 2);
+      map.current = l.map(el.current, { worldCopyJump: true, minZoom: 2, zoomSnap: 0.5, zoomDelta: 0.5, wheelPxPerZoomLevel: 90, scrollWheelZoom: false, touchZoom: true, doubleClickZoom: true, zoomControl: true, dragging: !touch, tap: false }).setView([25, 20], 2);
       if (touch) {
         const box = el.current;
         box.addEventListener("touchstart", (e) => { if (e.touches.length === 1) { setHint(true); clearTimeout(window.__fmh); window.__fmh = setTimeout(() => setHint(false), 1600); } else setHint(false); }, { passive: true });
@@ -187,7 +187,7 @@ export default function DropzoneMap() {
     <section className="fmap" id="map" aria-label="Find a wind tunnel and a dropzone">
       <div className="container fmap-wrap">
         <h2 className="fmap-title">Find your wind tunnel and dropzone</h2>
-        <p className="fmap-sub">Pick what you want, then type where you are. Tap a pin for details. On a phone, pinch with two fingers. On a laptop, click the map once, then scroll to zoom.</p>
+        <p className="fmap-sub">Pick what you want, then type where you are. Tap a pin for details. Zoom with the + and - buttons. On a phone you can also pinch with two fingers. On a laptop, click the map once, then scroll.</p>
         <div className="fmap-modes" role="group" aria-label="What do you want to do">
           <button type="button" className={mode === "learn" ? "on" : ""} aria-pressed={mode === "learn"} onClick={() => setMode("learn")}>Learn to skydive</button>
           <button type="button" className={mode === "tandem" ? "on" : ""} aria-pressed={mode === "tandem"} onClick={() => setMode("tandem")}>Tandem</button>
