@@ -5,7 +5,6 @@ import SwRegister from "@/components/SwRegister";
 import Navbar from "@/components/Navbar";
 import LangPicker from "@/components/LangPicker";
 import SocialStrip from "@/components/SocialStrip";
-import FloatFaller from "@/components/FloatFaller";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-head",
@@ -121,7 +120,6 @@ export default function RootLayout({ children }) {
         <Navbar />
         <LangPicker />
         <SocialStrip />
-        <FloatFaller />
         {children}
       </body>
     </html>

@@ -8,18 +8,11 @@ const STORAGE_KEY = "sk-strip-pos";
 const DRAG_THRESHOLD = 6;
 const EDGE_MARGIN = 6;
 
-function clampPos(x, y, el) {
-  const w = el ? el.offsetWidth : 44;
-  const h = el ? el.offsetHeight : 44;
-  return {
-    x: Math.min(Math.max(x, EDGE_MARGIN), Math.max(EDGE_MARGIN, window.innerWidth - w - EDGE_MARGIN)),
-    y: Math.min(Math.max(y, EDGE_MARGIN), Math.max(EDGE_MARGIN, window.innerHeight - h - EDGE_MARGIN)),
-  };
-}
-
 export default function SocialStrip() {
   const [open, setOpen] = useState(false);
-  const [pos, setPos] = useState(null); // null = default CSS docked position
+  const [x, setX] = useState(null); // null = docked at the right edge; set once dragged
+  const [up, setUp] = useState(true); // panel opens above the character when true
+  const [leftAlign, setLeftAlign] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [stats, setStats] = useState({});
   const stripRef = useRef(null);
@@ -49,83 +42,109 @@ export default function SocialStrip() {
     return String(v);
   };
 
+  const openRef = useRef(false);
+  const lastY = useRef(null);
+  const falls = useRef(0);
+  const reduce = useRef(false);
+  const restY = () => window.innerHeight * 0.9 - (stripRef.current ? stripRef.current.offsetHeight : 44) / 2;
+  const curY = () => {
+    const m = getComputedStyle(stripRef.current).transform;
+    const v = m && m !== "none" ? m.match(/matrix.*\((.+)\)/) : null;
+    return v ? parseFloat(v[1].split(",")[5]) || 0 : 0;
+  };
+  const place = (y, transition) => {
+    const el = stripRef.current;
+    if (!el) return;
+    el.style.transition = transition || "none";
+    el.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
+  };
+  // The character rests at 90% of the screen. Each viewport of scroll sends it back to the top for a slow fall.
   useEffect(() => {
-    try {
-      const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY));
-      if (saved && typeof saved.x === "number" && typeof saved.y === "number") {
-        setPos(clampPos(saved.x, saved.y, stripRef.current));
-      }
-    } catch {}
+    const el = stripRef.current;
+    if (!el) return;
+    reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    place(restY());
+    const startFall = () => {
+      lastY.current = window.scrollY;
+      if (reduce.current) { place(restY()); return; }
+      place(-(el.offsetHeight || 44) * 1.4);
+      void el.offsetHeight;
+      const dur = falls.current === 0 ? 9 : 10 + (falls.current % 3) * 2.5;
+      falls.current += 1;
+      place(restY(), "transform " + dur + "s cubic-bezier(0.25, 0.6, 0.35, 1)");
+    };
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (openRef.current || drag.current.active) return;
+        if (lastY.current === null || Math.abs(window.scrollY - lastY.current) >= window.innerHeight) startFall();
+      });
+    };
+    const onResize = () => {
+      if (!drag.current.active) place(restY());
+      setX((v) => (v === null ? v : Math.min(Math.max(v, 6), Math.max(6, window.innerWidth - el.offsetWidth - 6))));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
+    try { window.localStorage.removeItem(STORAGE_KEY); } catch {}
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onResize); if (raf) cancelAnimationFrame(raf); };
   }, []);
 
-  useEffect(() => {
-    if (!pos) return;
-    const onResize = () => setPos((p) => (p ? clampPos(p.x, p.y, stripRef.current) : p));
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [pos]);
-
+  // Tap vs drag: a press that moves less than DRAG_THRESHOLD px is a tap (opens the panel).
+  // A press that moves further is a drag (moves the character, and the click that follows is ignored).
   const onPointerDown = (e) => {
     const el = stripRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    drag.current = {
-      active: true,
-      moved: false,
-      startX: e.clientX,
-      startY: e.clientY,
-      baseX: rect.left,
-      baseY: rect.top,
-    };
+    const y = curY();
+    place(y);
+    drag.current = { active: true, moved: false, startX: e.clientX, startY: e.clientY, baseX: rect.left, baseY: y };
     e.currentTarget.setPointerCapture(e.pointerId);
   };
-
   const onPointerMove = (e) => {
     const d = drag.current;
     if (!d.active) return;
     const dx = e.clientX - d.startX;
     const dy = e.clientY - d.startY;
     if (!d.moved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
-    if (!d.moved) {
-      d.moved = true;
-      setDragging(true);
-    }
-    setPos(clampPos(d.baseX + dx, d.baseY + dy, stripRef.current));
+    if (!d.moved) { d.moved = true; setDragging(true); setOpen(false); openRef.current = false; }
+    const el = stripRef.current;
+    setX(Math.min(Math.max(d.baseX + dx, 6), Math.max(6, window.innerWidth - el.offsetWidth - 6)));
+    place(Math.min(Math.max(d.baseY + dy, 4), restY()));
   };
-
-  const onPointerUp = (e) => {
+  const onPointerUp = () => {
     const d = drag.current;
     d.active = false;
     if (d.moved) {
       d.moved = false;
       setDragging(false);
       suppressClick.current = true; // swallow the click that follows a drag
-      setPos((p) => {
-        if (p) {
-          try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
-        }
-        return p;
-      });
+      void stripRef.current.offsetHeight;
+      // wherever it is dropped, it floats down to the 90% limit and never below it
+      place(restY(), reduce.current ? "none" : "transform 6s cubic-bezier(0.25, 0.6, 0.35, 1)");
     }
   };
-
   const onClick = () => {
     if (suppressClick.current) {
       suppressClick.current = false;
       return;
     }
-    setOpen((o) => !o);
+    const el = stripRef.current;
+    const r = el.getBoundingClientRect();
+    // open the panel on the side with more room, kept on screen
+    setUp(r.top > window.innerHeight - r.bottom);
+    setLeftAlign(r.left + r.width / 2 < window.innerWidth / 2);
+    setOpen((o) => { openRef.current = !o; return !o; });
   };
 
-  const style = pos
-    ? { left: pos.x, top: pos.y, right: "auto", transform: "none" }
-    : undefined;
-  const dropUp = pos && typeof window !== "undefined" && pos.y > window.innerHeight - 430;
+  const style = x !== null ? { left: x, right: "auto" } : undefined;
 
   return (
     <div
       ref={stripRef}
-      className={`social-strip${open ? " open" : ""}${dragging ? " dragging" : ""}${pos ? " free" : ""}${!pos || dropUp ? " drop-up" : ""}${pos && pos.x < 200 ? " align-left" : ""}`}
+      className={`social-strip${open ? " open" : ""}${dragging ? " dragging" : ""}${x !== null ? " free" : ""}${up ? " drop-up" : ""}${leftAlign ? " align-left" : ""}`}
       style={style}
       aria-label="Social links"
     >
@@ -139,10 +158,10 @@ export default function SocialStrip() {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onClick={onClick}
-        onPointerCancel={() => { drag.current.active = false; setDragging(false); }}
+        onPointerCancel={() => { drag.current.active = false; drag.current.moved = false; setDragging(false); }}
       >
         <span className="sk-glow" aria-hidden="true" />
-        <span className="sk-wind" aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>
+        <span className="sk-wind" aria-hidden="true">{Array.from({ length: 14 }, (_, k) => <i key={k} />)}</span>
         <FallingChar uid="sk" className="sk-char" />
       </button>
       <div className="social-strip-icons">

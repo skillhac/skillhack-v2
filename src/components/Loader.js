@@ -2,7 +2,6 @@
 
 import { slowLink } from "@/lib/videoTier";
 import { useEffect, useState } from "react";
-import FallingChar from "./FallingChar";
 
 export default function Loader() {
   const [isVisible, setIsVisible] = useState(true);
@@ -124,7 +123,27 @@ export default function Loader() {
         <span className="streak s6"></span>
       </div>
       <div className="loader-character" id="loaderChar">
-        <FallingChar uid="ld" className="loader-video" />
+        <img className="loader-video" src={chute === "reach" || chute === "pull" ? "/images/loading-reach.webp" : "/images/loading-char.webp"} alt="" width="200" height="200" aria-hidden="true" />
+        <svg className={`loader-chute${chute ? " " + chute : ""}`} viewBox="0 0 200 200" aria-hidden="true">
+          <g className="chute-canopy">
+            <path d="M50.0 45.0 L52.9 40.6 L55.8 36.2 L58.8 31.9 L61.7 27.6 L64.6 23.4 L67.5 19.2 L70.4 15.2 L73.4 11.3 L76.3 7.5 L79.2 3.9 L79.2 45 L50.0 45Z" fill="#FFD313" />
+            <path d="M79.2 3.9 L82.1 0.4 L85.0 -2.9 L88.0 -6.0 L90.9 -8.9 L93.8 -11.6 L96.7 -14.1 L99.6 -16.3 L102.6 -18.3 L105.5 -20.1 L108.4 -21.6 L108.4 45 L79.2 45Z" fill="#FFFFFF" />
+            <path d="M108.4 -21.6 L111.3 -22.8 L114.2 -23.8 L117.2 -24.4 L120.1 -24.9 L123.0 -25.0 L125.9 -24.9 L128.8 -24.4 L131.8 -23.8 L134.7 -22.8 L137.6 -21.6 L137.6 45 L108.4 45Z" fill="#FFD313" />
+            <path d="M137.6 -21.6 L140.5 -20.1 L143.4 -18.3 L146.4 -16.3 L149.3 -14.1 L152.2 -11.6 L155.1 -8.9 L158.0 -6.0 L161.0 -2.9 L163.9 0.4 L166.8 3.9 L166.8 45 L137.6 45Z" fill="#FFFFFF" />
+            <path d="M166.8 3.9 L169.7 7.5 L172.6 11.3 L175.6 15.2 L178.5 19.2 L181.4 23.4 L184.3 27.6 L187.2 31.9 L190.2 36.2 L193.1 40.6 L196.0 45.0 L196.0 45 L166.8 45Z" fill="#FFD313" />
+            <path d="M50.0 45.0 L52.9 40.6 L55.8 36.2 L58.8 31.9 L61.7 27.6 L64.6 23.4 L67.5 19.2 L70.4 15.2 L73.4 11.3 L76.3 7.5 L79.2 3.9 L82.1 0.4 L85.0 -2.9 L88.0 -6.0 L90.9 -8.9 L93.8 -11.6 L96.7 -14.1 L99.6 -16.3 L102.6 -18.3 L105.5 -20.1 L108.4 -21.6 L111.3 -22.8 L114.2 -23.8 L117.2 -24.4 L120.1 -24.9 L123.0 -25.0 L125.9 -24.9 L128.8 -24.4 L131.8 -23.8 L134.7 -22.8 L137.6 -21.6 L140.5 -20.1 L143.4 -18.3 L146.4 -16.3 L149.3 -14.1 L152.2 -11.6 L155.1 -8.9 L158.0 -6.0 L161.0 -2.9 L163.9 0.4 L166.8 3.9 L169.7 7.5 L172.6 11.3 L175.6 15.2 L178.5 19.2 L181.4 23.4 L184.3 27.6 L187.2 31.9 L190.2 36.2 L193.1 40.6 L196.0 45.0 L50.0 45Z" fill="none" stroke="#2b1a0f" strokeWidth="3" strokeLinejoin="round" />
+          </g>
+          <g className="chute-pilot">
+            <path d="M121 111 L108 58" stroke="#2b1a0f" strokeWidth="1.6" fill="none" />
+            <circle cx="108" cy="54" r="7" fill="#FFFFFF" stroke="#2b1a0f" strokeWidth="2" />
+            <path d="M103 54 A5 5 0 0 1 113 54Z" fill="#FFD313" />
+          </g>
+          <g className="chute-lines" stroke="#2b1a0f" strokeWidth="1.6" fill="none">
+            <path d="M50.0 45 L113 121" /><path d="M123 45 L115 122" /><path d="M196.0 45 L117 122" /><path d="M87 44 L114 121" /><path d="M159 44 L116 121" />
+          </g>
+        </svg>
+        <img className="loader-open" fetchPriority="low" loading="lazy" src="/images/loading-open.webp" alt="" width="156" height="196" aria-hidden="true" />
+        <img src="/images/loading-reach.webp" fetchPriority="low" alt="" width="1" height="1" style={{ position: "absolute", opacity: 0, pointerEvents: "none" }} aria-hidden="true" />
         <div className="char-shadow"></div>
       </div>
       <p className="loader-alt" aria-label="Altitude in feet"><span className="loader-alt-num">{feet.toLocaleString("en-US")}</span> <span className="loader-alt-unit">ft</span></p>
