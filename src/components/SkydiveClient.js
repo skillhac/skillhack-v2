@@ -105,11 +105,57 @@ export default function SkydiveClient() {
               <a href="https://www.uspa.org/skydiveschool/1" target="_blank" rel="noopener">Integrated Student Program</a>.
             </p>
             <p className="skydive-text">
-              Minimum age, medical and weight limits, and what gear you need
-              differ by dropzone and country, so ask the dropzone before you
-              travel. Wind tunnel time is extra training that many skydivers
-              choose, not a rule. These notes follow USPA (USA). Other
-              countries have their own rules.
+              Wind tunnel time is extra training that many skydivers choose, not
+              a rule. These notes follow the USPA rules for the USA and the Aero
+              Club of India rules for India. Other countries have their own rules,
+              and the dropzone always has the final say.
+            </p>
+          </div>
+        </section>
+
+        <section className="skydive-section" id="age-weight-health">
+          <div className="container skydive-narrow">
+            <h2 className="skydive-heading">Age, weight and health</h2>
+            <p className="skydive-text">
+              This is why the enquiry form asks for your age and weight. The
+              dropzone needs both before it can say yes. I only pass them on with
+              your permission. If you are under 18, please ask a parent or
+              guardian to send the enquiry for you.
+            </p>
+            <p className="skydive-text">
+              <strong>Age.</strong> In the USA, USPA says you must be old enough to
+              sign a liability waiver where you jump, or have a parent or guardian
+              sign for you where the law allows it. Outside the USA the country sets
+              the minimum age. USPA does not give a licence to anyone under 16. For
+              a tandem jump the age rule is set by the maker of the tandem
+              equipment. <a href="https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3D&portalid=0" target="_blank" rel="noopener">USPA Skydiver&apos;s Information Manual 2026</a>
+            </p>
+            <p className="skydive-text">
+              <strong>Weight.</strong> USPA does not set one weight limit for
+              everyone. The limit comes from the equipment and the aircraft, and
+              the dropzone sets it, so it differs from place to place. USPA only
+              requires that a student&apos;s reserve parachute suits the
+              student&apos;s weight. Tell the dropzone your real weight so they can
+              match the gear. I could not find one USPA or Aero Club of India figure
+              to quote, so I do not quote one.
+            </p>
+            <p className="skydive-text">
+              <strong>Health.</strong> USPA asks every skydiver to hold a valid
+              medical certificate or a doctor&apos;s note of fitness, or to sign its
+              medical statement saying they have no condition or medicine that would
+              make skydiving unsafe. Tell the instructor about any medical history.
+            </p>
+            <p className="skydive-text">
+              <strong>India.</strong> The Aero Club of India is the national body
+              for air sports and is a member of the FAI. Its skydiving procedure
+              asks for an age set by the Aero Club, a medical fitness declaration,
+              training recognised by the Aero Club, and a licence issued through it.
+              Tandem operations need the Aero Club&apos;s permission. It does not
+              print an age or weight number there, so ask the dropzone.{" "}
+              <a href="https://aeroclubofindia.com/documents/ACI-sop-for-skydiving-parachuting.pdf" target="_blank" rel="noopener">Aero Club of India: skydiving SOP</a>{" "}
+              The FAI says competition and record jumps must also follow stricter
+              national rules where they exist.{" "}
+              <a href="https://www.fai.org/sites/default/files/document/file/ISC%20SC5%202026.pdf" target="_blank" rel="noopener">FAI Sporting Code, Section 5</a>
             </p>
           </div>
         </section>
