@@ -43,6 +43,10 @@ function tHtml(t) {
   <button type="button" class="fmap-enq" data-enq="tn:${TUNNELS.indexOf(t)}">Send an enquiry about this one</button></div>`;
 }
 
+const BROWSE = [...new Set([...DROPZONES, ...TUNNELS].map((x) => (x.c === "United States" ? "USA" : x.c)))]
+  .filter((c) => c !== "Russia" && c !== "Belarus").sort()
+  .map((c) => [c, c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")]);
+
 export default function DropzoneMap() {
   const el = useRef(null);
   const map = useRef(null);
@@ -251,6 +255,12 @@ export default function DropzoneMap() {
         )}
         <p className="fmap-note">
           {DROPZONES.length} dropzones and {TUNNELS.length} wind tunnels so far, most in the USA and Europe, more being added. Pins are placed by town, so they are approximate. Prices are in dollars, taken from our own research in November 2026 and not rechecked on each dropzone&apos;s site, except where marked. Other currencies are converted at the November 2026 rate. Please confirm every price and date with the dropzone. Learn to skydive shows only dropzones whose own site mentions student training (such as AFF or static line). Tandem shows only where the dropzone&apos;s site mentions it. Some dropzones were found through OpenStreetMap and confirmed on their own websites. Map data from OpenStreetMap contributors.
+        </p>
+        <p className="fmap-note">
+          Browse by country:{" "}
+          {BROWSE.map(([c, sl], i) => (
+            <span key={sl}>{i ? ", " : ""}<a href={`/skydive/${sl}/`}>{c}</a></span>
+          ))}
         </p>
       </div>
     </section>

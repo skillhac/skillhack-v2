@@ -60,7 +60,7 @@ export default function WitnessSection() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="witness-photo"
-              src="/images/highlight-image.png"
+              src="/images/highlight-image.webp"
               alt="Syam Kumar S S"
               loading="lazy"
             />
