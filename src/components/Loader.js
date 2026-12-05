@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 export default function Loader() {
   const [isVisible, setIsVisible] = useState(true);
   const [isDone, setIsDone] = useState(false);
-  const [chute, setChute] = useState(false);
+  const [chute, setChute] = useState("");
   const [feet, setFeet] = useState(14000);
 
   useEffect(() => {
@@ -30,10 +30,12 @@ export default function Loader() {
     const finish = () => {
       if (finished) return;
       finished = true;
-      setChute(true);
-      chuteTimeout = setTimeout(reveal, 800);
+      setChute("pull");
+      openTimeout = setTimeout(() => setChute("open"), 350);
+      chuteTimeout = setTimeout(reveal, 1150);
     };
     let chuteTimeout;
+    let openTimeout;
     const reveal = () => {
       setIsDone(true);
       document.body.style.overflow = "";
@@ -90,6 +92,7 @@ export default function Loader() {
       clearInterval(poll);
       clearTimeout(unmountTimeout);
       clearTimeout(chuteTimeout);
+      clearTimeout(openTimeout);
       document.body.style.overflow = "";
     };
   }, []);
@@ -112,18 +115,8 @@ export default function Loader() {
         <span className="streak s6"></span>
       </div>
       <div className="loader-character" id="loaderChar">
-        <video
-          className="loader-video"
-          src="/videos/loading.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster="/images/loading-poster.webp"
-          aria-hidden="true"
-        ></video>
-        <svg className={`loader-chute${chute ? " open" : ""}`} viewBox="0 0 200 200" aria-hidden="true">
+        <img className="loader-video" src="/images/loading-char.webp" alt="" width="200" height="200" aria-hidden="true" />
+        <svg className={`loader-chute${chute ? " " + chute : ""}`} viewBox="0 0 200 200" aria-hidden="true">
           <g className="chute-canopy">
             <path d="M50.0 45.0 L52.9 40.6 L55.8 36.2 L58.8 31.9 L61.7 27.6 L64.6 23.4 L67.5 19.2 L70.4 15.2 L73.4 11.3 L76.3 7.5 L79.2 3.9 L79.2 45 L50.0 45Z" fill="#FFD313" />
             <path d="M79.2 3.9 L82.1 0.4 L85.0 -2.9 L88.0 -6.0 L90.9 -8.9 L93.8 -11.6 L96.7 -14.1 L99.6 -16.3 L102.6 -18.3 L105.5 -20.1 L108.4 -21.6 L108.4 45 L79.2 45Z" fill="#FFFFFF" />
@@ -132,10 +125,14 @@ export default function Loader() {
             <path d="M166.8 3.9 L169.7 7.5 L172.6 11.3 L175.6 15.2 L178.5 19.2 L181.4 23.4 L184.3 27.6 L187.2 31.9 L190.2 36.2 L193.1 40.6 L196.0 45.0 L196.0 45 L166.8 45Z" fill="#FFD313" />
             <path d="M50.0 45.0 L52.9 40.6 L55.8 36.2 L58.8 31.9 L61.7 27.6 L64.6 23.4 L67.5 19.2 L70.4 15.2 L73.4 11.3 L76.3 7.5 L79.2 3.9 L82.1 0.4 L85.0 -2.9 L88.0 -6.0 L90.9 -8.9 L93.8 -11.6 L96.7 -14.1 L99.6 -16.3 L102.6 -18.3 L105.5 -20.1 L108.4 -21.6 L111.3 -22.8 L114.2 -23.8 L117.2 -24.4 L120.1 -24.9 L123.0 -25.0 L125.9 -24.9 L128.8 -24.4 L131.8 -23.8 L134.7 -22.8 L137.6 -21.6 L140.5 -20.1 L143.4 -18.3 L146.4 -16.3 L149.3 -14.1 L152.2 -11.6 L155.1 -8.9 L158.0 -6.0 L161.0 -2.9 L163.9 0.4 L166.8 3.9 L169.7 7.5 L172.6 11.3 L175.6 15.2 L178.5 19.2 L181.4 23.4 L184.3 27.6 L187.2 31.9 L190.2 36.2 L193.1 40.6 L196.0 45.0 L50.0 45Z" fill="none" stroke="#2b1a0f" strokeWidth="3" strokeLinejoin="round" />
           </g>
-          <g className="chute-lines" stroke="#2b1a0f" strokeWidth="1.6" fill="none">
-            <path d="M50.0 45 L108 98" /><path d="M123 45 L120 97" /><path d="M196.0 45 L132 97" /><path d="M87 44 L112 98" /><path d="M159 44 L128 97" />
+          <g className="chute-pilot">
+            <path d="M115 118 L104 58" stroke="#2b1a0f" strokeWidth="1.6" fill="none" />
+            <circle cx="104" cy="54" r="7" fill="#FFFFFF" stroke="#2b1a0f" strokeWidth="2" />
+            <path d="M99 54 A5 5 0 0 1 109 54Z" fill="#FFD313" />
           </g>
-          <g className="chute-pack" transform="rotate(-10 120 106)"><path d="M104 108 L96 112 M136 106 L146 100" stroke="#2b1a0f" strokeWidth="2" fill="none" /><rect x="107" y="97" width="26" height="18" rx="3" fill="#FFD313" stroke="#2b1a0f" strokeWidth="2.5" /><path d="M107 106 L133 106" stroke="#2b1a0f" strokeWidth="1.5" /></g>
+          <g className="chute-lines" stroke="#2b1a0f" strokeWidth="1.6" fill="none">
+            <path d="M50.0 45 L113 121" /><path d="M123 45 L115 122" /><path d="M196.0 45 L117 122" /><path d="M87 44 L114 121" /><path d="M159 44 L116 121" />
+          </g>
         </svg>
         <div className="char-shadow"></div>
       </div>
