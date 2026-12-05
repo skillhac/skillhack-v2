@@ -6509,3 +6509,8 @@ body { top: 0 !important; }
   .skydive-hero-bg img, .skydive-hero-overlay { display: none !important; }
   section, .skydive-section { break-inside: avoid-page; }
 }
+
+/* Very large screens (4K, ultra-wide, zoomed-out browsers): scale the page content up so it keeps its proportions. The header and floating buttons are left alone. */
+@media screen and (min-width: 2200px) { body > *:not(header):not(.lang-pill):not(.social-strip):not(#loader):not(.loader-overlay):not(script):not(style):not(link):not(meta) { zoom: 1.3; } }
+@media screen and (min-width: 2900px) { body > *:not(header):not(.lang-pill):not(.social-strip):not(#loader):not(.loader-overlay):not(script):not(style):not(link):not(meta) { zoom: 1.7; } }
+@media screen and (min-width: 3600px) { body > *:not(header):not(.lang-pill):not(.social-strip):not(#loader):not(.loader-overlay):not(script):not(style):not(link):not(meta) { zoom: 2; } }
