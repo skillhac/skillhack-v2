@@ -6612,3 +6612,8 @@ body { top: 0 !important; }
 /* The falling character can be dragged. Only the figure takes touches; the rest of the page is untouched. */
 .float-faller-drag { pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .float-faller-drag.grabbing { cursor: grabbing; }
+
+/* Wide screens: the page content is zoomed, so the full-bleed rail must be 100vw divided by the zoom, or it spills past the screen. */
+@media screen and (min-width: 2200px) { .partner-rail { width: calc(100vw / 1.3); margin-left: calc(-50vw / 1.3); } }
+@media screen and (min-width: 2900px) { .partner-rail { width: calc(100vw / 1.7); margin-left: calc(-50vw / 1.7); } }
+@media screen and (min-width: 3600px) { .partner-rail { width: calc(100vw / 2); margin-left: calc(-50vw / 2); } }

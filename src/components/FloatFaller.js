@@ -16,7 +16,7 @@ export default function FloatFaller() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let lastY = null; // scroll position when the current fall started
     let falls = 0;
-    const hoverY = () => window.innerHeight * 0.58 - (el.offsetHeight || 70) / 2;
+    const hoverY = () => window.innerHeight * 0.9 - (el.offsetHeight || 70) / 2;
     const start = () => {
       lastY = window.scrollY;
       const size = el.offsetHeight || 70;
