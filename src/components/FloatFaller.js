@@ -41,7 +41,7 @@ export default function FloatFaller() {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
-        if (lastY === null || Math.abs(window.scrollY - lastY) >= window.innerHeight * 0.5) start();
+        if (lastY === null || Math.abs(window.scrollY - lastY) >= window.innerHeight) start();
       });
     };
     const onResize = () => { if (lastY !== null && (reduce || true)) { el.style.transition = "none"; el.style.transform = "translate3d(0," + hoverY().toFixed(1) + "px,0)"; } };
@@ -49,26 +49,41 @@ export default function FloatFaller() {
     window.addEventListener("resize", onResize, { passive: true });
     return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onResize); if (raf) cancelAnimationFrame(raf); };
   }, []);
+  const curY = () => {
+    const m = getComputedStyle(ref.current).transform;
+    if (!m || m === "none") return 0;
+    const v = m.match(/matrix.*\((.+)\)/);
+    return v ? parseFloat(v[1].split(",")[5]) || 0 : 0;
+  };
+  const limitTop = () => window.innerHeight * 0.9 - (ref.current.offsetHeight || 70) / 2;
   const down = (e) => {
-    dragRef.current = { sx: e.clientX, sy: e.clientY, bx: off.x, by: off.y };
+    const el = ref.current;
+    const y = curY();
+    el.style.transition = "none";
+    el.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
+    dragRef.current = { sx: e.clientX, sy: e.clientY, bx: off.x, by: y };
     e.currentTarget.setPointerCapture(e.pointerId);
     setGrab(true);
   };
   const move = (e) => {
     const d = dragRef.current;
     if (!d) return;
-    const r = ref.current.getBoundingClientRect();
-    const nx = d.bx + e.clientX - d.sx;
-    const ny = d.by + e.clientY - d.sy;
-    // keep the figure on screen
-    const maxX = window.innerWidth / 2 - r.width / 2 - 4;
-    const topNow = r.top - off.y; // top without drag offset
-    setOff({
-      x: Math.max(-maxX, Math.min(maxX, nx)),
-      y: Math.max(-topNow + 4, Math.min(window.innerHeight - r.height - topNow - 4, ny)),
-    });
+    const el = ref.current;
+    const maxX = window.innerWidth / 2 - el.offsetWidth / 2 - 4;
+    const ny = Math.max(4, Math.min(limitTop(), d.by + e.clientY - d.sy));
+    el.style.transform = "translate3d(0," + ny.toFixed(1) + "px,0)";
+    setOff({ x: Math.max(-maxX, Math.min(maxX, d.bx + e.clientX - d.sx)), y: 0 });
   };
-  const up = () => { dragRef.current = null; setGrab(false); };
+  const up = () => {
+    if (!dragRef.current) return;
+    dragRef.current = null;
+    setGrab(false);
+    const el = ref.current;
+    void el.offsetHeight;
+    // wherever it is dropped, it floats down to the resting limit (about 90% of the screen) and never below it
+    el.style.transition = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "none" : "transform 6s cubic-bezier(0.25, 0.6, 0.35, 1)";
+    el.style.transform = "translate3d(0," + limitTop().toFixed(1) + "px,0)";
+  };
   return (
     <div ref={ref} className="float-faller notranslate" translate="no" aria-hidden="true">
       <div
