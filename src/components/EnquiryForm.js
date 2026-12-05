@@ -144,7 +144,7 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, s
           {sentRef && <p>Your reference is <strong>{sentRef}</strong>. Quote it if you write to us or to the venue.</p>}
         </div>
       ) : (
-        <form className="skydive-form" action="https://formsubmit.co/7a3c226673059cc1683991451678ed6d" method="POST" onSubmit={onSubmit}>
+        <form className="skydive-form" action="https://formsubmit.co/skillhac@gmail.com" method="POST" onSubmit={onSubmit}>
           <input type="hidden" name="_subject" value="Skydiving enquiry" />
           <input type="hidden" name="_next" value="https://skillhac.com/skydive/?booked=1" />
           <input type="text" name="_honey" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />

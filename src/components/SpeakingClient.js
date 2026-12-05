@@ -76,7 +76,7 @@ export default function SpeakingClient() {
             ) : (
               <form
                 className="skydive-form"
-                action="https://formsubmit.co/7a3c226673059cc1683991451678ed6d"
+                action="https://formsubmit.co/skillhac@gmail.com"
                 method="POST"
                 onSubmit={onSubmit}
               >
