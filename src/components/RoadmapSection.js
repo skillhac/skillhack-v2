@@ -60,7 +60,7 @@ export default function RoadmapSection() {
           <h3 style={{ margin: 0 }}>Month by month, timeline notes and estimated totals</h3>
           <div className="roadmap-step-detail">
           <p style={{ margin: '0 0 0.6rem' }}><strong>Month by month.</strong> Dec 2026: ask the Aero Club of India about licence and entry, start funding asks. Jan 2027: leg prototype, 8 to 10 jumps a month. Feb 2027: para skydiving classification, tunnel hours. Mar 2027: Munich championship. Apr to Jun 2027: canopy course, about 150 jumps. Jul to Sep 2027: 200 jumps, C licence, first wingsuit course. Oct to Dec 2027: first wingsuit jumps. 2028: leg research, D licence jumps, oxygen practice. 2029: 41,000 ft.</p>
-          <p style={{ margin: '0 0 0.6rem' }}><strong>Timeline notes.</strong> The Indoor Para Skydiving World Championships near Munich run 15 to 20 March 2027. I am aiming to compete, entry goes through the Aero Club of India.</p>
+          <p style={{ margin: '0 0 0.6rem' }}><strong>Timeline notes.</strong> The Indoor Para Skydiving World Championships near Munich run 15 to 20 March 2027. I am aiming to compete; entry goes through the Aero Club of India.</p>
           <p style={{ margin: '0 0 0.6rem' }}><strong>Estimated totals.</strong> Freefall route to 41,000 ft: $21,500 to 26,900. Wingsuit route to 41,000 ft with leg research: $48,400 to 75,300. Both routes with Munich: $59,100 to 96,800.</p>
           <p style={{ margin: 0, fontSize: '0.85rem', color: 'rgba(0,0,0,0.65)' }}>All figures are planning estimates, not quotes. All amounts in US dollars. Dates move with funding, medical clearance and the leg.</p>
           </div>

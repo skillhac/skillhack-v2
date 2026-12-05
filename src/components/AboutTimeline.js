@@ -117,7 +117,7 @@ export default function AboutTimeline() {
             taught without a second leg to absorb them. By jump 32 I was standing
             my landings up. Jonneke van Dooran, my instructor through AFF and the
             A license, watched me progress until I was flying better than most
-            fully able bodied skydivers.
+            fully able-bodied skydivers.
           </p>
           <p>The sky was no longer a boundary.</p>
           <p>It was reclamation.</p>

@@ -173,7 +173,7 @@ export default function DropzoneMap() {
       <div className="container fmap-wrap">
         <h2 className="fmap-title">Find your wind tunnel and dropzone</h2>
         <p className="fmap-sub">Pick what you want, then type where you are. The pins show where they are. Zoom with the + and - buttons. On a phone you can also pinch with two fingers. On a laptop, scroll with the mouse wheel over the map to zoom.</p>
-        <div className="fmap-modes" id="pick-mode" role="group" aria-label="What do you want to do">
+        <div className="fmap-modes" id="pick-mode" role="group" aria-label="What do you want to do?">
           <button type="button" className={mode === "learn" ? "on" : ""} aria-pressed={mode === "learn"} onClick={() => { setMode("learn"); setShow("both"); }}>Learn to skydive</button>
           <button type="button" className={mode === "tandem" ? "on" : ""} aria-pressed={mode === "tandem"} onClick={() => { setMode("tandem"); setShow("both"); }}>Tandem</button>
           <button type="button" className={mode === "tunnel" ? "on" : ""} aria-pressed={mode === "tunnel"} onClick={() => { setMode("tunnel"); setShow("both"); }}>Wind tunnel</button>
