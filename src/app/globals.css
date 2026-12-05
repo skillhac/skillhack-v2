@@ -6400,3 +6400,4 @@ body {
 .fmap-chosen li { background: var(--yellow); color: var(--black); border-radius: 9999px; padding: .3rem .4rem .3rem .9rem; font-weight: 600; font-size: .9rem; display: inline-flex; gap: .4rem; align-items: center; }
 .fmap-chosen button { background: var(--black); color: var(--yellow); border: 0; border-radius: 50%; width: 1.5rem; height: 1.5rem; cursor: pointer; line-height: 1; }
 .fmap-enq-wrap .skydive-form, .fmap-enq-wrap .skydive-thanks { max-width: 700px; margin-left: auto; margin-right: auto; }
+.fmap-key button:disabled { opacity: .35; cursor: default; }

@@ -19,7 +19,7 @@ const makeRef = () => {
   return `SKH-${r}`;
 };
 
-export default function EnquiryForm({ cards, where, selected, setSelected }) {
+export default function EnquiryForm({ cards, where, selected, setSelected, vplace }) {
   const [booked, setBooked] = useState(false);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(null);
@@ -122,6 +122,7 @@ export default function EnquiryForm({ cards, where, selected, setSelected }) {
           <input type="hidden" name="venue_types" value={chosen.map((v) => v.kind).join("; ")} />
           <input type="hidden" name="venue_countries" value={chosen.map((v) => v.c).join("; ")} />
           <input type="hidden" name="venue_websites" value={chosen.map((v) => v.u).join("; ")} />
+          <input type="hidden" name="visitor_place" value={vplace || "Not given"} />
           <input type="hidden" name="passed_to_venue_consent" value="Visitor agreed their details may be passed to the chosen venues" />
 
           <div className="skydive-field skydive-field-full">
@@ -156,7 +157,7 @@ export default function EnquiryForm({ cards, where, selected, setSelected }) {
 
           <label className="skydive-consent">
             <input type="checkbox" name="consent" required />
-            <span>I agree that my name, email, phone and message will be passed to {chosen.length ? names : "the places I chose"} so they can reply to me. Syam may also keep a copy to follow up. I know this is an enquiry, not a booking.</span>
+            <span>I agree that my name, email, phone and message will be passed to {chosen.length ? names : "the places I chose"} so they can reply to me. I also agree that the city and country my place search found (not my exact position) is included, so Syam can see where I am writing from. Syam may keep a copy to follow up. I know this is an enquiry, not a booking.</span>
           </label>
 
           <button type="submit" className="btn-fund skydive-submit" disabled={sending}>{sending ? "Sending..." : "Send enquiry"}</button>

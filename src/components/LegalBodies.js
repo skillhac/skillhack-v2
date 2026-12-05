@@ -53,7 +53,7 @@ export function PrivacyBody() {
           <p>This policy covers skillhac.com, the personal website of Syam Kumar S S, Thiruvananthapuram, Kerala, India. Questions go to skillhac@gmail.com.</p>
 
           <h2>What I collect</h2>
-          <p>Only what you choose to send through a form on this site: your name, email address, phone number (if you add it), preferred dates or batch, and your message. If you message me on WhatsApp or by email, I see what you send and your contact details on that app.</p>
+          <p>Only what you choose to send through a form on this site: your name, email address, phone number (if you add it), preferred dates or batch, and your message. On the For Your Fear page the enquiry also carries the places you picked and, if you searched for a place or used &quot;Use my location&quot; first, the city and country that search found. It never carries your exact position. If you message me on WhatsApp or by email, I see what you send and your contact details on that app.</p>
           <p>The site itself does not ask you to create an account and does not sell anything.</p>
 
           <h2>Why I use it</h2>
@@ -62,7 +62,7 @@ export function PrivacyBody() {
           <h2>Who handles it</h2>
           <p>Form messages are passed to my email through the FormSubmit service. The site is hosted on GitHub Pages, which processes basic technical data such as your IP address and browser to deliver and protect the pages. YouTube videos and images are loaded from YouTube and other outside hosts, and links to Instagram, LinkedIn, WhatsApp and Buy Me a Coffee take you to those services. Each of them has its own privacy policy and I do not control them.</p>
           <p>Your details can be stored outside India because of these services.</p>
-          <p>The map on the For Your Fear page loads map tiles and place search from OpenStreetMap. When you use the map, your browser contacts OpenStreetMap, which sees your IP address. If you type a place or tap &quot;use my location&quot;, that place is sent to OpenStreetMap only to find it on the map. I do not receive, store or see it. Links from the map to dropzones and tunnels carry a plain skillhac.com tag so they can see the visit came from this site. Those websites have their own privacy policies.</p>
+          <p>The map on the For Your Fear page loads map tiles and place search from OpenStreetMap. When you use the map, your browser contacts OpenStreetMap, which sees your IP address. If you type a place or tap &quot;use my location&quot;, that place, or for &quot;use my location&quot; your position, is sent to OpenStreetMap services (Nominatim and Photon) only to find it on the map and to look up the nearest city name. Your exact position stays in your browser and is not stored by me. If you then send an enquiry, only the city and country name is included in it, so I can see where you are writing from. Your details are passed on to the dropzone or tunnel you picked only when you tick the consent box. Links from the map to dropzones and tunnels carry a plain skillhac.com tag so they can see the visit came from this site. Those websites have their own privacy policies.</p>
 
           <h2>How long I keep it</h2>
           <p>I keep enquiry messages only as long as needed to deal with them and for a reasonable period after, then delete them. You can ask me to delete yours at any time.</p>

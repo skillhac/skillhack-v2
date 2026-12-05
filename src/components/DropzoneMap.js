@@ -31,6 +31,7 @@ export default function DropzoneMap() {
   const [where, setWhere] = useState("");
   const [show, setShow] = useState("both");
   const [selected, setSelected] = useState([]);
+  const [vplace, setVplace] = useState("");
 
   const dz = useMemo(() => DROPZONES.filter((d) => (mode === "tandem" ? d.tw : mode === "learn" ? d.lr : true)), [mode]);
   const near = useMemo(() => {
@@ -112,20 +113,20 @@ export default function DropzoneMap() {
     if (!ready) return;
     const l = L.current;
     layer.current.clearLayers();
-    const zs = near ? near.z : dz;
-    const ts = near ? near.t : TUNNELS;
+    const zs = mode === "tunnel" ? [] : near ? near.z : dz;
+    const ts = mode !== "tunnel" ? [] : near ? near.t : TUNNELS;
     const pin = (x, k) => l.marker([x.la, x.lo], { icon: l.divIcon({ className: "", html: `<span class="fmap-pin fmap-pin-${k}"></span>`, iconSize: [20, 20] }), interactive: false, keyboard: false }).addTo(layer.current);
     if (show !== "tn") zs.forEach((d) => pin(d, "dz"));
     if (show !== "dz") ts.forEach((t) => pin(t, "tn"));
-  }, [ready, dz, show, near]);
+  }, [ready, dz, show, near, mode]);
 
   useEffect(() => {
     if (!ready || !me || !near) return;
     const l = L.current;
-    const pts = [me, ...near.t.slice(0, 1).map((x) => [x.la, x.lo]), ...near.z.slice(0, 3).map((x) => [x.la, x.lo])];
+    const pts = [me, ...(mode === "tunnel" ? near.t.slice(0, 3) : near.z.slice(0, 3)).map((x) => [x.la, x.lo])];
     map.current.fitBounds(l.latLngBounds(pts).pad(0.3), { maxZoom: 9 });
     l.circleMarker(me, { radius: 8, color: "#000", fillColor: "#fff", fillOpacity: 1, weight: 3 }).addTo(layer.current);
-  }, [me, ready, near]);
+  }, [me, ready, near, mode]);
 
   const search = async (e) => {
     e.preventDefault();
@@ -146,14 +147,22 @@ export default function DropzoneMap() {
     let hit = null, failed = false;
     try { hit = await tryNom(); } catch { failed = true; }
     if (!hit) { try { hit = await tryPho(); failed = false; } catch { failed = true; } }
-    if (hit) { setMe(hit.c); setWhere(hit.n.split(",").slice(0, 3).join(",")); setMsg(""); }
+    if (hit) { const w = hit.n.split(",").slice(0, 3).join(","); setMe(hit.c); setWhere(w); setVplace(`Searched for "${q.slice(0, 80)}", found: ${w}`); setMsg(""); }
     else setMsg(failed ? "Place search is not available now. You can still tap the pins." : "I could not find that place. Try a city and country.");
   };
   const locate = () => {
     if (!navigator.geolocation) { setMsg("Your browser cannot share a location."); return; }
     setMsg("Asking your browser…");
     navigator.geolocation.getCurrentPosition(
-      (p) => { setMe([p.coords.latitude, p.coords.longitude]); setWhere("your location"); setMsg(""); },
+      (p) => {
+        setMe([p.coords.latitude, p.coords.longitude]); setWhere("your location"); setMsg("");
+        setVplace("Used my location (city not found)");
+        fetch(`https://photon.komoot.io/api/reverse?lang=en&lat=${p.coords.latitude}&lon=${p.coords.longitude}`).then((r) => r.json()).then((j) => {
+          const f = j.features && j.features[0];
+          const w = f ? [f.properties.city || f.properties.name, f.properties.state, f.properties.country].filter(Boolean).join(", ") : "";
+          if (w) setVplace(`Used my location, nearest city (approximate): ${w}`);
+        }).catch(() => {});
+      },
       () => setMsg("Location was not shared. Type a place instead."),
       { timeout: 10000 }
     );
@@ -166,7 +175,7 @@ export default function DropzoneMap() {
         <div className="fmap-modes" role="group" aria-label="What do you want to do">
           <button type="button" className={mode === "learn" ? "on" : ""} aria-pressed={mode === "learn"} onClick={() => { setMode("learn"); setShow("both"); }}>Learn to skydive</button>
           <button type="button" className={mode === "tandem" ? "on" : ""} aria-pressed={mode === "tandem"} onClick={() => { setMode("tandem"); setShow("both"); }}>Tandem</button>
-          <button type="button" className={mode === "tunnel" ? "on" : ""} aria-pressed={mode === "tunnel"} onClick={() => { setMode("tunnel"); setShow("tn"); }}>Wind tunnel</button>
+          <button type="button" className={mode === "tunnel" ? "on" : ""} aria-pressed={mode === "tunnel"} onClick={() => { setMode("tunnel"); setShow("both"); }}>Wind tunnel</button>
         </div>
         <form className="fmap-form" onSubmit={search}>
           <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Your city and country" aria-label="Your city and country" />
@@ -186,12 +195,12 @@ export default function DropzoneMap() {
         </svg>
         <div className="fmap-mapbox"><div className="fmap-map" ref={el}></div>{hint && <div className="fmap-hint">Use two fingers to move and zoom the map</div>}</div>
         <div className="fmap-key" role="group" aria-label="Show on the map">
-          <button type="button" className={show === "dz" ? "on" : ""} aria-pressed={show === "dz"} onClick={() => setShow(show === "dz" ? "both" : "dz")}><span className="fmap-pin fmap-pin-dz"></span> Dropzone</button>
-          <button type="button" className={show === "tn" ? "on" : ""} aria-pressed={show === "tn"} onClick={() => setShow(show === "tn" ? "both" : "tn")}><span className="fmap-pin fmap-pin-tn"></span> Wind tunnel</button>
+          <button type="button" disabled={mode === "tunnel"} className={show === "dz" ? "on" : ""} aria-pressed={show === "dz"} onClick={() => setShow(show === "dz" ? "both" : "dz")}><span className="fmap-pin fmap-pin-dz"></span> Dropzone</button>
+          <button type="button" disabled={mode !== "tunnel"} className={show === "tn" ? "on" : ""} aria-pressed={show === "tn"} onClick={() => setShow(show === "tn" ? "both" : "tn")}><span className="fmap-pin fmap-pin-tn"></span> Wind tunnel</button>
           <span className="fmap-keyhint">{show === "both" ? "Tap one to show only that kind. Tap it again to show both." : "Tap it again to show both."}</span>
         </div>
 
-        <EnquiryForm cards={cards} where={where} selected={selected} setSelected={setSelected} />
+        <EnquiryForm cards={cards} where={where} selected={selected} setSelected={setSelected} vplace={vplace} />
         <p className="fmap-note">
           {DROPZONES.length} dropzones and {TUNNELS.length} wind tunnels so far, most in the USA and Europe, more being added. Pins are placed by town, so they are approximate. Prices are in dollars, taken from our own research in November 2026 and not rechecked on each dropzone&apos;s site, except where marked. Other currencies are converted at the November 2026 rate. Please confirm every price and date with the dropzone. Learn to skydive shows only dropzones whose own site mentions student training (such as AFF or static line). Tandem shows only where the dropzone&apos;s site mentions it. Some dropzones were found through OpenStreetMap and confirmed on their own websites. Map data from OpenStreetMap contributors.
         </p>
