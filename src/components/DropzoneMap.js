@@ -65,11 +65,13 @@ export default function DropzoneMap() {
       if (dead || map.current) return;
       L.current = m.default || m;
       const l = L.current;
-      map.current = l.map(el.current, { worldCopyJump: true, minZoom: 2, scrollWheelZoom: false }).setView([25, 20], 2);
+      map.current = l.map(el.current, { worldCopyJump: true, minZoom: 2, scrollWheelZoom: false, touchZoom: true, doubleClickZoom: true, zoomControl: true }).setView([25, 20], 2);
       l.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 18,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
       }).addTo(map.current);
+      map.current.on("click focus", () => map.current.scrollWheelZoom.enable());
+      map.current.on("mouseout blur", () => map.current.scrollWheelZoom.disable());
       layer.current = l.layerGroup().addTo(map.current);
       setReady(true);
     });
@@ -130,7 +132,7 @@ export default function DropzoneMap() {
     <section className="fmap" id="map" aria-label="Find a wind tunnel and a dropzone">
       <div className="container fmap-wrap">
         <h2 className="fmap-title">Find your wind tunnel and dropzone</h2>
-        <p className="fmap-sub">Pick what you want, then type where you are. Tap a pin for details.</p>
+        <p className="fmap-sub">Pick what you want, then type where you are. Tap a pin for details. Zoom with the + and - buttons, a two-finger pinch, or click the map and then use your mouse wheel.</p>
         <div className="fmap-modes" role="group" aria-label="What do you want to do">
           <button type="button" className={mode === "learn" ? "on" : ""} aria-pressed={mode === "learn"} onClick={() => setMode("learn")}>Learn to skydive</button>
           <button type="button" className={mode === "tandem" ? "on" : ""} aria-pressed={mode === "tandem"} onClick={() => setMode("tandem")}>Tandem</button>
