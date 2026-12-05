@@ -3,6 +3,7 @@ import { NewsCard } from '@/components/NewsExplorer';
 
 export default function NewsSection() {
   const highlights = newsData.filter((item) => item.featured);
+  const years = [...new Set(highlights.filter((i) => i.year).map((i) => i.year))].sort((a, b) => b - a);
 
   return (
     <section id="news" className="news-section">
@@ -13,9 +14,19 @@ export default function NewsSection() {
         In The News
       </div>
 
-      <div className="news-grid news-page-grid">
-        {highlights.map((item, i) => (
-          <NewsCard item={item} key={i} />
+      <div className="news-wall">
+        {years.map((y) => (
+          <section key={y} id={`home-news-year-${y}`} className="news-year-group">
+            <header className="news-year-header">
+              <span className="news-year-big">{y}</span>
+              <span className="news-year-count">{highlights.filter((i) => i.year === y).length} {highlights.filter((i) => i.year === y).length === 1 ? 'story' : 'stories'}</span>
+            </header>
+            <div className="news-grid news-page-grid">
+              {highlights.filter((i) => i.year === y).map((item, i) => (
+                <NewsCard item={item} key={i} />
+              ))}
+            </div>
+          </section>
         ))}
       </div>
 
