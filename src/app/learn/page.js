@@ -36,7 +36,7 @@ export default function LearnPage() {
   ];
 
   const getWhatsAppLink = (message) => {
-    return `https://wa.me/917907424988?text=${encodeURIComponent(message)}`;
+    return "https://chat.whatsapp.com/CTjCYaXfQIv1XkwgEBMyt2";
   };
 
   return (

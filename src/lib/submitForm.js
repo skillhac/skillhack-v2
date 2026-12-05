@@ -1,7 +1,7 @@
 // Sends a booking form to FormSubmit in the background so the visitor stays on the site.
 // Resolves { ok: true } on success, { ok: false } on any failure (network, timeout, server error).
 export const CONTACT_EMAIL = "skillhac@gmail.com";
-export const CONTACT_WHATSAPP = "917907424988";
+export const WHATSAPP_GROUP = "https://chat.whatsapp.com/CTjCYaXfQIv1XkwgEBMyt2";
 
 export async function submitForm(formEl, subject) {
   const data = {};
@@ -35,7 +35,7 @@ export function fallbackLinks(subject, formEl) {
   const lines = [subject, get("name") && `Name: ${get("name")}`, get("email") && `Email: ${get("email")}`, get("phone") && `Phone: ${get("phone")}`, get("message") && `Message: ${get("message")}`].filter(Boolean);
   const text = encodeURIComponent(lines.join("\n"));
   return {
-    whatsapp: `https://wa.me/${CONTACT_WHATSAPP}?text=${text}`,
+    whatsapp: WHATSAPP_GROUP,
     mailto: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${text}`,
   };
 }

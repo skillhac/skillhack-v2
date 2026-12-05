@@ -6235,3 +6235,20 @@ body {
 /* Ladder details always visible */
 .ladder-card .ladder-detail { max-height: none; opacity: 1; margin-top: 0.8rem; }
 @media (max-width: 700px) { .supporters-grid > .supporters-card { grid-column: auto !important; } }
+
+/* Attention ring on the SK button: slow rotating dashed yellow ring. Off for reduced motion. */
+.social-strip-toggle { position: relative; }
+.social-strip-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 999px;
+  border: 2px dashed var(--yellow);
+  pointer-events: none;
+  animation: sk-ring-spin 6s linear infinite;
+}
+.social-strip.open .social-strip-toggle::after { animation-duration: 12s; opacity: 0.6; }
+@keyframes sk-ring-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .social-strip-toggle::after { animation: none; }
+}

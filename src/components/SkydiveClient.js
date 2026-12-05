@@ -168,7 +168,7 @@ export default function SkydiveClient() {
                   <div className="skydive-error" role="alert">
                     <p><strong>Sorry, your message did not go through.</strong> Nothing you typed is lost. Please try again, or reach me directly:</p>
                     <p className="skydive-error-links">
-                      <a href={failed.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp +91 79074 24988</a>
+                      <a href={failed.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp group</a>
                       <a href={failed.mailto}>Email skillhac@gmail.com</a>
                     </p>
                   </div>
