@@ -45,10 +45,58 @@ export function videoSrc(base, tier) {
   return tier === "1080" ? `${base}.mp4` : `${base}-${tier}.mp4`;
 }
 
-// Starts a video at the chosen tier and steps down if it is not playing in time.
+// Highest tier this screen should end up on.
+function topTier() {
+  let small = false;
+  try { small = Math.min(window.innerWidth, window.innerHeight * 1.8) <= 820; } catch {}
+  return small ? "720" : "1080";
+}
+
+// Quiet background upgrade: once the page is loaded and the video plays, fetch the next better encode in a
+// hidden element. When it is fully buffered, swap it in at the same position (same paused state).
+function upgrader(video, base, getTier, setTier) {
+  let dead = false, probe = null, timer;
+  const stop = () => { dead = true; clearTimeout(timer); if (probe) { probe.removeAttribute("src"); probe.load(); probe = null; } };
+  const next = () => {
+    if (dead) return;
+    try { if (navigator.connection && navigator.connection.saveData) return stop(); } catch {}
+    const cur = TIERS.indexOf(getTier());
+    const top = TIERS.indexOf(topTier());
+    if (cur <= top || cur < 0 || TIERS[cur] === "none") return stop();
+    const target = TIERS[cur - 1];
+    if (document.hidden || video.readyState < 3) { timer = setTimeout(next, 4000); return; }
+    const ctl = new AbortController();
+    probe = { removeAttribute() { ctl.abort(); }, load() {} };
+    fetch(videoSrc(base, target), { signal: ctl.signal })
+      .then((r) => { if (!r.ok) throw new Error("bad"); return r.blob(); })
+      .then((blob) => {
+        if (dead) return;
+        const url = URL.createObjectURL(blob);
+        const old = video.src;
+        const wasPaused = video.paused, t = video.currentTime;
+        const onMeta = () => {
+          video.removeEventListener("loadedmetadata", onMeta);
+          try { video.currentTime = t; } catch {}
+          if (!wasPaused) video.play().catch(() => {});
+          if (old.startsWith("blob:")) setTimeout(() => URL.revokeObjectURL(old), 3000);
+        };
+        video.addEventListener("loadedmetadata", onMeta);
+        video.src = url;
+        setTier(target);
+        probe = null;
+        timer = setTimeout(next, 2500);
+      })
+      .catch(() => stop());
+  };
+  const start = () => { timer = setTimeout(next, 3000); };
+  if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
+  return stop;
+}
+
+// Starts a video at the chosen tier, steps down if it is not playing in time, then upgrades quietly.
 export function attachAdaptive(video, base) {
   let i = TIERS.indexOf(startTier());
-  let timer;
+  let timer, stopUp = () => {};
   const apply = () => {
     clearTimeout(timer);
     const t = TIERS[i];
@@ -62,5 +110,7 @@ export function attachAdaptive(video, base) {
     }
   };
   apply();
-  return () => clearTimeout(timer);
+  if (TIERS[i] !== "none") stopUp = upgrader(video, base, () => TIERS[i], (t) => { i = TIERS.indexOf(t); clearTimeout(timer); });
+
+  return () => { clearTimeout(timer); stopUp(); };
 }
