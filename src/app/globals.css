@@ -6422,3 +6422,15 @@ body {
 .skydive-page .fmap-map, .skydive-page .fmap-map.leaflet-container { background: #fff; }
 .skydive-page .fmap-where { color: #000; }
 .skydive-page .skydive-hero + .fmap { border-top: 0; }
+/* Black borders and outlined yellow headlines (Syam, 8:49 PM 5 Dec 2026) */
+.skydive-page .fmap-title, .skydive-page .skydive-heading, .skydive-page .fmap-cards-title, .skydive-page h1.skydive-heading, .skydive-page .fmap-enq-wrap h2 { -webkit-text-stroke: 1px #000; paint-order: stroke fill; }
+.skydive-page .fmap-map { border-color: #000; }
+.skydive-page .fmap-modes button, .skydive-page .fmap-key button, .skydive-page .fmap-cards button, .skydive-page .fmap-form button { border: 2px solid #000; }
+.skydive-page .fmap-modes button.on, .skydive-page .fmap-key button.on, .skydive-page .fmap-cards button.on { border: 4px solid #000; }
+.skydive-page .fmap-cards button.on { padding: calc(.7rem - 2px) calc(.8rem - 2px); }
+.skydive-page .skydive-thanks { border-color: #000; }
+.skydive-page .skydive-list li { border-color: #000; }
+.skydive-page .fmap-map .leaflet-control-zoom a { border-color: #000; }
+/* Option cards: white with black border, yellow when selected (Syam, 8:52 PM) */
+.skydive-page .fmap-cards button { background: #fff; color: #000; border: 2px solid #000; }
+.skydive-page .fmap-cards button.on { background: var(--yellow); color: #000; border: 4px solid #000; }
