@@ -6231,3 +6231,6 @@ body {
   text-decoration: none;
 }
 .skydive-sending { grid-column: 1 / -1; text-align: center; color: var(--yellow); margin: 0.2rem 0 0; }
+
+/* Ladder details always visible */
+.ladder-card .ladder-detail { max-height: none; opacity: 1; margin-top: 0.8rem; }
