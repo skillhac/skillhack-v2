@@ -6552,3 +6552,17 @@ body { top: 0 !important; }
 .loader-video.fc { width: 260px; height: 158px; object-fit: unset; animation: charWiggle 2.8s ease-in-out 1.3s infinite; }
 @media (max-width: 700px) { .loader-video.fc { width: 220px; height: 133px; } }
 @media (prefers-reduced-motion: reduce) { .fc-head, .fc-hair, .fc-eye { animation: none; } .loader-video.fc { animation: none; } }
+
+/* Pressed or open: stronger yellow light that keeps pulsing. */
+.social-strip .social-strip-toggle:active .sk-glow, .social-strip.open .sk-glow, .social-strip.dragging .sk-glow { animation: sk-glow-press 0.9s ease-in-out infinite; }
+@keyframes sk-glow-press { 0%,100% { transform: scale(1); opacity: 0.75; filter: brightness(1); } 50% { transform: scale(1.3); opacity: 1; filter: brightness(1.35); } }
+@media (prefers-reduced-motion: reduce) { .social-strip .social-strip-toggle:active .sk-glow, .social-strip.open .sk-glow { animation: none; opacity: 1; } }
+
+
+/* Glow hugs the character's own outline (no big halo). Gentle pulse; stronger while pressed or open. */
+.social-strip .sk-glow { display: none; }
+.social-strip .sk-char { filter: drop-shadow(0 0 2px rgba(255,230,0,0.85)); animation: sk-bob 2.4s ease-in-out infinite, sk-edge 1.6s ease-in-out infinite; }
+@keyframes sk-edge { 0%,100% { filter: drop-shadow(0 0 1px rgba(255,230,0,0.5)); } 50% { filter: drop-shadow(0 0 4px rgba(255,230,0,1)) drop-shadow(0 0 1px rgba(255,230,0,1)); } }
+.social-strip .social-strip-toggle:active .sk-char, .social-strip.open .sk-char, .social-strip.dragging .sk-char { animation: sk-bob 2.4s ease-in-out infinite, sk-edge-press 0.9s ease-in-out infinite; }
+@keyframes sk-edge-press { 0%,100% { filter: drop-shadow(0 0 2px rgba(255,230,0,0.7)); } 50% { filter: drop-shadow(0 0 6px rgba(255,230,0,1)) drop-shadow(0 0 2px rgba(255,230,0,1)); } }
+@media (prefers-reduced-motion: reduce) { .social-strip .sk-char, .social-strip .social-strip-toggle:active .sk-char, .social-strip.open .sk-char { animation: none; filter: drop-shadow(0 0 3px rgba(255,230,0,0.9)); } }
