@@ -11,7 +11,7 @@ export const BENEFITS = [
   ["Medical research partners", "Possible benefit: a rare case to study, with the athlete's consent and under your own ethics rules.", "In return: his cooperation and, where agreed, flight and performance data from the wind-tunnel and wingsuit work, and credit on any published result."],
 ];
 
-const V_VIEWS = "About 3.8 million public video views, counted Dec 5 2026: Instagram reels shown on his profile about 3.7 million (129 reels, including collabs with partner pages, a floor from rounded counters), YouTube videos about him about 117,000 (15 videos), his own YouTube channel 4,559.";
+const V_VIEWS = "About 3.8 million public video views, counted Dec 5 2026: Instagram reels featuring him on his profile about 3.7 million (129 reels, including collabs with partner pages, of which at least 1.63 million on his own page, a floor from rounded counters), YouTube videos about him about 117,000 (15 videos), his own YouTube channel 4,559.";
 const V_PRESS = "24 articles in 15 outlets, 2018 to 2026, including The Week, Mathrubhumi and Onmanorama.";
 const V_NOTE = "Public view counters, some rounded. Views are not unique people, and Instagram figures include collab reels.";
 export const VISIBILITY = {
@@ -49,7 +49,7 @@ export const EXPECTED = {
 export const TOTAL = {
   inReturn: "Everyone who stands with the mission, partners and volunteers together, gets named credit on skillhac.com, progress updates at each milestone, and a place in the story and content as it happens. Volunteers also take part from the inside through the volunteer group.",
   highlights: [
-    ["3.7 million", "views on reels shown on his Instagram profile, collabs with partner pages included", "Counted from the Reels tab on Dec 5 2026, 129 reels, a floor from rounded counters"],
+    ["3.7 million", "views on reels featuring him on his Instagram profile, including collabs with partner pages", "Reels tab, Dec 5 2026, 129 reels, a floor from rounded counters. On his own page alone: at least 1.63 million"],
     ["218,963", "Instagram views in the last 90 days, seen by 36,113 viewers", "Instagram Insights, last 90 days"],
     ["116,984", "views on 15 YouTube videos and podcasts by others about him", "Counted from public YouTube counters on Dec 5 2026, 97K of it on two 2020 videos"],
     ["24 articles", "in 15 outlets, 2018 to 2026", "Counted from the press list on skillhac.com. No readership counters exist"],
