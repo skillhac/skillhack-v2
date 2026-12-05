@@ -10,7 +10,7 @@ export default function RoadmapSection() {
         <h2 className="hero-handwritten" style={{ position: 'relative', top: 'auto', left: 'auto', transform: 'none', width: '100%', textAlign: 'center', fontSize: 'clamp(2rem, 4.5vw, 3rem)', marginBottom: '0.9rem' }}>The road to 41,000 ft</h2>
         <div >
         <div style={{ textAlign: 'center', marginBottom: '0.5rem' }}>
-          <span style={{ color: '#f5c400', background: '#000', display: 'inline-block', padding: '0.2rem 1.2rem', borderRadius: '999px', fontWeight: 700, letterSpacing: '0.06em', fontSize: '0.95rem', textTransform: 'uppercase', }}>Step by step</span>
+          <span style={{ color: '#f5c400', background: '#000', display: 'inline-block', padding: '0.4rem 1.6rem', borderRadius: '999px', fontWeight: 700, letterSpacing: '0.06em', fontSize: 'clamp(1.2rem, 3.2vw, 1.65rem)', textTransform: 'uppercase', }}>Step by step</span>
         </div>
         <p style={{ textAlign: 'center', maxWidth: '640px', margin: '0.9rem auto 2.5rem', color: 'rgba(0,0,0,0.75)' }}>
           Every step is a real requirement with a number attached. This is what support makes possible.
