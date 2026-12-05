@@ -45,8 +45,16 @@ export const EXPECTED = {
 };
 
 // Total In return for everyone together, volunteers included. Proposed wording, no promises.
+// Highlights come from Syam's own Instagram Insights screenshots (last 90 days) and the verified press count.
 export const TOTAL = {
   inReturn: "Everyone who stands with the mission, partners and volunteers together, gets named credit on skillhac.com, progress updates at each milestone, and a place in the story and content as it happens. Volunteers also take part from the inside through the volunteer group.",
-  visibility: [V_VIEWS, V_PRESS, V_NOTE],
-  expected: [E_MATH, "Everyone is shown together, so the same reach is shared and is not added up per partner."],
+  highlights: [
+    ["218,963", "Instagram views, last 90 days", "Instagram Insights, last 90 days"],
+    ["36,113", "Instagram viewers, last 90 days", "Instagram Insights, last 90 days"],
+    ["65,872", "Instagram followers", "Instagram Insights"],
+    ["24 articles", "in 15 outlets, 2018 to 2026", "Counted from the press list on skillhac.com"],
+  ],
+  audience: "Instagram audience (Insights): 77% men, 60% aged 25 to 34, 73.7% in India and 10.6% in the UAE.",
+  visibility: [V_PRESS, "Instagram figures are from the account's own Insights for the last 90 days, not all time. Press count is the number of articles, not readers."],
+  expected: ["Everyone is shown together, so the same reach is shared and is not added up per partner.", "A milestone such as a record flight would add new content and coverage, but no count can be promised."],
 };

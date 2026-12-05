@@ -6462,3 +6462,9 @@ body {
 .partner-total-btn { width: 100%; display: flex; flex-direction: column; gap: 0.35rem; text-align: left; background: none; border: 0; padding: 0.8rem 1rem; cursor: pointer; font: inherit; color: #000000; }
 .partner-total-body { padding: 0 1rem 1rem; font-size: 0.9rem; line-height: 1.55; color: #000000; }
 .partner-total-body * { color: #000000; }
+.partner-total-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; padding-top: 0.2rem; }
+.partner-total-tile { background: #000000; border-radius: 12px; padding: 0.7rem 0.6rem; text-align: center; }
+.partner-total-body .partner-total-tile .partner-total-num { color: #f5c400; font-size: 1.6rem; font-weight: 800; line-height: 1.1; }
+.partner-total-body .partner-total-tile .partner-total-label { color: #ffffff; font-size: 0.8rem; margin-top: 0.2rem; }
+.partner-total-body .partner-total-tile .partner-total-src { color: rgba(255,255,255,0.65); font-size: 0.66rem; margin-top: 0.25rem; line-height: 1.3; }
+@media (max-width: 700px) { .partner-total-tiles { grid-template-columns: repeat(2, 1fr); } }

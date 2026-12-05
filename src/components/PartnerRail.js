@@ -118,6 +118,16 @@ export default function PartnerRail({ groups }) {
         </button>
         {totalOpen && (
           <div className="partner-total-body">
+            <div className="partner-total-tiles">
+              {TOTAL.highlights.map(([n, l, src]) => (
+                <div key={l} className="partner-total-tile">
+                  <div className="partner-total-num">{n}</div>
+                  <div className="partner-total-label">{l}</div>
+                  <div className="partner-total-src">{src}</div>
+                </div>
+              ))}
+            </div>
+            <p style={{ margin: '0.7rem 0 0.5rem', fontSize: '0.85rem' }}>{TOTAL.audience}</p>
             <p style={{ margin: '0 0 0.5rem', fontWeight: 600 }}>{TOTAL.inReturn}</p>
             <p style={{ margin: '0 0 0.25rem', fontWeight: 700 }}>Visibility so far</p>
             <ul style={{ margin: 0, paddingLeft: '1.1rem' }}>{TOTAL.visibility.map((v) => <li key={v} style={{ marginBottom: '0.25rem' }}>{v}</li>)}</ul>
