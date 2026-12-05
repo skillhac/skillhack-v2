@@ -1,4 +1,4 @@
-import { Bricolage_Grotesque, Poppins, Covered_By_Your_Grace } from "next/font/google";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans, Covered_By_Your_Grace } from "next/font/google";
 import "./globals.css";
 import Loader from "@/components/Loader";
 import SwRegister from "@/components/SwRegister";
@@ -12,9 +12,9 @@ const bricolage = Bricolage_Grotesque({
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const poppins = Poppins({
+const poppins = Plus_Jakarta_Sans({
   variable: "--font-body",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700"],
 });
 

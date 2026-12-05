@@ -17,7 +17,7 @@
   --radius-card-lg: 24px;
   --font-head: 'Bricolage Grotesque', sans-serif;
   --font-hand: 'Covered By Your Grace', cursive;
-  --font-body: 'Poppins', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
   --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --nav-h: 72px;
 }
@@ -6681,3 +6681,13 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 }
 .nav-links a, .nav-inner .nav-hit { text-shadow: 0 1px 2px rgba(0,0,0,0.55); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .nav-inner { background: rgba(18,18,18,0.93); } }
+
+
+/* Reading width: wider text blocks (about 75 to 85 characters a line), centred with equal margins. Phones keep full width. */
+@media (min-width: 900px) {
+  .skydive-narrow { max-width: 800px; }
+  .skydive-text { font-size: clamp(1.05rem, 0.95rem + 0.3vw, 1.2rem); line-height: 1.75; }
+  .skydive-hero-intro { max-width: 780px; }
+  .about-vision-intro { max-width: 880px; }
+  .fmap-note { max-width: 960px; }
+}
