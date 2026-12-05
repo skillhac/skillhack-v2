@@ -46,7 +46,7 @@ export default function SocialStrip() {
   const lastY = useRef(null);
   const falls = useRef(0);
   const reduce = useRef(false);
-  const restY = () => window.innerHeight * 0.9 - (stripRef.current ? stripRef.current.offsetHeight : 44) / 2;
+  const restY = () => { const h = stripRef.current ? stripRef.current.offsetHeight : 44; return Math.max(4, Math.min(window.innerHeight * 0.9 - h / 2, window.innerHeight - h - 18)); };
   const curY = () => {
     const m = getComputedStyle(stripRef.current).transform;
     const v = m && m !== "none" ? m.match(/matrix.*\((.+)\)/) : null;

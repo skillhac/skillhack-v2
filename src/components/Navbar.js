@@ -31,18 +31,26 @@ export default function Navbar() {
       if (!nb) return;
       const pills = nb.querySelectorAll(".nav2-pill");
       pills.forEach((p) => { p.style.transition = "none"; p.style.translate = ""; });
-      if (window.innerWidth <= 640 || nb.classList.contains("scrolled")) {
-        pills.forEach((p) => (p.style.transition = ""));
-        return;
-      }
+      if (pills.length < 3) return;
+      const flat = window.innerWidth <= 640 || nb.classList.contains("scrolled");
       const links = nb.querySelectorAll(".nav-links li");
-      const targets = [links[0], links[2], links[4]];
+      const r = [...pills].map((p) => p.getBoundingClientRect());
+      let cx, gap;
+      if (flat) {
+        // sticky / phone bar: Book Now sits dead centre of the bar, equal gaps either side
+        const row = pills[0].parentElement.getBoundingClientRect();
+        cx = row.left + row.width / 2;
+        gap = Math.max(4, Math.round(((r[1].left - r[0].right) + (r[2].left - r[1].right)) / 2));
+      } else {
+        const lg = links[2].getBoundingClientRect();
+        cx = lg.left + lg.width / 2;
+        const l0 = links[0].getBoundingClientRect();
+        const l4 = links[4].getBoundingClientRect();
+        gap = Math.max(16, Math.round(((cx - (l0.left + l0.width / 2) - r[0].width / 2 - r[1].width / 2) + ((l4.left + l4.width / 2) - cx - r[2].width / 2 - r[1].width / 2)) / 2));
+      }
+      const want = [cx - r[1].width / 2 - gap - r[0].width / 2, cx, cx + r[1].width / 2 + gap + r[2].width / 2];
       pills.forEach((p, i) => {
-        const t = targets[i];
-        if (!t) return;
-        const a = p.getBoundingClientRect();
-        const b = t.getBoundingClientRect();
-        p.style.translate = `${Math.round(b.left + b.width / 2 - (a.left + a.width / 2))}px 0`;
+        p.style.translate = `${Math.round(want[i] - (r[i].left + r[i].width / 2))}px 0`;
       });
       void nb.offsetWidth;
       pills.forEach((p) => (p.style.transition = ""));
