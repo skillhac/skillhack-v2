@@ -46,11 +46,13 @@ export default function DropzoneMap() {
   const map = useRef(null);
   const L = useRef(null);
   const layer = useRef(null);
+  const geo = useRef({ c: null, s: null, lc: null, ls: null, bc: null, bs: null, loadingS: false });
   const [mode, setMode] = useState("learn");
   const [place, setPlace] = useState("");
   const [me, setMe] = useState(null);
   const [msg, setMsg] = useState("");
   const [ready, setReady] = useState(false);
+  const [hint, setHint] = useState(false);
 
   const dz = useMemo(() => DROPZONES.filter((d) => (mode === "tandem" ? d.tw : true)), [mode]);
   const near = useMemo(() => {
@@ -65,14 +67,56 @@ export default function DropzoneMap() {
       if (dead || map.current) return;
       L.current = m.default || m;
       const l = L.current;
-      map.current = l.map(el.current, { worldCopyJump: true, minZoom: 2, scrollWheelZoom: false, touchZoom: true, doubleClickZoom: true, zoomControl: true }).setView([25, 20], 2);
+      const touch = typeof window !== "undefined" && ("ontouchstart" in window || navigator.maxTouchPoints > 0);
+      map.current = l.map(el.current, { worldCopyJump: true, minZoom: 2, zoomSnap: 0.5, zoomDelta: 0.5, wheelPxPerZoomLevel: 90, scrollWheelZoom: false, touchZoom: true, doubleClickZoom: true, zoomControl: false, dragging: !touch, tap: false }).setView([25, 20], 2);
+      if (touch) {
+        const box = el.current;
+        box.addEventListener("touchstart", (e) => { if (e.touches.length === 1) { setHint(true); clearTimeout(window.__fmh); window.__fmh = setTimeout(() => setHint(false), 1600); } else setHint(false); }, { passive: true });
+      }
       l.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        minZoom: 5,
         maxZoom: 18,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
       }).addTo(map.current);
       map.current.on("click focus", () => map.current.scrollWheelZoom.enable());
       map.current.on("mouseout blur", () => map.current.scrollWheelZoom.disable());
       layer.current = l.layerGroup().addTo(map.current);
+      const paintLabels = () => {
+        const z = Math.floor(map.current.getZoom());
+        const g = geo.current;
+        const mk = (list, group, max, minz, maxz) => {
+          group.clearLayers();
+          if (z < minz || z > maxz) return;
+          list.filter((f) => f.properties.r < max).forEach((f) => {
+            const [x, y] = f.properties.p;
+            l.marker([y, x], { interactive: false, keyboard: false, zIndexOffset: -1000, icon: l.divIcon({ className: "fmap-lbl", html: `<span>${esc(f.properties.n)}</span>`, iconSize: [0, 0] }) }).addTo(group);
+          });
+        };
+        if (g.c) mk(g.c.features, g.lc, z <= 2 ? 14 : z === 3 ? 45 : z === 4 ? 90 : 300, 2, 4);
+        if (g.s) mk(g.s.features, g.ls, z === 4 ? 40 : z === 5 ? 120 : 400, 4, 7);
+        if (g.bc) g.bc.setStyle(z >= 5 ? { fill: false } : { fill: true, fillColor: "#FFD313", fillOpacity: 1 });
+        if (g.s) { if (z >= 4 && !map.current.hasLayer(g.bs)) g.bs.addTo(map.current); if (z < 4 && map.current.hasLayer(g.bs)) map.current.removeLayer(g.bs); }
+      };
+      geo.current.lc = l.layerGroup().addTo(map.current);
+      geo.current.ls = l.layerGroup().addTo(map.current);
+      fetch("/data/countries.json").then((r) => r.json()).then((d) => {
+        if (dead || !map.current) return;
+        geo.current.c = d;
+        geo.current.bc = l.geoJSON(d, { interactive: false, style: { color: "#000", weight: 1.2, fill: true, fillColor: "#FFD313", fillOpacity: 1 } }).addTo(map.current);
+        paintLabels();
+      }).catch(() => {});
+      map.current.on("zoomend", () => {
+        const g = geo.current;
+        if (Math.floor(map.current.getZoom()) >= 4 && !g.s && !g.loadingS) {
+          g.loadingS = true;
+          fetch("/data/states.json").then((r) => r.json()).then((d) => {
+            if (dead || !map.current) return;
+            g.s = d;
+            g.bs = l.geoJSON(d, { interactive: false, style: { color: "#000", weight: 0.8, dashArray: "4 3", fill: false } });
+            paintLabels();
+          }).catch(() => {});
+        } else paintLabels();
+      });
       setReady(true);
     });
     return () => { dead = true; if (map.current) { map.current.remove(); map.current = null; } };
@@ -132,7 +176,7 @@ export default function DropzoneMap() {
     <section className="fmap" id="map" aria-label="Find a wind tunnel and a dropzone">
       <div className="container fmap-wrap">
         <h2 className="fmap-title">Find your wind tunnel and dropzone</h2>
-        <p className="fmap-sub">Pick what you want, then type where you are. Tap a pin for details. Zoom with the + and - buttons, a two-finger pinch, or click the map and then use your mouse wheel.</p>
+        <p className="fmap-sub">Pick what you want, then type where you are. Tap a pin for details. On a phone, pinch with two fingers. On a laptop, click the map once, then scroll to zoom.</p>
         <div className="fmap-modes" role="group" aria-label="What do you want to do">
           <button type="button" className={mode === "learn" ? "on" : ""} aria-pressed={mode === "learn"} onClick={() => setMode("learn")}>Learn to skydive</button>
           <button type="button" className={mode === "tandem" ? "on" : ""} aria-pressed={mode === "tandem"} onClick={() => setMode("tandem")}>Tandem</button>
@@ -153,7 +197,7 @@ export default function DropzoneMap() {
             <feColorMatrix in="w" type="matrix" values="1 0 0 0 0  0.827 0 0 0 0  0.075 0 0 0 0  0 0 0 0 1" />
           </filter>
         </svg>
-        <div className="fmap-map" ref={el}></div>
+        <div className="fmap-mapbox"><div className="fmap-map" ref={el}></div>{hint && <div className="fmap-hint">Use two fingers to move and zoom the map</div>}</div>
         <p className="fmap-key"><span className="fmap-pin fmap-pin-dz"></span> Dropzone <span className="fmap-pin fmap-pin-tn"></span> Wind tunnel</p>
 
         {near && (

@@ -6345,6 +6345,7 @@ body {
 .fmap-form { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1rem; }
 .fmap-form input { flex: 1 1 240px; max-width: 420px; min-width: 0; padding: .65rem 1rem; border-radius: var(--radius-pill); border: 2px solid #333; background: #111; color: #fff; font-family: var(--font-body); }
 .fmap-msg { color: var(--yellow); text-align: center; margin: 0 0 .8rem; }
+.fmap-map.leaflet-container { background: #000; }
 .fmap-map { width: 100%; height: min(72vh, 640px); min-height: 380px; border-radius: var(--radius-card); overflow: hidden; background: #000; border: 4px solid var(--yellow); z-index: 0; }
 .fmap-map .leaflet-tile-pane { filter: url(#fmap-duo); }
 .fmap-map .leaflet-control-zoom a { background: var(--yellow); color: #000; border-color: #000; }
@@ -6366,3 +6367,8 @@ body {
 .fmap-results li button span { display: block; font-size: .85rem; opacity: .85; margin-top: .15rem; }
 .fmap-results .fmap-small { color: var(--off-white); }
 .fmap-note { color: var(--off-white); opacity: .75; font-size: .85rem; line-height: 1.6; margin: 1.4rem auto 0; max-width: 860px; text-align: center; }
+
+.fmap-lbl { pointer-events: none; }
+.fmap-lbl span { display: block; transform: translate(-50%, -50%); white-space: nowrap; font-family: var(--font-body); font-weight: 600; font-size: 11px; color: #000; text-shadow: 0 0 3px #FFD313, 0 0 3px #FFD313; letter-spacing: .02em; }
+.fmap-mapbox { position: relative; }
+.fmap-hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.65); color: var(--yellow); font-weight: 600; text-align: center; padding: 1rem; border-radius: var(--radius-card); pointer-events: none; z-index: 500; }
