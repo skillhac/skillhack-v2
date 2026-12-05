@@ -143,6 +143,16 @@ export default function DropzoneMap() {
           <button type="button" className="fmap-loc" onClick={locate}>Use my location</button>
         </form>
         {msg && <p className="fmap-msg" role="status">{msg}</p>}
+        <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
+          <filter id="fmap-duo" colorInterpolationFilters="sRGB">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0.299 0.587 0.114 0 -0.6  0.299 0.587 0.114 0 -0.6  0.299 0.587 0.114 0 -0.6  0 0 0 1 0" result="l" />
+            <feComponentTransfer in="l" result="la"><feFuncR type="linear" slope="9" intercept="0" /><feFuncG type="linear" slope="9" intercept="0" /><feFuncB type="linear" slope="9" intercept="0" /></feComponentTransfer>
+            <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 -1 0 0.1  1 0 -1 0 0.1  1 0 -1 0 0.1  0 0 0 1 0" result="d" />
+            <feComponentTransfer in="d" result="da"><feFuncR type="linear" slope="9" intercept="0" /><feFuncG type="linear" slope="9" intercept="0" /><feFuncB type="linear" slope="9" intercept="0" /></feComponentTransfer>
+            <feComposite in="la" in2="da" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="w" />
+            <feColorMatrix in="w" type="matrix" values="1 0 0 0 0  0.827 0 0 0 0  0.075 0 0 0 0  0 0 0 0 1" />
+          </filter>
+        </svg>
         <div className="fmap-map" ref={el}></div>
         <p className="fmap-key"><span className="fmap-pin fmap-pin-dz"></span> Dropzone <span className="fmap-pin fmap-pin-tn"></span> Wind tunnel</p>
 
