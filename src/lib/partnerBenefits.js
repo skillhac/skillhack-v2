@@ -43,3 +43,10 @@ export const EXPECTED = {
   "Gear and technology partners": [E_MATH, "Content showing your gear in use would be part of that count. No figure for skydiving audiences can be given yet."],
   "Medical research partners": ["No defensible audience figure can be given for this partner type yet. Published results would be credited to you, and reach would depend on the journal or outlet."],
 };
+
+// Total In return for everyone together, volunteers included. Proposed wording, no promises.
+export const TOTAL = {
+  inReturn: "Everyone who stands with the mission, partners and volunteers together, gets named credit on skillhac.com, progress updates at each milestone, and a place in the story and content as it happens. Volunteers also take part from the inside through the volunteer group.",
+  visibility: [V_VIEWS, V_PRESS, V_NOTE],
+  expected: [E_MATH, "Everyone is shown together, so the same reach is shared and is not added up per partner."],
+};
