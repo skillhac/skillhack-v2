@@ -8,6 +8,7 @@ export const BENEFITS = [
   ["Foundations and CSR partners", "Possible benefit: a clear impact story for your CSR work, tied to chronic illness, transplant and disability causes.", "In return: progress reports on what your support enabled, public credit on skillhac.com, and stories and content you can use in your own CSR reporting."],
   ["Prosthetic engineering partners", "Possible benefit: real-world testing of prosthetic work in a demanding setting, with feedback from an athlete who uses it.", "In return: test feedback from wind-tunnel and skydiving work, a case study of how your work performs, and credit as the engineering partner."],
   ["Gear and technology partners", "Possible benefit: your equipment tested and shown in real use, with honest user feedback.", "In return: photo and video content with your gear, product feedback, and credit across the site and channels."],
+  ["University partners", "Possible benefit: a real project with a clear plan and milestones for students and researchers to learn from and work on.", "In return: named credit on skillhac.com, progress updates at each milestone, and, only if both sides agree, research collaboration and shared data from the wind-tunnel and flight work. Nothing is promised."],
   ["Medical research partners", "Possible benefit: a rare case to study, with the athlete's consent and under your own ethics rules.", "In return: his cooperation and, where agreed, flight and performance data from the wind-tunnel and wingsuit work, and credit on any published result."],
 ];
 
@@ -23,6 +24,7 @@ export const VISIBILITY = {
   "Foundations and CSR partners": [V_PRESS, V_VIEWS, "Coverage specific to transplant, dialysis and disability causes has not been counted yet.", V_NOTE],
   "Prosthetic engineering partners": [V_VIEWS, V_PRESS, "Reach among prosthetics and engineering audiences has not been measured yet.", V_NOTE],
   "Gear and technology partners": [V_VIEWS, V_PRESS, "Reach specific to skydiving and wingsuit audiences has not been measured yet.", V_NOTE],
+  "University partners": [V_PRESS, V_VIEWS, "Reach among university and student audiences has not been measured yet.", V_NOTE],
   "Medical research partners": [V_PRESS, V_VIEWS, "Medical, dialysis and transplant coverage has not been counted separately yet.", V_NOTE],
 };
 
@@ -41,6 +43,7 @@ export const EXPECTED = {
   "Foundations and CSR partners": [E_MATH, "No figure for transplant, dialysis or disability-cause audiences can be given yet."],
   "Prosthetic engineering partners": [E_MATH, "Content showing your work in use would be part of that count. No figure for engineering audiences can be given yet."],
   "Gear and technology partners": [E_MATH, "Content showing your gear in use would be part of that count. No figure for skydiving audiences can be given yet."],
+  "University partners": ["No figure for university or student audiences can be given yet. Your credit would appear next to coverage of each milestone."],
   "Medical research partners": ["No defensible audience figure can be given for this partner type yet. Published results would be credited to you, and reach would depend on the journal or outlet."],
 };
 

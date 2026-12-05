@@ -16,6 +16,7 @@ export default function RailPreviewSection() {
     ["Coaching and performance team", "Coaches, tunnel instructors, therapists and trainers behind each jump."],
     ["Foundations and charities", "Foundations and charities that back the mission and the people it serves."],
     ["Gear and technology partners", "Parachute, wingsuit, oxygen, tunnel and tech partners who equip the mission."],
+    ["University partners", "Universities and student groups that help develop the mission's work and its volunteers."],
     ["Medical and research partners", "Hospitals, doctors and universities who study and safeguard the flight."],
   ];
   // Maps each column to its partner type in the benefits data.
