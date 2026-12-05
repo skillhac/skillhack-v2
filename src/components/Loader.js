@@ -6,6 +6,7 @@ export default function Loader() {
   const [isVisible, setIsVisible] = useState(true);
   const [isDone, setIsDone] = useState(false);
   const [chute, setChute] = useState(false);
+  const [feet, setFeet] = useState(14000);
 
   useEffect(() => {
     // Check if loader has already been shown in this session
@@ -40,23 +41,50 @@ export default function Loader() {
       unmountTimeout = setTimeout(() => setIsVisible(false), 1000);
     };
 
-    const ready = () => {
-      if (document.readyState !== "complete") return false;
+    // Other pages are fetched in the background so they open fast later.
+    const PAGES = ["/", "/journey/", "/learn/", "/gallery/", "/skydive/", "/news/", "/speaking/", "/about/"];
+    let pagesSettled = 0;
+    PAGES.forEach((u) => fetch(u).catch(() => {}).finally(() => { pagesSettled += 1; }));
+
+    const vidState = () => {
       const vids = document.querySelectorAll("video.hero-video, video.featured-video-player");
-      for (const v of vids) {
-        if (v.error) continue;
-        if (v.readyState < 4) return false;
-      }
-      return true;
+      if (!vids.length) return { p: 1, ok: true };
+      let sum = 0;
+      let ok = true;
+      vids.forEach((v) => {
+        if (v.error) { sum += 1; return; }
+        if (v.readyState >= 4) { sum += 1; return; }
+        ok = false;
+        const d = v.duration;
+        let e = 0;
+        try { e = v.buffered.length ? v.buffered.end(v.buffered.length - 1) : 0; } catch {}
+        sum += d && isFinite(d) ? Math.min(0.98, e / d) : 0;
+      });
+      return { p: sum / vids.length, ok };
     };
 
+    // Real progress 0..1: page load, other pages fetched, hero videos buffered.
+    const progress = () => {
+      const v = vidState();
+      const load = document.readyState === "complete" ? 1 : document.readyState === "interactive" ? 0.5 : 0.1;
+      const pg = pagesSettled / PAGES.length;
+      return { p: 0.15 * load + 0.25 * pg + 0.6 * v.p, ok: load === 1 && pagesSettled === PAGES.length && v.ok };
+    };
+
+    // Altitude: 14,000 ft at the start, 4,500 ft only when everything is loaded.
+    let shown = 0;
     const poll = setInterval(() => {
+      if (finished) return;
       const waited = Date.now() - startedAt;
-      if (waited >= FALLBACK_MS || (waited >= MIN_MS && ready())) {
-        clearInterval(poll);
-        finish();
-      }
-    }, 250);
+      const pr = progress();
+      const forced = waited >= FALLBACK_MS;
+      const allDone = forced || (waited >= MIN_MS && pr.ok);
+      const target = allDone ? 1 : Math.min(pr.p, 0.97);
+      if (allDone) shown = Math.min(1, shown + 0.1);
+      else if (target > shown) shown = Math.min(target, shown + 0.02);
+      setFeet(Math.round((14000 - shown * 9500) / 10) * 10);
+      if (shown >= 1) { clearInterval(poll); finish(); }
+    }, 100);
 
     return () => {
       clearInterval(poll);
@@ -111,6 +139,7 @@ export default function Loader() {
         </svg>
         <div className="char-shadow"></div>
       </div>
+      <p className="loader-alt" aria-label="Altitude in feet"><span className="loader-alt-num">{feet.toLocaleString("en-US")}</span> <span className="loader-alt-unit">ft</span></p>
       <div className="loader-text-wrap">
         <p className="loader-text">
           Gliding Through the Sky

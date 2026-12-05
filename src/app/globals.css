@@ -6465,3 +6465,8 @@ body {
 @keyframes chuteOpen { 0% { opacity: 1; transform: scale(0.05); } 100% { opacity: 1; transform: scale(1); } }
 .loader-overlay.done .loader-character { transition: transform 0.7s ease; transform: translateY(-40px); }
 .loader-video { filter: none; border-radius: 0; }
+
+/* Altimeter under the falling character */
+.loader-alt { margin: 1rem 0 0; font-family: var(--font-body); font-weight: 700; color: #2b1a0f; letter-spacing: .04em; text-align: center; }
+.loader-alt-num { font-size: 2rem; font-variant-numeric: tabular-nums; }
+.loader-alt-unit { font-size: 1rem; color: #c99700; }
