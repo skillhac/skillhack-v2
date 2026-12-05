@@ -54,6 +54,7 @@ export default function DropzoneMap() {
   const [ready, setReady] = useState(false);
   const [hint, setHint] = useState(false);
   const [where, setWhere] = useState("");
+  const [show, setShow] = useState("both");
 
   const dz = useMemo(() => DROPZONES.filter((d) => (mode === "tandem" ? d.tw : true)), [mode]);
   const near = useMemo(() => {
@@ -127,15 +128,15 @@ export default function DropzoneMap() {
     if (!ready) return;
     const l = L.current;
     layer.current.clearLayers();
-    dz.forEach((d) => {
+    if (show !== "tn") dz.forEach((d) => {
       l.marker([d.la, d.lo], { icon: l.divIcon({ className: "", html: '<span class="fmap-pin fmap-pin-dz"></span>', iconSize: [20, 20] }), title: d.n })
         .bindPopup(dzHtml(d), { maxWidth: 260 }).addTo(layer.current);
     });
-    TUNNELS.forEach((t) => {
+    if (show !== "dz") TUNNELS.forEach((t) => {
       l.marker([t.la, t.lo], { icon: l.divIcon({ className: "", html: '<span class="fmap-pin fmap-pin-tn"></span>', iconSize: [20, 20] }), title: t.n })
         .bindPopup(tHtml(t), { maxWidth: 260 }).addTo(layer.current);
     });
-  }, [ready, dz]);
+  }, [ready, dz, show]);
 
   useEffect(() => {
     if (!ready || !me || !near) return;
@@ -209,24 +210,28 @@ export default function DropzoneMap() {
           </filter>
         </svg>
         <div className="fmap-mapbox"><div className="fmap-map" ref={el}></div>{hint && <div className="fmap-hint">Use two fingers to move and zoom the map</div>}</div>
-        <p className="fmap-key"><span className="fmap-pin fmap-pin-dz"></span> Dropzone <span className="fmap-pin fmap-pin-tn"></span> Wind tunnel</p>
+        <div className="fmap-key" role="group" aria-label="Show on the map">
+          <button type="button" className={show === "dz" ? "on" : ""} aria-pressed={show === "dz"} onClick={() => setShow(show === "dz" ? "both" : "dz")}><span className="fmap-pin fmap-pin-dz"></span> Dropzone</button>
+          <button type="button" className={show === "tn" ? "on" : ""} aria-pressed={show === "tn"} onClick={() => setShow(show === "tn" ? "both" : "tn")}><span className="fmap-pin fmap-pin-tn"></span> Wind tunnel</button>
+          <span className="fmap-keyhint">{show === "both" ? "Tap one to show only that kind. Tap it again to show both." : "Tap it again to show both."}</span>
+        </div>
 
         {near && (
           <div className="fmap-results">
             <p className="fmap-where">Nearest to {where}, across borders. Distances are in a straight line.</p>
-            <div>
+            {show !== "dz" && <div>
               <h3>Nearest wind tunnels</h3>
               {near.t[0].d > 1500 && <p className="fmap-small">No tunnel in our list is close to you. These are the nearest, in other countries or far away.</p>}
               <ul>{near.t.map((t) => (
                 <li key={t.n}><button type="button" onClick={() => open(t, false)}><b>{t.n}</b><span>{t.c}, about {Math.round(t.d).toLocaleString("en-US")} km · {t.p ? `about ${money(t.p)} an hour` : "price: see their site"}</span></button></li>
               ))}</ul>
-            </div>
-            <div>
+            </div>}
+            {show !== "tn" && <div>
               <h3>{mode === "tandem" ? "Nearest dropzones with tandem" : "Nearest dropzones to learn"}</h3>
               <ul>{near.z.map((d) => (
                 <li key={d.n}><button type="button" onClick={() => open(d, true)}><b>{d.n}</b><span>{loc(d)}, about {Math.round(d.d).toLocaleString("en-US")} km · {mode === "tandem" ? "tandem price: see their site" : d.p ? `learn from about ${money(d.p)}` : "price on request"}</span></button></li>
               ))}</ul>
-            </div>
+            </div>}
           </div>
         )}
         <p className="fmap-note">
