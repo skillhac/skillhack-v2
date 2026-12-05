@@ -5,7 +5,7 @@ import { submitForm, fallbackLinks } from "@/lib/submitForm";
 import { DROPZONES, TUNNELS } from "@/data/dropzones";
 
 const SUBJECT = "Skydiving enquiry";
-const MAX = 3;
+const MAX = 500;
 export const VENUES = [
   ...DROPZONES.map((d, i) => ({ id: `dz:${i}`, kind: "Dropzone", n: d.n, c: d.c, u: d.u || "" })),
   ...TUNNELS.map((t, i) => ({ id: `tn:${i}`, kind: "Wind tunnel", n: t.n, c: t.c, u: t.u || "" })),
@@ -51,7 +51,7 @@ export default function EnquiryForm({ cards, where, selected, setSelected, vplac
     setFailed(null);
     const code = ref || makeRef();
     setRef(code);
-    const { ok } = await submitForm(form, `${SUBJECT} ${code}${names ? ` - ${names}` : ""}`);
+    const { ok } = await submitForm(form, `${SUBJECT} ${code}${chosen.length ? ` - ${chosen.length <= 3 ? names : chosen.length + " places"}` : ""}`);
     setSending(false);
     if (ok) {
       setSentRef(code);
@@ -66,7 +66,7 @@ export default function EnquiryForm({ cards, where, selected, setSelected, vplac
     <div className="fmap-enq-wrap" id="book">
       <h2 className="fmap-title">Send an enquiry</h2>
       <p className="fmap-sub">
-        This sends me an enquiry only. It is not a booking. Pick up to {MAX} places below, tell me who you are, and I will write back personally.
+        This sends me an enquiry only. It is not a booking. Pick as many places as you like below, tell me who you are, and I will write back personally.
       </p>
 
       <h3 className="fmap-cards-title">{where ? `Nearest to ${where}` : "Nearest places"}</h3>
@@ -85,7 +85,7 @@ export default function EnquiryForm({ cards, where, selected, setSelected, vplac
           ))}
         </ul>
       )}
-      {full && <p className="fmap-msg" role="status">You can pick up to {MAX}. Tap one you picked to remove it.</p>}
+      
 
       <p className="fmap-more"><button type="button" className="fmap-linkbtn" onClick={() => setMore(!more)} aria-expanded={more}>{more ? "Hide the full list" : "Not here? Choose another place"}</button></p>
       {more && (
@@ -119,6 +119,7 @@ export default function EnquiryForm({ cards, where, selected, setSelected, vplac
           <input type="text" name="_honey" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
           <input type="hidden" name="reference" value={ref} />
           <input type="hidden" name="venue_names" value={names} />
+          <input type="hidden" name="venue_count" value={chosen.length} />
           <input type="hidden" name="venue_types" value={chosen.map((v) => v.kind).join("; ")} />
           <input type="hidden" name="venue_countries" value={chosen.map((v) => v.c).join("; ")} />
           <input type="hidden" name="venue_websites" value={chosen.map((v) => v.u).join("; ")} />
@@ -157,7 +158,7 @@ export default function EnquiryForm({ cards, where, selected, setSelected, vplac
 
           <label className="skydive-consent">
             <input type="checkbox" name="consent" required />
-            <span>I agree that my name, email, phone and message will be passed to {chosen.length ? names : "the places I chose"} so they can reply to me. I also agree that the city and country my place search found (not my exact position) is included, so Syam can see where I am writing from. Syam may keep a copy to follow up. I know this is an enquiry, not a booking.</span>
+            <span>I agree that my name, email, phone and message will be passed to {chosen.length && chosen.length <= 5 ? names : "the places I chose (listed above)"} so they can reply to me. I also agree that the city and country my place search found (not my exact position) is included, so Syam can see where I am writing from. Syam may keep a copy to follow up. I know this is an enquiry, not a booking.</span>
           </label>
 
           <button type="submit" className="btn-fund skydive-submit" disabled={sending}>{sending ? "Sending..." : "Send enquiry"}</button>
