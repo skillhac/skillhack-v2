@@ -6282,3 +6282,34 @@ body {
   opacity: 1;
 }
 .roadmap-stepbystep-pill { cursor: pointer; user-select: none; }
+
+/* Footer wordmark: always one centred line that fits the width, no clipping. */
+.footer-new-wrap .footer-huge-text {
+  font-size: clamp(22px, 10.5vw, 210px) !important;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow: visible !important;
+  bottom: 0 !important;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  line-height: 0.9;
+  padding-bottom: 0.1em;
+}
+/* Footer legal panels: hover on desktop, tap on touch. */
+.footer-legal { width: 100%; position: relative; }
+.footer-legal-panel {
+  margin-top: 0.6rem;
+  background: #fff;
+  color: #000;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+  padding: 0.9rem 1.1rem;
+  text-align: left;
+}
+.footer-legal-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.footer-legal-panel-head span { display: inline-flex; gap: 1rem; align-items: center; }
+.footer-legal-panel-head button { background: #000; color: var(--yellow); border: 0; border-radius: 999px; padding: 0.25rem 0.9rem; cursor: pointer; font-weight: 700; }
+.footer-legal-scroll { max-height: 55vh; overflow-y: auto; font-size: 0.9rem; line-height: 1.55; }
+.footer-legal-scroll h2 { font-size: 1.05rem; margin: 0.9rem 0 0.25rem; }
+.footer-legal-scroll p { margin: 0 0 0.5rem; }
