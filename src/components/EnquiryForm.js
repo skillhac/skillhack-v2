@@ -10,6 +10,8 @@ export const VENUES = [
   ...DROPZONES.map((d, i) => ({ id: `dz:${i}`, kind: "Dropzone", n: d.n, c: d.c, u: d.u || "" })),
   ...TUNNELS.map((t, i) => ({ id: `tn:${i}`, kind: "Wind tunnel", n: t.n, c: t.c, u: t.u || "" })),
 ].sort((a, b) => a.c.localeCompare(b.c) || a.n.localeCompare(b.n));
+const CANON = { USA: "United States", UAE: "United Arab Emirates" };
+VENUES.forEach((v) => { v.c = CANON[v.c] || v.c; });
 const BY_ID = Object.fromEntries(VENUES.map((v) => [v.id, v]));
 const COUNTRIES = [...new Set(VENUES.map((v) => v.c))].sort();
 const makeRef = () => {
@@ -19,13 +21,16 @@ const makeRef = () => {
   return `SKH-${r}`;
 };
 
-export default function EnquiryForm({ cards, where, selected, setSelected, vplace }) {
+export default function EnquiryForm({ mode, country, setCountry, cards, where, selected, setSelected, vplace }) {
   const [booked, setBooked] = useState(false);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(null);
   const [ref, setRef] = useState("");
   const [sentRef, setSentRef] = useState("");
-  const [country, setCountry] = useState("");
+  const wantKind = mode === "tunnel" ? "Wind tunnel" : "Dropzone";
+  const kindVenues = VENUES.filter((v) => v.kind === wantKind);
+  const kindCountries = [...new Set(kindVenues.map((v) => v.c))].sort();
+  useEffect(() => { if (country) setMore(true); }, [country]);
   const [more, setMore] = useState(false);
   const [full, setFull] = useState(false);
 
@@ -94,14 +99,14 @@ export default function EnquiryForm({ cards, where, selected, setSelected, vplac
             <span>Country</span>
             <select value={country} onChange={(e) => setCountry(e.target.value)}>
               <option value="">All countries</option>
-              {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
+              {kindCountries.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </label>
           <label className="skydive-field">
             <span>Dropzone or wind tunnel</span>
             <select value="" onChange={(e) => { if (e.target.value) { setFull(false); if (!selected.includes(e.target.value)) { if (selected.length >= MAX) setFull(true); else setSelected([...selected, e.target.value]); } } }}>
-              <option value="">Choose to add</option>
-              {VENUES.filter((v) => !country || v.c === country).map((v) => <option key={v.id} value={v.id}>{v.n} ({v.kind}, {v.c})</option>)}
+              <option value="">{`Choose to add (${kindVenues.filter((v) => !country || v.c === country).length} ${wantKind === "Dropzone" ? "dropzones" : "wind tunnels"})`}</option>
+              {kindVenues.filter((v) => !country || v.c === country).map((v) => <option key={v.id} value={v.id}>{v.n} ({v.kind}, {v.c})</option>)}
             </select>
           </label>
         </div>
