@@ -6452,3 +6452,7 @@ body {
 .skydive-page .fmap-map .leaflet-control-zoom a.leaflet-disabled { background: #fff; }
 .skydive-page .fmap-title, .skydive-page .skydive-heading, .skydive-page .fmap-cards-title, .skydive-page h1.skydive-heading, .skydive-page .fmap-enq-wrap h2 { color: #E2A100; font-weight: 800; -webkit-text-stroke: 1.2px #000; }
 .fmap-modes { scroll-margin-top: 110px; }
+
+/* No-script backup: the intro screen leaves after 32 s at the latest */
+.loader-overlay { animation: loaderBackup 0.7s ease 32s forwards; }
+@keyframes loaderBackup { to { opacity: 0; visibility: hidden; pointer-events: none; } }

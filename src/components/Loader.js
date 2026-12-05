@@ -16,22 +16,45 @@ export default function Loader() {
 
     document.body.style.overflow = "hidden";
 
-    const timeout = setTimeout(() => {
+    // Wait for the whole page to load and for the hero videos (home page) to be
+    // ready to play through. Long fallback so a blocked or failed video can never
+    // trap a visitor on this screen.
+    const FALLBACK_MS = 30000;
+    const MIN_MS = 1000;
+    const startedAt = Date.now();
+    let finished = false;
+    let unmountTimeout;
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
       setIsDone(true);
       document.body.style.overflow = "";
-      
-      // Mark as seen in this session
       sessionStorage.setItem("hasSeenLoader", "true");
-      
-      const unmountTimeout = setTimeout(() => {
-        setIsVisible(false);
-      }, 1000);
+      unmountTimeout = setTimeout(() => setIsVisible(false), 1000);
+    };
 
-      return () => clearTimeout(unmountTimeout);
-    }, 1000);
+    const ready = () => {
+      if (document.readyState !== "complete") return false;
+      const vids = document.querySelectorAll("video.hero-video, video.featured-video-player");
+      for (const v of vids) {
+        if (v.error) continue;
+        if (v.readyState < 4) return false;
+      }
+      return true;
+    };
+
+    const poll = setInterval(() => {
+      const waited = Date.now() - startedAt;
+      if (waited >= FALLBACK_MS || (waited >= MIN_MS && ready())) {
+        clearInterval(poll);
+        finish();
+      }
+    }, 250);
 
     return () => {
-      clearTimeout(timeout);
+      clearInterval(poll);
+      clearTimeout(unmountTimeout);
       document.body.style.overflow = "";
     };
   }, []);
@@ -62,6 +85,7 @@ export default function Loader() {
           loop
           playsInline
           preload="auto"
+          poster="/images/loading-poster.webp"
           aria-hidden="true"
         ></video>
         <div className="char-shadow"></div>
