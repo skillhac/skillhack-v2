@@ -6722,3 +6722,20 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 
 /* Glass bar stays readable on light pages: a soft dark base under the same glass. */
 .nav-inner { background-color: rgba(10,10,10,0.30); }
+
+/* Reading width v2: measured first-line length held to about 75 to 85 characters on every text-heavy block (journey timeline was 218). Phones unchanged. */
+@media (min-width: 900px) {
+  .about-vision-intro { max-width: 700px !important; }
+  .supporters-section > p, .supporters-section .container > p, .supporters-section p { max-width: 670px !important; }
+  .roadmap-steps-block > p { max-width: 650px !important; }
+  .roadmap-step-detail p { max-width: 570px !important; }
+  .about-syam-text { max-width: 680px !important; margin-left: auto !important; margin-right: auto !important; }
+  .skydive-hero-intro { max-width: 720px !important; }
+  .fmap-sub { max-width: 600px !important; margin-left: auto !important; margin-right: auto !important; }
+  .fmap-small { max-width: 510px !important; margin-left: auto !important; margin-right: auto !important; display: block; }
+  .fmap-note { max-width: 560px !important; margin-left: auto !important; margin-right: auto !important; }
+  .skydive-text { max-width: 720px !important; }
+  .skydive-book-sub { max-width: 640px !important; }
+  .fund-desc { max-width: 660px !important; }
+  .about-timeline-container { max-width: 740px !important; }
+}
