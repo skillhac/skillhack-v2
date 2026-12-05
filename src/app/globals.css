@@ -6482,3 +6482,8 @@ body {
 .skiptranslate iframe, iframe.skiptranslate, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame, .goog-tooltip { display: none !important; }
 body { top: 0 !important; }
 .goog-text-highlight { background: none !important; box-shadow: none !important; }
+/* Language chooser: compact round icon; the native list opens when it is tapped */
+.lang-label { width: 44px; height: 44px; padding: 0 !important; border-radius: 50%; gap: 0; }
+.lang-globe { width: 22px; height: 22px; }
+.lang-select { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; opacity: 0; font-size: 16px; }
+@media (max-width: 640px) { .lang-label { width: 44px; height: 44px; } }
