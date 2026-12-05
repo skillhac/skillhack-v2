@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 // YouTube row enabled: owner confirmed the channel.
 const SHOW_YOUTUBE = true;
 const STORAGE_KEY = "sk-strip-pos";
-const DRAG_THRESHOLD = 6;
+const DRAG_THRESHOLD = 10;
 const EDGE_MARGIN = 6;
 
 export default function SocialStrip() {
@@ -115,9 +115,11 @@ export default function SocialStrip() {
     setX(Math.min(Math.max(d.baseX + dx, 6), Math.max(6, window.innerWidth - el.offsetWidth - 6)));
     place(Math.min(Math.max(d.baseY + dy, 4), restY()));
   };
-  const onPointerUp = () => {
+  const onPointerUp = (e) => {
     const d = drag.current;
+    const wasTap = d.active && !d.moved;
     d.active = false;
+    if (wasTap && e && e.pointerType && e.pointerType !== "mouse") { tapDone.current = Date.now(); toggle(); }
     if (d.moved) {
       d.moved = false;
       setDragging(false);
@@ -128,7 +130,16 @@ export default function SocialStrip() {
       place(restY(), reduce.current ? "none" : "transform 6s cubic-bezier(0.25, 0.6, 0.35, 1)");
     }
   };
+  const toggle = () => {
+    const el = stripRef.current;
+    const r = el.getBoundingClientRect();
+    setUp(r.top > window.innerHeight - r.bottom);
+    setLeftAlign(r.left + r.width / 2 < window.innerWidth / 2);
+    setOpen((o) => { openRef.current = !o; return !o; });
+  };
+  const tapDone = useRef(0);
   const onClick = () => {
+    if (Date.now() - tapDone.current < 600) return; // a touch tap was already handled on release
     if (suppressClick.current) {
       suppressClick.current = false;
       return;
@@ -140,6 +151,18 @@ export default function SocialStrip() {
     setLeftAlign(r.left + r.width / 2 < window.innerWidth / 2);
     setOpen((o) => { openRef.current = !o; return !o; });
   };
+
+  // tapping anywhere outside the character and its panel closes the panel
+  useEffect(() => {
+    const away = (e) => {
+      if (!openRef.current) return;
+      if (stripRef.current && stripRef.current.contains(e.target)) return;
+      openRef.current = false;
+      setOpen(false);
+    };
+    document.addEventListener("pointerdown", away, true);
+    return () => document.removeEventListener("pointerdown", away, true);
+  }, []);
 
   const style = x !== null ? { left: x, right: "auto" } : undefined;
 

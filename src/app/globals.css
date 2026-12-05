@@ -6663,3 +6663,10 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 
 .social-strip { right: 18px; }
 @media (max-width: 700px) { .social-strip { right: 12px; } }
+
+/* Phones only: testimonial cards centred with equal side margins, play triangle optically centred. */
+@media (max-width: 700px) {
+  .video-section .video-grid { width: 100%; max-width: 100%; flex-direction: column; align-items: center; justify-content: center; margin-left: auto; margin-right: auto; }
+  .video-section .video-card { width: min(340px, 100%); max-width: 100%; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+  .video-section .play-icon-v2 svg { transform: translateX(-7%); }
+}
