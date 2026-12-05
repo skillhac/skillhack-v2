@@ -26,7 +26,7 @@ export default function PrivacyPage() {
           <p>To read and answer your enquiry or booking request, and to contact you about it. I do not use your details for anything unrelated, and I do not sell or rent them.</p>
 
           <h2>Who handles it</h2>
-          <p>Form messages are passed to my email through the FormSubmit service. The site is hosted on GitHub Pages and served through Cloudflare, which process basic technical data such as your IP address and browser to deliver and protect the pages. YouTube videos and images are loaded from YouTube and other outside hosts, and links to Instagram, LinkedIn, WhatsApp and Buy Me a Coffee take you to those services. Each of them has its own privacy policy and I do not control them.</p>
+          <p>Form messages are passed to my email through the FormSubmit service. The site is hosted on GitHub Pages, which processes basic technical data such as your IP address and browser to deliver and protect the pages. YouTube videos and images are loaded from YouTube and other outside hosts, and links to Instagram, LinkedIn, WhatsApp and Buy Me a Coffee take you to those services. Each of them has its own privacy policy and I do not control them.</p>
           <p>Your details can be stored outside India because of these services.</p>
 
           <h2>How long I keep it</h2>
