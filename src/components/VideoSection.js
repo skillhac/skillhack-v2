@@ -5,7 +5,7 @@ import { useState } from "react";
 export default function VideoSection() {
   const [activeVideo, setActiveVideo] = useState(null);
   const [openCard, setOpenCard] = useState(null);
-  const [showAll, setShowAll] = useState(true);
+  const [showAll, setShowAll] = useState(false);
 
   const videos = [
     {
@@ -52,11 +52,11 @@ export default function VideoSection() {
       <section id="journey" className="video-section">
         <div className="video-section-blend"></div>
         <div className="video-section-content">
-          <div>
+          <div onMouseEnter={() => setShowAll(true)} onMouseLeave={() => setShowAll(false)}>
           <button
             type="button"
             className={`hero-handwritten testimonials-toggle${showAll ? " toggle-open" : ""}`}
-            onClick={() => {}}
+            onClick={() => setShowAll((v) => !v)}
             aria-expanded={showAll}
           >
             <span className="witness-dot" aria-hidden="true"></span>

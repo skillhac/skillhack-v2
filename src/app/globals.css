@@ -4941,14 +4941,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   border-radius: 999px;
   border: none;
   background: #000;
   color: var(--yellow);
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 0.82rem;
   letter-spacing: 0.03em;
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(0,0,0,0.25);
@@ -5000,7 +5000,7 @@ body {
 @media (max-width: 768px) {
   .social-strip { right: 10px; bottom: 126px; gap: 8px; }
   .social-strip-icons { gap: 8px; }
-  .social-strip-toggle { width: 38px; height: 38px; font-size: 0.8rem; }
+  .social-strip-toggle { width: 34px; height: 34px; font-size: 0.72rem; }
   .social-strip a { width: 38px; height: 38px; }
   .social-strip a svg { width: 19px; height: 19px; }
 }
@@ -5314,10 +5314,36 @@ body {
 }
 
 .roadmap-step-card .roadmap-step-detail {
-  margin: 0.55rem 0 0;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin: 0;
   color: #000000;
   line-height: 1.55;
   text-align: left;
+  transition: max-height 0.45s ease, opacity 0.35s ease, margin 0.35s ease;
+}
+.roadmap-step-card:hover .roadmap-step-detail,
+.roadmap-step-card:focus-within .roadmap-step-detail,
+.roadmap-step-card.step-open .roadmap-step-detail {
+  max-height: 1200px;
+  opacity: 1;
+  margin: 0.55rem 0 0;
+}
+/* Rotating yellow ring around the "Step by step" pill. Off for reduced motion. */
+.roadmap-stepbystep-pill { position: relative; }
+.roadmap-stepbystep-pill::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 999px;
+  border: 3px dashed #FFE600;
+  box-shadow: 0 0 12px 3px rgba(255, 230, 0, 0.85);
+  pointer-events: none;
+  animation: sk-ring-spin 6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-stepbystep-pill::after { animation: none; }
 }
 
 /* =====================================================
@@ -6233,26 +6259,25 @@ body {
 .skydive-sending { grid-column: 1 / -1; text-align: center; color: var(--yellow); margin: 0.2rem 0 0; }
 
 /* Ladder details always visible */
-.ladder-card .ladder-detail { max-height: none; opacity: 1; margin-top: 0.8rem; }
 @media (max-width: 700px) { .supporters-grid > .supporters-card { grid-column: auto !important; } }
 
-/* Attention ring on the SK button: bright rotating dashed parrot green ring with a pulsing glow. Off for reduced motion. */
+/* Attention ring on the SK button: bright rotating dashed yellow ring with a pulsing glow. Off for reduced motion. */
 .social-strip-toggle { position: relative; }
 .social-strip-toggle::after {
   content: "";
   position: absolute;
-  inset: -9px;
+  inset: -7px;
   border-radius: 999px;
-  border: 4px dashed #76FF03;
-  box-shadow: 0 0 14px 3px rgba(118, 255, 3, 0.9), inset 0 0 10px 1px rgba(118, 255, 3, 0.7);
+  border: 3px dashed #FFE600;
+  box-shadow: 0 0 14px 3px rgba(255, 230, 0, 0.9), inset 0 0 10px 1px rgba(255, 230, 0, 0.7);
   pointer-events: none;
   animation: sk-ring-spin 4s linear infinite, sk-ring-glow 1.4s ease-in-out infinite;
 }
 .social-strip.open .social-strip-toggle::after { animation-duration: 8s, 1.4s; }
 @keyframes sk-ring-spin { to { transform: rotate(360deg); } }
 @keyframes sk-ring-glow {
-  0%, 100% { box-shadow: 0 0 10px 2px rgba(118, 255, 3, 0.7), inset 0 0 8px 1px rgba(118, 255, 3, 0.5); }
-  50% { box-shadow: 0 0 26px 8px rgba(118, 255, 3, 1), inset 0 0 14px 3px rgba(118, 255, 3, 0.9); }
+  0%, 100% { box-shadow: 0 0 10px 2px rgba(255, 230, 0, 0.7), inset 0 0 8px 1px rgba(255, 230, 0, 0.5); }
+  50% { box-shadow: 0 0 26px 8px rgba(255, 230, 0, 1), inset 0 0 14px 3px rgba(255, 230, 0, 0.9); }
 }
 @media (prefers-reduced-motion: reduce) {
   .social-strip-toggle::after { animation: none; }

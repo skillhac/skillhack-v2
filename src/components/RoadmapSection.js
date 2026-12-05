@@ -4,18 +4,17 @@ import { useState } from "react";
 
 export default function RoadmapSection() {
   const [openStep, setOpenStep] = useState(null);
-  const showAll = true;
   return (
     <div className="roadmap-section" style={{ maxWidth: '900px', margin: '0 auto 3rem', padding: '0 1.5rem', position: 'relative', zIndex: 5 }}>
         <h2 className="hero-handwritten" style={{ position: 'relative', top: 'auto', left: 'auto', transform: 'none', width: '100%', textAlign: 'center', fontSize: 'clamp(2rem, 4.5vw, 3rem)', marginBottom: '0.9rem' }}>The road to 41,000 ft</h2>
         <div >
         <div style={{ textAlign: 'center', marginBottom: '0.5rem' }}>
-          <span style={{ color: '#f5c400', background: '#000', display: 'inline-block', padding: '0.4rem 1.6rem', borderRadius: '999px', fontWeight: 700, letterSpacing: '0.06em', fontSize: 'clamp(1.2rem, 3.2vw, 1.65rem)', textTransform: 'uppercase', }}>Step by step</span>
+          <span className="roadmap-stepbystep-pill" style={{ color: '#f5c400', background: '#000', display: 'inline-block', padding: '0.4rem 1.6rem', borderRadius: '999px', fontWeight: 700, letterSpacing: '0.06em', fontSize: 'clamp(1.2rem, 3.2vw, 1.65rem)', textTransform: 'uppercase', }}>Step by step</span>
         </div>
         <p style={{ textAlign: 'center', maxWidth: '640px', margin: '0.9rem auto 2.5rem', color: 'rgba(0,0,0,0.75)' }}>
           Every step is a real requirement with a number attached. This is what support makes possible.
         </p>
-        {showAll && <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
+        {<div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
           {[
             ["1", "Where I stand", "USPA B license (B-64775), 100+ solo jumps from 13,000 ft, my own one leg freefall method. Landings were the hardest skill: without a second leg to absorb them, my instructors taught me to land protecting my spine. By jump 32 I was standing landings up.", "Now, December 2026 onward.", "About $41 to 44 a jump at Dubai or Thailand. 8 to 10 jumps a month is about $380 to 430 a month.", "190 sq ft main, which I jump today. At an exit weight of about 60 kg (132 lb, assumed, to be confirmed on a scale with gear) that is about 0.7 wing loading, very gentle. The USPA limit for B licence jumpers is 1.0. I rent a rig where I can (West Tennessee rents one for $30 a jump), so no purchase yet."],
             ["2", "C license", "200 jumps total, 60 minutes of controlled freefall, 25 landings within 2 meters of a target, 50 pre-planned formation jumps, and a closed-book written exam. Every jump logged and signed.", "January to September 2027, about 95 more jumps.", "$3,800 to 7,500.", "Stay on 190 sq ft until the canopy course, then step down to about 150 sq ft (about 0.9 loading). The USPA limit for C licence jumpers is 1.2. First rig purchase decision: a used complete rig is about $4,000 to 8,500 landed in India, including about 31% import duty. New is about $12,400 to 14,500."],
@@ -28,7 +27,10 @@ export default function RoadmapSection() {
           ].map(([n, t, d, when, cost, chute]) => (
             <div key={n}
               className={`roadmap-step-card${openStep === n ? " step-open" : ""}`}
-              style={{ cursor: 'default', padding: '0.85rem 1.1rem' }}>
+              tabIndex={0}
+              onClick={() => setOpenStep(openStep === n ? null : n)}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenStep(openStep === n ? null : n); } }}
+              style={{ cursor: 'pointer', padding: '0.85rem 1.1rem' }}>
               <span className="roadmap-step-num">{n}</span>
               <div style={{ flex: 1 }}>
                 <h3>{t}</h3>
@@ -42,11 +44,19 @@ export default function RoadmapSection() {
             </div>
           ))}
         </div>}
-        {showAll && <div style={{ marginTop: '1.5rem', color: '#000000', lineHeight: 1.55, textAlign: 'left' }}>
+        {<div
+          className={`roadmap-step-card roadmap-summary${openStep === 'summary' ? " step-open" : ""}`}
+          tabIndex={0}
+          onClick={() => setOpenStep(openStep === 'summary' ? null : 'summary')}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenStep(openStep === 'summary' ? null : 'summary'); } }}
+          style={{ marginTop: '1.5rem', color: '#000000', lineHeight: 1.55, textAlign: 'left', display: 'block', cursor: 'pointer' }}>
+          <h3 style={{ margin: 0 }}>Month by month, timeline notes and estimated totals</h3>
+          <div className="roadmap-step-detail">
           <p style={{ margin: '0 0 0.6rem' }}><strong>Month by month.</strong> Dec 2026: ask the Aero Club of India about licence and entry, start funding asks. Jan 2027: leg prototype, 8 to 10 jumps a month. Feb 2027: para skydiving classification, tunnel hours. Mar 2027: Munich championship. Apr to Jun 2027: canopy course, about 150 jumps. Jul to Sep 2027: 200 jumps, C licence, first wingsuit course. Oct to Dec 2027: first wingsuit jumps. 2028: leg research, D licence jumps, oxygen practice. 2029: 41,000 ft.</p>
           <p style={{ margin: '0 0 0.6rem' }}><strong>Timeline notes.</strong> The Indoor Para Skydiving World Championships near Munich run 15 to 20 March 2027. I am aiming to compete, entry goes through the Aero Club of India.</p>
           <p style={{ margin: '0 0 0.6rem' }}><strong>Estimated totals.</strong> Freefall route to 41,000 ft: $21,500 to 26,900. Wingsuit route to 41,000 ft with leg research: $48,400 to 75,300. Both routes with Munich: $59,100 to 96,800.</p>
           <p style={{ margin: 0, fontSize: '0.85rem', color: 'rgba(0,0,0,0.65)' }}>All figures are planning estimates, not quotes. All amounts in US dollars. Dates move with funding, medical clearance and the leg.</p>
+          </div>
         </div>}
         </div>
       </div>
