@@ -6401,3 +6401,24 @@ body {
 .fmap-chosen button { background: var(--black); color: var(--yellow); border: 0; border-radius: 50%; width: 1.5rem; height: 1.5rem; cursor: pointer; line-height: 1; }
 .fmap-enq-wrap .skydive-form, .fmap-enq-wrap .skydive-thanks { max-width: 700px; margin-left: auto; margin-right: auto; }
 .fmap-key button:disabled { opacity: .35; cursor: default; }
+
+/* For Your Fear page: white theme (Syam, 5 Dec 2026). Revert: tag pre-white-2026-12-05 */
+.skydive-page { background: #fff; color: #000; }
+.skydive-page .skydive-section, .skydive-page .fmap { background: #fff; border-color: #eee; }
+.skydive-page .skydive-section-alt { background: #f6f6f6; }
+.skydive-page .skydive-text, .skydive-page .fmap-sub, .skydive-page .fmap-note, .skydive-page .fmap-key, .skydive-page .skydive-list li,
+.skydive-page .skydive-thanks, .skydive-page .skydive-error, .skydive-page .fmap-small, .skydive-page .fmap-keyhint, .skydive-page .skydive-narrow p { color: #000; opacity: 1; }
+.skydive-page .skydive-narrow a:not(.btn-fund), .skydive-page .fmap-note a, .skydive-page .skydive-text a { color: #000; text-decoration: underline; }
+.skydive-page .skydive-field span, .skydive-page .skydive-consent span, .skydive-page .skydive-sending, .skydive-page .fmap-msg { color: #000; }
+.skydive-page .skydive-field input, .skydive-page .skydive-field textarea, .skydive-page .skydive-field select { background: #fff; color: #000; border-color: rgba(0,0,0,.45); color-scheme: light; }
+.skydive-page .skydive-field input:focus, .skydive-page .skydive-field textarea:focus { border-color: #000; }
+.skydive-page .fmap-form input { background: #fff; color: #000; border-color: #000; }
+.skydive-page .skydive-thanks, .skydive-page .skydive-error { background: #fff; }
+.skydive-page .skydive-list li { background: rgba(255,211,19,.18); border-color: rgba(0,0,0,.2); }
+.skydive-page .skydive-list li:hover { background: rgba(255,211,19,.35); border-color: #000; }
+.skydive-page .fmap-modes button, .skydive-page .fmap-key button, .skydive-page .fmap-cards button, .skydive-page .fmap-form button { background: var(--yellow); color: #000; border: 3px solid var(--yellow); }
+.skydive-page .fmap-modes button.on, .skydive-page .fmap-key button.on, .skydive-page .fmap-cards button.on { background: var(--yellow); color: #000; border-color: #000; }
+.skydive-page .fmap-linkbtn { color: #000; background: none; border: 0; }
+.skydive-page .fmap-map, .skydive-page .fmap-map.leaflet-container { background: #fff; }
+.skydive-page .fmap-where { color: #000; }
+.skydive-page .skydive-hero + .fmap { border-top: 0; }

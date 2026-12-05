@@ -55,7 +55,7 @@ export default function DropzoneMap() {
       L.current = m.default || m;
       const l = L.current;
       const touch = typeof window !== "undefined" && ("ontouchstart" in window || navigator.maxTouchPoints > 0);
-      map.current = l.map(el.current, { worldCopyJump: true, minZoom: 2, zoomSnap: 0.5, zoomDelta: 0.5, wheelPxPerZoomLevel: 90, scrollWheelZoom: false, touchZoom: true, doubleClickZoom: true, zoomControl: true, dragging: !touch, tap: false }).setView([25, 20], 2);
+      map.current = l.map(el.current, { worldCopyJump: true, minZoom: 2, zoomSnap: 0.5, zoomDelta: 0.5, wheelPxPerZoomLevel: 90, scrollWheelZoom: true, touchZoom: true, doubleClickZoom: true, zoomControl: true, dragging: !touch, tap: false }).setView([25, 20], 2);
       if (touch) {
         const box = el.current;
         box.addEventListener("touchstart", (e) => { if (e.touches.length === 1) { setHint(true); clearTimeout(window.__fmh); window.__fmh = setTimeout(() => setHint(false), 1600); } else setHint(false); }, { passive: true });
@@ -65,8 +65,6 @@ export default function DropzoneMap() {
         maxZoom: 18,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
       }).addTo(map.current);
-      map.current.on("click focus", () => map.current.scrollWheelZoom.enable());
-      map.current.on("mouseout blur", () => map.current.scrollWheelZoom.disable());
       layer.current = l.layerGroup().addTo(map.current);
       const paintLabels = () => {
         const z = Math.floor(map.current.getZoom());
@@ -171,7 +169,7 @@ export default function DropzoneMap() {
     <section className="fmap" id="map" aria-label="Find a wind tunnel and a dropzone">
       <div className="container fmap-wrap">
         <h2 className="fmap-title">Find your wind tunnel and dropzone</h2>
-        <p className="fmap-sub">Pick what you want, then type where you are. The pins show where they are. Zoom with the + and - buttons. On a phone you can also pinch with two fingers. On a laptop, click the map once, then scroll.</p>
+        <p className="fmap-sub">Pick what you want, then type where you are. The pins show where they are. Zoom with the + and - buttons. On a phone you can also pinch with two fingers. On a laptop, scroll with the mouse wheel over the map to zoom.</p>
         <div className="fmap-modes" role="group" aria-label="What do you want to do">
           <button type="button" className={mode === "learn" ? "on" : ""} aria-pressed={mode === "learn"} onClick={() => { setMode("learn"); setShow("both"); }}>Learn to skydive</button>
           <button type="button" className={mode === "tandem" ? "on" : ""} aria-pressed={mode === "tandem"} onClick={() => { setMode("tandem"); setShow("both"); }}>Tandem</button>
@@ -190,7 +188,7 @@ export default function DropzoneMap() {
             <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 -1 0 0.1  1 0 -1 0 0.1  1 0 -1 0 0.1  0 0 0 1 0" result="d" />
             <feComponentTransfer in="d" result="da"><feFuncR type="linear" slope="9" intercept="0" /><feFuncG type="linear" slope="9" intercept="0" /><feFuncB type="linear" slope="9" intercept="0" /></feComponentTransfer>
             <feComposite in="la" in2="da" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="w" />
-            <feColorMatrix in="w" type="matrix" values="1 0 0 0 0  0.827 0 0 0 0  0.075 0 0 0 0  0 0 0 0 1" />
+            <feColorMatrix in="w" type="matrix" values="0 0 0 0 1  -0.173 0 0 0 1  -0.925 0 0 0 1  0 0 0 0 1" />
           </filter>
         </svg>
         <div className="fmap-mapbox"><div className="fmap-map" ref={el}></div>{hint && <div className="fmap-hint">Use two fingers to move and zoom the map</div>}</div>
