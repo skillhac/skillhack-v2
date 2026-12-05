@@ -111,10 +111,11 @@ export default function PartnerRail({ groups }) {
           )}
         </div>
       )}
-      <div className={"partner-total" + (totalOpen ? " is-open" : "")}>
+      <div className={"partner-total" + (totalOpen ? " is-open" : "")}
+        onPointerEnter={(e) => { if (e.pointerType === "mouse") setTotalOpen(true); }}
+        onPointerLeave={(e) => { if (e.pointerType === "mouse") setTotalOpen(false); }}>
         <button type="button" className="partner-total-btn" aria-expanded={totalOpen} onClick={() => setTotalOpen(!totalOpen)}>
-          <span className="partner-chip-title">Total in return: everyone together</span>
-          <span className="partner-chip-more">In return</span>
+          <span className="partner-chip-title">Total in return</span>
         </button>
         {totalOpen && (
           <div className="partner-total-body">

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import RoadmapSection from "@/components/RoadmapSection";
-import SupportersSection from "@/components/SupportersSection";
+import SupportersSection from "@/components/RailPreviewSection";
 
 export default function HomeVision() {
   const [openCard, setOpenCard] = useState(null);
