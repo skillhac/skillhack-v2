@@ -6234,3 +6234,4 @@ body {
 
 /* Ladder details always visible */
 .ladder-card .ladder-detail { max-height: none; opacity: 1; margin-top: 0.8rem; }
+@media (max-width: 700px) { .supporters-grid > .supporters-card { grid-column: auto !important; } }

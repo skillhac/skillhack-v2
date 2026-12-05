@@ -1,11 +1,19 @@
+// PLACEHOLDER: set the public WhatsApp number here, digits only with country code (example format: 911234567890). Leave empty until Syam confirms the number.
+const VOLUNTEER_WHATSAPP_NUMBER = "";
+const VOLUNTEER_MESSAGE = "I want to volunteer with the mission";
+
 export default function SupportersSection() {
+  const volunteerHref = VOLUNTEER_WHATSAPP_NUMBER
+    ? `https://wa.me/${VOLUNTEER_WHATSAPP_NUMBER}?text=${encodeURIComponent(VOLUNTEER_MESSAGE)}`
+    : null;
   const groups = [
     ["Sponsors", "Private and international companies that stand with the mission."],
     ["Official endorsements", "Government and official bodies: seals, logos and letters of endorsement."],
     ["Communities", "Local and international communities walking this road with me."],
     ["Partners", "Organisations and community partners who work with the mission."],
     ["Media partners", "Press, channels and creators who tell the story."],
-    ["Student volunteers", "Students joining the mission as volunteers, through communities like MuLearn."],
+    ["Gear and technology partners", "Parachute, wingsuit, oxygen, tunnel and tech partners who equip the mission."],
+    ["Medical and research partners", "Hospitals, doctors and universities who study and safeguard the flight."],
   ];
   return (
     <section className="supporters-section" style={{ maxWidth: '1100px', margin: '0 auto 3rem', padding: '0 1.5rem', position: 'relative', zIndex: 5 }}>
@@ -25,6 +33,11 @@ export default function SupportersSection() {
             </div>
           </div>
         ))}
+        <div className="supporters-card" style={{ gridColumn: 'span 2', background: '#ffffff', border: '1px solid rgba(0,0,0,0.12)', borderRadius: '14px', padding: '0.8rem 1rem', boxShadow: '0 2px 10px rgba(0,0,0,0.06)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
+          <h3 style={{ margin: '0 0 0.35rem', fontSize: '1.15rem', color: '#000000' }}>Volunteer with the mission</h3>
+          <p style={{ margin: '0 0 0.8rem', fontSize: '0.88rem', lineHeight: 1.5, color: 'rgba(0,0,0,0.7)' }}>Students and others who want to help: message me on WhatsApp.</p>
+          <a href={volunteerHref || "#volunteer-number-pending"} {...(volunteerHref ? { target: "_blank", rel: "noopener noreferrer" } : {})} style={{ color: '#f5c400', background: '#000', display: 'inline-block', padding: '0.35rem 1.4rem', borderRadius: '999px', fontWeight: 700, letterSpacing: '0.06em', fontSize: '0.95rem', textTransform: 'uppercase', textDecoration: 'none' }}>Volunteer on WhatsApp</a>
+        </div>
       </div>
     </section>
   );
