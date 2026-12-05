@@ -79,7 +79,7 @@ export function PrivacyBody() {
           <p>These services run computers in other countries, so your details can be stored or handled outside India.</p>
 
           <h2>How long I keep it</h2>
-          <p>I keep enquiry messages only as long as needed to deal with them and for a reasonable period after, then delete them. You can ask me to delete yours at any time.</p>
+          <p>I keep enquiry messages and the details sent with them for 12 months after our last message, then I delete them. You can ask me to delete yours sooner at any time. A dropzone or wind tunnel that you asked me to pass your details to keeps its own copy under its own rules.</p>
 
           <h2>Your rights</h2>
           <p>You can ask to see the details I hold about you, to correct them, to delete them, or to withdraw your consent to being contacted. Write to skillhac@gmail.com and I will answer within a reasonable time. This page is written with India&apos;s Digital Personal Data Protection Act, 2023 in mind, which gives you rights to access, correct and erase your data and to have a complaint heard. If you live in the European Economic Area or the United Kingdom, you can also ask me to restrict or move your details, and you can complain to your local data protection authority. If you are not happy with my answer in India, you can complain to the Data Protection Board of India once it is in operation.</p>
