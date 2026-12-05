@@ -235,7 +235,7 @@ export default function DropzoneMap() {
           </div>
         )}
         <p className="fmap-note">
-          {DROPZONES.length} dropzones and {TUNNELS.length} wind tunnels so far, mostly in the USA. Pins are placed by town, so they are approximate. Prices are in dollars, taken from our own research in November 2026 and not rechecked on each dropzone&apos;s site, except where marked. Other currencies are converted at the November 2026 rate. Please confirm every price and date with the dropzone. Tandem shows only where the dropzone&apos;s site mentions it. Map data from OpenStreetMap.
+          {DROPZONES.length} dropzones and {TUNNELS.length} wind tunnels so far, most in the USA and Europe, more being added. Pins are placed by town, so they are approximate. Prices are in dollars, taken from our own research in November 2026 and not rechecked on each dropzone&apos;s site, except where marked. Other currencies are converted at the November 2026 rate. Please confirm every price and date with the dropzone. Tandem shows only where the dropzone&apos;s site mentions it. Some dropzones were found through OpenStreetMap and confirmed on their own websites. Map data from OpenStreetMap contributors.
         </p>
       </div>
     </section>
