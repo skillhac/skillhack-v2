@@ -6468,3 +6468,17 @@ body {
 .partner-total-body .partner-total-tile .partner-total-label { color: #ffffff; font-size: 0.8rem; margin-top: 0.2rem; }
 .partner-total-body .partner-total-tile .partner-total-src { color: rgba(255,255,255,0.65); font-size: 0.66rem; margin-top: 0.25rem; line-height: 1.3; }
 @media (max-width: 700px) { .partner-total-tiles { grid-template-columns: repeat(2, 1fr); } }
+
+/* Language chooser: same yellow pill as the other header pills */
+.lang-pill { position: fixed; z-index: 1001; top: 16px; right: 18px; }
+#navbar.scrolled ~ .lang-pill { top: 6px; }
+.lang-label { position: relative; padding: 0.5rem 0.9rem; gap: 0.4rem; font-size: 0.9rem; cursor: pointer; }
+.lang-globe { font-size: 1rem; line-height: 1; }
+.lang-select { appearance: none; -webkit-appearance: none; background: transparent; border: 0; color: var(--black); font: inherit; font-weight: 700; max-width: 7.5rem; text-overflow: ellipsis; cursor: pointer; outline: none; padding: 0; }
+.lang-select option { color: #000; background: #fff; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 640px) { .lang-pill, #navbar.scrolled ~ .lang-pill { top: auto; bottom: 14px; left: 10px; right: auto; } .lang-label { padding: 0.3rem 0.6rem; font-size: 0.75rem; } .lang-select { max-width: 5.5rem; } }
+/* hide Google's own banner and tooltips */
+.skiptranslate iframe, iframe.skiptranslate, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame, .goog-tooltip { display: none !important; }
+body { top: 0 !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }

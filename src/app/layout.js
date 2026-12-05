@@ -3,6 +3,7 @@ import "./globals.css";
 import Loader from "@/components/Loader";
 import SwRegister from "@/components/SwRegister";
 import Navbar from "@/components/Navbar";
+import LangPicker from "@/components/LangPicker";
 import SocialStrip from "@/components/SocialStrip";
 
 const bricolage = Bricolage_Grotesque({
@@ -96,7 +97,7 @@ export default function RootLayout({ children }) {
         <meta name="referrer" content="strict-origin-when-cross-origin" />
         <meta
           httpEquiv="Content-Security-Policy"
-          content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://public.api.bsky.app https://formsubmit.co https://nominatim.openstreetmap.org https://photon.komoot.io; frame-src https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+          content="default-src 'self'; script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://www.gstatic.com https://translate.googleapis.com; img-src 'self' https: data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://translate.googleapis.com  https://translate-pa.googleapis.com https://translate.google.com https://public.api.bsky.app https://formsubmit.co https://nominatim.openstreetmap.org https://photon.komoot.io; frame-src https://translate.google.com https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
         />
         <script
           type="application/ld+json"
@@ -117,6 +118,7 @@ export default function RootLayout({ children }) {
         <SwRegister />
         <Loader />
         <Navbar />
+        <LangPicker />
         <SocialStrip />
         {children}
       </body>
