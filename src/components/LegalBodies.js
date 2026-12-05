@@ -50,34 +50,56 @@ export function PrivacyBody() {
   return (
     <div className="terms-body">
           <h2>Who this covers</h2>
-          <p>This policy covers skillhac.com, the personal website of Syam Kumar S S, Thiruvananthapuram, Kerala, India. Questions go to skillhac@gmail.com.</p>
+          <p>This policy covers skillhac.com, the personal website of Syam Kumar S S, Thiruvananthapuram, Kerala, India. I am the person responsible for the details you send through it. You can reach me at skillhac@gmail.com. That address is also where to send any privacy request or complaint.</p>
+
+          <h2>The short version</h2>
+          <p>The site has no accounts, takes no payments, shows no adverts and does not use analytics or tracking tools. It sets no cookies of its own. The only personal details I receive are the ones you choose to send through a form, a WhatsApp message or an email. I do not sell or rent them. A few outside services are contacted when you use certain parts of the site. They are listed below, so you can see exactly which part of the site talks to whom.</p>
 
           <h2>What I collect</h2>
-          <p>Only what you choose to send through a form on this site: your name, email address, phone number (if you add it), preferred dates or batch, and your message. On the For Your Fear page the enquiry also carries the places you picked and, if you searched for a place or used &quot;Use my location&quot; first, the city and country that search found. It never carries your exact position. If you message me on WhatsApp or by email, I see what you send and your contact details on that app.</p>
-          <p>The site itself does not ask you to create an account and does not sell anything.</p>
+          <p>Only what you choose to send. On the enquiry forms that is your name, email address, phone number (optional), your message, and for some forms preferred dates, an organisation name or an event city. On the For Your Fear page the enquiry also carries the places you picked and, if you searched for a place or used &quot;Use my location&quot; first, the city and country that search found. It never carries your exact position. If you message me on WhatsApp or by email, I see what you send and your contact details on that app.</p>
+          <p>The site does not ask you to create an account and does not sell anything.</p>
 
-          <h2>Why I use it</h2>
-          <p>To read and answer your enquiry or booking request, and to contact you about it. I do not use your details for anything unrelated, and I do not sell or rent them.</p>
+          <h2>What the site does, part by part</h2>
+          <p><strong>Visiting the site.</strong> Pages, fonts, photos and videos come from the site itself. I do not use analytics, advertising or tracking scripts, and I do not count visitors. The site sets no cookies. Your browser keeps two small notes on your own device only: whether the opening animation has already played in this visit, and where you last left the floating social button. Neither is sent to me or anyone else, and you can clear them in your browser settings.</p>
+          <p><strong>Enquiry forms.</strong> When you press send, your message goes to the FormSubmit service, which forwards it to my Gmail inbox. FormSubmit and Google process it on the way. Forms only send an enquiry. They are not a booking. A form that names dropzones or tunnels passes your details on to the places you picked only if you tick the consent box.</p>
+          <p><strong>The map (For Your Fear page).</strong> The map loads map tiles from OpenStreetMap, so OpenStreetMap sees your IP address and which area you view. If you type a place, that text is sent to OpenStreetMap search services (Nominatim, and Photon as a backup). If you tap &quot;Use my location&quot;, your browser asks your permission first, and your position is then sent to the Photon service only to find the nearest city name. Your exact position stays in your browser and is not stored by me. Links from the map to dropzones and tunnels carry a plain skillhac.com tag so they can see the visit came from this site. Those websites have their own privacy policies.</p>
+          <p><strong>Videos and pictures.</strong> Video thumbnails are loaded from YouTube, so YouTube sees your IP address when a page with thumbnails opens. A video plays through the privacy-enhanced YouTube player (youtube-nocookie.com) only after you press it. From then on YouTube&apos;s own terms and policy apply.</p>
+          <p><strong>Social follower counts.</strong> Pages ask Bluesky&apos;s public service for the public follower count, so Bluesky sees your IP address. Other social numbers come from a file on this site and involve no outside request.</p>
+          <p><strong>Hosting.</strong> The site is hosted on GitHub Pages. GitHub receives basic technical data such as your IP address and browser to deliver the pages and keeps its own logs under its own policy. I do not see those logs.</p>
+          <p><strong>Links to other services.</strong> Links to Instagram, YouTube, LinkedIn, X, Bluesky, WhatsApp and Buy Me a Coffee take you to those services. Once you click, their policies apply, not this one.</p>
+          <p><strong>Donations.</strong> Support is given through the Buy Me a Coffee page, which Buy Me a Coffee runs. Payment details go to them and never reach this site or me. What they share with me about a supporter follows their own terms.</p>
+          <p><strong>WhatsApp and the volunteer group.</strong> The floating button and the volunteer link open WhatsApp. If you join the volunteer group, WhatsApp&apos;s own rules apply: other group members can see your name or number as WhatsApp allows. Only join if you are comfortable with that.</p>
 
-          <h2>Who handles it</h2>
-          <p>Form messages are passed to my email through the FormSubmit service. The site is hosted on GitHub Pages, which processes basic technical data such as your IP address and browser to deliver and protect the pages. YouTube videos and images are loaded from YouTube and other outside hosts, and links to Instagram, LinkedIn, WhatsApp and Buy Me a Coffee take you to those services. Each of them has its own privacy policy and I do not control them.</p>
-          <p>Your details can be stored outside India because of these services.</p>
-          <p>The map on the For Your Fear page loads map tiles and place search from OpenStreetMap. When you use the map, your browser contacts OpenStreetMap, which sees your IP address. If you type a place or tap &quot;use my location&quot;, that place, or for &quot;use my location&quot; your position, is sent to OpenStreetMap services (Nominatim and Photon) only to find it on the map and to look up the nearest city name. Your exact position stays in your browser and is not stored by me. If you then send an enquiry, only the city and country name is included in it, so I can see where you are writing from. Your details are passed on to the dropzone or tunnel you picked only when you tick the consent box. Links from the map to dropzones and tunnels carry a plain skillhac.com tag so they can see the visit came from this site. Those websites have their own privacy policies.</p>
+          <h2>Why I use your details</h2>
+          <p>To read and answer your enquiry or request, and to contact you about it. You give your details by sending them, and for passing them to a dropzone or tunnel by ticking the box. I do not use them for anything unrelated, and I do not sell or rent them.</p>
+
+          <h2>Who can see your details</h2>
+          <p>Me. FormSubmit and Google (Gmail) while a form message is delivered and stored. A dropzone or tunnel only if you picked it and ticked the consent box. Nobody else, unless the law requires me to share them.</p>
+          <p>These services run computers in other countries, so your details can be stored or handled outside India.</p>
 
           <h2>How long I keep it</h2>
           <p>I keep enquiry messages only as long as needed to deal with them and for a reasonable period after, then delete them. You can ask me to delete yours at any time.</p>
 
-          <h2>Your choices</h2>
-          <p>You can ask to see, correct or delete the details I hold about you, or withdraw your consent to being contacted, by writing to skillhac@gmail.com. I will answer within a reasonable time.</p>
+          <h2>Your rights</h2>
+          <p>You can ask to see the details I hold about you, to correct them, to delete them, or to withdraw your consent to being contacted. Write to skillhac@gmail.com and I will answer within a reasonable time. This page is written with India&apos;s Digital Personal Data Protection Act, 2023 in mind, which gives you rights to access, correct and erase your data and to have a complaint heard. If you live in the European Economic Area or the United Kingdom, you can also ask me to restrict or move your details, and you can complain to your local data protection authority. If you are not happy with my answer in India, you can complain to the Data Protection Board of India once it is in operation.</p>
 
           <h2>Health information</h2>
           <p>Please do not send medical records through the website forms. If a programme ever needs health details, I will tell you what is needed and how it will be handled before you share anything.</p>
 
           <h2>Children</h2>
-          <p>The forms are for adults. If you are under 18, please ask a parent or guardian to write to me.</p>
+          <p>The forms are for adults. If you are under 18, please ask a parent or guardian to write to me. I do not knowingly collect details from children. If a parent or guardian tells me a child sent details, I will delete them.</p>
+
+          <h2>Security</h2>
+          <p>The site is served over HTTPS and forms are sent over HTTPS. I keep no database of visitors on this site, and form messages sit in my email inbox, which I protect. No system on the internet is perfectly secure, so please send only what you are comfortable sharing.</p>
+
+          <h2>Money and currency</h2>
+          <p>All amounts shown on this site are in US dollars. The site itself takes no payments.</p>
 
           <h2>Changes</h2>
           <p>I may update this page as the site changes. The date at the top shows the latest version.</p>
+
+          <h2>Contact and complaints</h2>
+          <p>Syam Kumar S S, Sandhya Bhavan, Moongode PO, Peyad, Thiruvananthapuram, Kerala 695573, India. Email: skillhac@gmail.com.</p>
         </div>
   );
 }
