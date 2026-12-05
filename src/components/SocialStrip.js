@@ -100,6 +100,7 @@ export default function SocialStrip() {
     const rect = el.getBoundingClientRect();
     const y = curY();
     place(y);
+    suppressClick.current = false;
     drag.current = { active: true, moved: false, startX: e.clientX, startY: e.clientY, baseX: rect.left, baseY: y };
     e.currentTarget.setPointerCapture(e.pointerId);
   };
@@ -121,6 +122,7 @@ export default function SocialStrip() {
       d.moved = false;
       setDragging(false);
       suppressClick.current = true; // swallow the click that follows a drag
+      setTimeout(() => { suppressClick.current = false; }, 400); // phones may send no click after a drag
       void stripRef.current.offsetHeight;
       // wherever it is dropped, it floats down to the 90% limit and never below it
       place(restY(), reduce.current ? "none" : "transform 6s cubic-bezier(0.25, 0.6, 0.35, 1)");

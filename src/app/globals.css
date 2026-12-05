@@ -6655,3 +6655,8 @@ body { top: 0 !important; }
 @keyframes fc-smile { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.05,1.12); } }
 @keyframes sk-bob { 0%,100% { transform: translateY(1px) rotate(-1deg); } 50% { transform: translateY(-2px) rotate(1deg); } }
 .fc-head { animation-duration: 4.2s; }
+
+/* Phones: the character button owns its touch so a drag moves it (not the page) and a tap always opens the panel. Everything else taps instantly. */
+.social-strip > button, .social-strip .sk-btn { touch-action: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+a, button, select, summary, label, [role="button"] { touch-action: manipulation; }
+.social-strip > button { touch-action: none; }
