@@ -27,8 +27,8 @@ export default function SkydiveClient() {
               do not teach or license anyone. Training is done only by licensed
               instructors at licensed dropzones.
             </p>
-            <a href="#book" className="btn-fund skydive-book-cta">
-              Send an enquiry
+            <a href="#pick-mode" className="btn-fund skydive-book-cta">
+              Find your dropzone
             </a>
           </div>
         </section>
