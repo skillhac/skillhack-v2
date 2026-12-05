@@ -75,21 +75,45 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, s
         This sends me an enquiry only. It is not a booking. Pick as many places as you like below, tell me who you are, and I will write back personally.
       </p>
 
-      <h3 className="fmap-cards-title">{where ? `Nearest to ${where}` : "Nearest places"}</h3>
       {cards.length === 0 ? (
-        <p className="fmap-small fmap-cards-empty">Type your city or country above and press Show nearest, or press Use my location. The nearest places appear here for you to choose.</p>
-      ) : (
-        <ul className="fmap-cards">
-          {cards.map((c) => (
-            <li key={c.id}>
+        <>
+          <h3 className="fmap-cards-title">{where ? `Nearest to ${where}` : "Nearest places"}</h3>
+          <p className="fmap-small fmap-cards-empty">Type your city or country above and press Show nearest, or press Use my location. The nearest places appear here for you to choose.</p>
+        </>
+      ) : mode === "learn" ? (
+        <>
+          {[["Dropzone", "Nearest dropzones"], ["Wind tunnel", "Nearest wind tunnels"]].map(([k, h]) => (
+            <div key={k}>
+              <h3 className="fmap-cards-title">{where ? `${h} to ${where}` : h}</h3>
+              <ul className="fmap-cards">
+                {cards.filter((c) => c.kind === k).map((c) => (
+                  <li key={c.id}>
               <button type="button" className={selected.includes(c.id) ? "on" : ""} aria-pressed={selected.includes(c.id)} onClick={() => toggle(c.id)}>
                 <b>{c.n}</b>
                 <span>{c.sub}</span>
                 <em>{c.kind}</em>
               </button>
-            </li>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </>
+      ) : (
+        <>
+          <h3 className="fmap-cards-title">{where ? `Nearest to ${where}` : "Nearest places"}</h3>
+          <ul className="fmap-cards">
+            {cards.map((c) => (
+              <li key={c.id}>
+              <button type="button" className={selected.includes(c.id) ? "on" : ""} aria-pressed={selected.includes(c.id)} onClick={() => toggle(c.id)}>
+                <b>{c.n}</b>
+                <span>{c.sub}</span>
+                <em>{c.kind}</em>
+              </button>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
       
 
