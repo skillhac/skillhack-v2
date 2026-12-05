@@ -2,9 +2,16 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { attachAdaptive } from "@/lib/videoTier";
 
 export default function HeroSection() {
   const heroVideoRef = useRef(null);
+
+  useEffect(() => {
+    const v = heroVideoRef.current;
+    if (!v) return;
+    return attachAdaptive(v, "/videos/hero-bg");
+  }, []);
 
   useEffect(() => {
     const heroBg = heroVideoRef.current;
@@ -31,7 +38,6 @@ export default function HeroSection() {
       <div className="hero-image-wrap">
         <video
           className="hero-video"
-          src="/videos/hero-bg.mp4"
           autoPlay
           muted
           loop

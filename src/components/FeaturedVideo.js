@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { attachAdaptive } from "@/lib/videoTier";
 
 const stats = [
   { label: "Surgeries", value: "16" },
@@ -13,6 +14,12 @@ const stats = [
 export default function FeaturedVideo() {
   const videoRef = useRef(null);
   const wrapRef = useRef(null);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    return attachAdaptive(v, "/videos/featured");
+  }, []);
 
   const togglePlay = () => {
     const video = videoRef.current;
@@ -62,7 +69,6 @@ export default function FeaturedVideo() {
           <video
             ref={videoRef}
             className="featured-video-player"
-            src="/videos/featured.mp4"
             autoPlay
             muted
             loop

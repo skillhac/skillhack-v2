@@ -1,5 +1,6 @@
 "use client";
 
+import { slowLink } from "@/lib/videoTier";
 import { useEffect, useState } from "react";
 
 export default function Loader() {
@@ -48,7 +49,9 @@ export default function Loader() {
     // Other pages are fetched in the background so they open fast later.
     const PAGES = ["/", "/journey/", "/learn/", "/gallery/", "/skydive/", "/news/", "/speaking/", "/about/"];
     let pagesSettled = 0;
-    PAGES.forEach((u) => fetch(u).catch(() => {}).finally(() => { pagesSettled += 1; }));
+    // On slow links skip the background page fetches so the videos and page code get all the bandwidth.
+    if (slowLink()) { pagesSettled = PAGES.length; }
+    else PAGES.forEach((u) => fetch(u).catch(() => {}).finally(() => { pagesSettled += 1; }));
 
     const vidState = () => {
       const vids = document.querySelectorAll("video.hero-video, video.featured-video-player");
@@ -56,7 +59,7 @@ export default function Loader() {
       let sum = 0;
       let ok = true;
       vids.forEach((v) => {
-        if (v.error) { sum += 1; return; }
+        if (v.error || !v.getAttribute("src")) { sum += 1; return; }
         if (v.readyState >= 4) { sum += 1; return; }
         ok = false;
         const d = v.duration;
