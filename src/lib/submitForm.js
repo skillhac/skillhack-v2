@@ -3,13 +3,15 @@
 export const CONTACT_EMAIL = "skillhac@gmail.com";
 export const WHATSAPP_GROUP = "https://chat.whatsapp.com/CTjCYaXfQIv1XkwgEBMyt2";
 
+let lastSentAt = 0;
 export async function submitForm(formEl, subject) {
   const data = {};
-  new FormData(formEl).forEach((v, k) => { data[k] = typeof v === "string" ? v : ""; });
+  new FormData(formEl).forEach((v, k) => { data[k] = typeof v === "string" ? v.slice(0, 2000) : ""; });
   data._subject = subject;
   data._captcha = "false";
   data._template = "table";
   if (data._honey) return { ok: true }; // bot filled the hidden field: pretend success, send nothing
+  if (Date.now() - lastSentAt < 15000) return { ok: false }; // stops double clicks and rapid repeat sends
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 120000);
   try {
@@ -22,6 +24,7 @@ export async function submitForm(formEl, subject) {
     if (!res.ok) return { ok: false };
     const json = await res.json().catch(() => null);
     const success = json && (json.success === true || json.success === "true");
+    if (success) lastSentAt = Date.now();
     return { ok: !!success };
   } catch {
     return { ok: false };

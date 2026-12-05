@@ -87,37 +87,37 @@ export default function SpeakingClient() {
 
                 <label className="skydive-field">
                   <span>Your name</span>
-                  <input type="text" name="name" required />
+                  <input maxLength={100} type="text" name="name" required />
                 </label>
 
                 <label className="skydive-field">
                   <span>Email</span>
-                  <input type="email" name="email" required />
+                  <input maxLength={254} type="email" name="email" required />
                 </label>
 
                 <label className="skydive-field">
                   <span>Phone</span>
-                  <input type="tel" name="phone" />
+                  <input maxLength={30} type="tel" name="phone" />
                 </label>
 
                 <label className="skydive-field">
                   <span>Organization</span>
-                  <input type="text" name="organization" />
+                  <input maxLength={150} type="text" name="organization" />
                 </label>
 
                 <label className="skydive-field">
                   <span>Event date</span>
-                  <input type="date" name="event_date" />
+                  <input maxLength={60} type="date" name="event_date" />
                 </label>
 
                 <label className="skydive-field">
                   <span>Event city</span>
-                  <input type="text" name="event_city" />
+                  <input maxLength={100} type="text" name="event_city" />
                 </label>
 
                 <label className="skydive-field skydive-field-full">
                   <span>Message</span>
-                  <textarea name="message" rows="4" placeholder="Tell me about your event"></textarea>
+                  <textarea maxLength={2000} name="message" rows="4" placeholder="Tell me about your event"></textarea>
                 </label>
 
                 <button type="submit" className="btn-fund skydive-submit" disabled={sending}>
