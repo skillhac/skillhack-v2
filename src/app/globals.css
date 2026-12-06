@@ -4201,6 +4201,11 @@ img {
   padding-left: clamp(1rem, 5vw, 3rem);
   padding-right: clamp(1rem, 5vw, 3rem);
 }
+/* Large monitors: use more of the side space (Syam's steer, 6 Dec 2026). One aligned content width everywhere: the container sets it, text blocks follow --content-w (container minus its padding). Phones keep 1200px cap, which they never reach. */
+:root { --content-w: 1104px; }
+/* Page-level wrappers that share the 1200px content width follow the same tiers, so every section keeps one aligned width. */
+@media (min-width: 1500px) { :root { --content-w: 1304px; } .container, .fmap-wrap, .framer-mission-container, .news-section, .news-page-main, .gallery-page-header-row, .about-timeline-header, .about-timeline-container, .about-vision-section, .about-hero-container, .news-year-label, .gallery-stack { max-width: 1400px; } }
+@media (min-width: 1900px) { :root { --content-w: 1554px; } .container, .fmap-wrap, .framer-mission-container, .news-section, .news-page-main, .gallery-page-header-row, .about-timeline-header, .about-timeline-container, .about-vision-section, .about-hero-container, .news-year-label, .gallery-stack { max-width: 1650px; } }
 
 /* =====================================================
    MISSION SECTION – Responsive scroll height
@@ -6683,32 +6688,32 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .nav-inner { background: rgba(18,18,18,0.93); } }
 
 
-/* Reading width: wider text blocks (about 75 to 85 characters a line), centred with equal margins. Phones keep full width. */
+/* Reading width: wider text blocks on desktop, centred with equal margins. Widened 6 Dec on Syam's steer to use the side space. Phones keep full width. */
 @media (min-width: 900px) {
-  .skydive-narrow { max-width: 800px; }
+  .skydive-narrow { max-width: var(--content-w); }
   .skydive-text { font-size: clamp(1.05rem, 0.95rem + 0.3vw, 1.2rem); line-height: 1.75; }
-  .skydive-hero-intro { max-width: 780px; }
-  .about-vision-intro { max-width: 880px; }
-  .fmap-note { max-width: 960px; }
+  .skydive-hero-intro { max-width: var(--content-w); }
+  .about-vision-intro { max-width: var(--content-w); }
+  .fmap-note { max-width: var(--content-w); }
 }
 
-/* Side-gap audit: comfortable reading width (about 75 to 85 characters) on wide screens, tighter side margins on phones. */
+/* Side-gap audit: comfortable reading width on wide screens, tighter side margins on phones. */
 @media (min-width: 900px) {
-  .hero-desc { max-width: 700px; }
-  .supporters-section > p, .supporters-section .container > p, .roadmap-steps-block > p { max-width: 780px; }
-  .fund-desc { max-width: 760px; }
-  .skydive-book-sub { max-width: 700px; }
-  .skydive-narrow { max-width: 840px; }
+  .hero-desc { max-width: var(--content-w); }
+  .supporters-section > p, .supporters-section .container > p, .roadmap-steps-block > p { max-width: var(--content-w); }
+  .fund-desc { max-width: var(--content-w); }
+  .skydive-book-sub { max-width: var(--content-w); }
+  .skydive-narrow { max-width: var(--content-w); }
 }
 @media (max-width: 600px) {
   .container { padding-left: 1rem; padding-right: 1rem; }
 }
 
 @media (min-width: 900px) {
-  .supporters-section p, .roadmap-steps-block > p { max-width: 780px !important; }
-  .fund-inner { max-width: 760px !important; }
-  .roadmap-section { max-width: 980px !important; }
-  .about-syam-section { max-width: 900px !important; }
+  .supporters-section p, .roadmap-steps-block > p { max-width: var(--content-w) !important; }
+  .fund-inner { max-width: var(--content-w) !important; }
+  .roadmap-section { max-width: var(--content-w) !important; }
+  .about-syam-section { max-width: var(--content-w) !important; }
 }
 @media (max-width: 600px) {
   section[class] > .container, .container > .container { padding-left: 0.75rem; padding-right: 0.75rem; }
@@ -6723,21 +6728,20 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 /* Glass bar stays readable on light pages: a soft dark base under the same glass. */
 .nav-inner { background-color: rgba(10,10,10,0.30); }
 
-/* Reading width v2: measured first-line length held to about 75 to 85 characters on every text-heavy block (journey timeline was 218). Phones unchanged. */
+/* Reading width v2: measured first-line length capped on every text-heavy block (journey timeline was 218). Widened 6 Dec on Syam's steer. Phones unchanged. */
 @media (min-width: 900px) {
-  .about-vision-intro { max-width: 700px !important; }
-  .supporters-section > p, .supporters-section .container > p, .supporters-section p { max-width: 670px !important; }
-  .roadmap-steps-block > p { max-width: 650px !important; }
-  .roadmap-step-detail p { max-width: 570px !important; }
-  .about-syam-text { max-width: 680px !important; margin-left: auto !important; margin-right: auto !important; }
-  .skydive-hero-intro { max-width: 720px !important; }
-  .fmap-sub { max-width: 600px !important; margin-left: auto !important; margin-right: auto !important; }
-  .fmap-small { max-width: 510px !important; margin-left: auto !important; margin-right: auto !important; display: block; }
-  .fmap-note { max-width: 560px !important; margin-left: auto !important; margin-right: auto !important; }
-  .skydive-text { max-width: 720px !important; }
-  .skydive-book-sub { max-width: 640px !important; }
-  .fund-desc { max-width: 660px !important; }
-  .about-timeline-container { max-width: 740px !important; }
+  .about-vision-intro { max-width: var(--content-w) !important; }
+  .supporters-section > p, .supporters-section .container > p, .supporters-section p { max-width: var(--content-w) !important; }
+  .roadmap-steps-block > p { max-width: var(--content-w) !important; }
+  .roadmap-step-detail p { max-width: var(--content-w) !important; }
+  .about-syam-text { max-width: var(--content-w) !important; margin-left: auto !important; margin-right: auto !important; }
+  .skydive-hero-intro { max-width: var(--content-w) !important; }
+  .fmap-sub { max-width: var(--content-w) !important; margin-left: auto !important; margin-right: auto !important; }
+  .fmap-small { max-width: var(--content-w) !important; margin-left: auto !important; margin-right: auto !important; display: block; }
+  .fmap-note { max-width: var(--content-w) !important; margin-left: auto !important; margin-right: auto !important; }
+  .skydive-text { max-width: var(--content-w) !important; }
+  .skydive-book-sub { max-width: var(--content-w) !important; }
+  .fund-desc { max-width: var(--content-w) !important; }
 }
 
 /* Long translations on phones: let the action pills wrap to a second row and the skydive booking button wrap its text, so nothing is cut off (Malayalam was clipped at 390 px). English is unaffected because it already fits. */
@@ -6745,3 +6749,7 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
   .nav-inner-2 { flex-wrap: wrap; row-gap: 0.35rem; }
   .skydive-book-cta { max-width: calc(100vw - 2.5rem); white-space: normal; line-height: 1.3; padding-left: 1.2rem; padding-right: 1.2rem; }
 }
+
+/* Wide-screen tiers repeated at the end so they win over later base rules (fmap-wrap, news-section, etc.). Same values as the tier block above. */
+@media (min-width: 1500px) { .container, .fmap-wrap, .framer-mission-container, .news-section, .news-page-main, .gallery-page-header-row, .about-timeline-header, .about-timeline-container, .about-vision-section, .about-hero-container, .news-year-label, .gallery-stack { max-width: 1400px; } }
+@media (min-width: 1900px) { .container, .fmap-wrap, .framer-mission-container, .news-section, .news-page-main, .gallery-page-header-row, .about-timeline-header, .about-timeline-container, .about-vision-section, .about-hero-container, .news-year-label, .gallery-stack { max-width: 1650px; } }
