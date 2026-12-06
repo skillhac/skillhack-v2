@@ -6699,7 +6699,7 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 /* Side-gap audit: comfortable reading width on wide screens, tighter side margins on phones. */
 @media (min-width: 900px) {
   .hero-desc { max-width: var(--content-w); }
-  .supporters-section > p, .supporters-section .container > p, .roadmap-steps-block > p { max-width: var(--content-w); }
+  .supporters-section > p, .roadmap-steps-block > p { max-width: var(--content-w); }
   .fund-desc { max-width: var(--content-w); }
   .skydive-book-sub { max-width: var(--content-w); }
 }
@@ -6708,7 +6708,7 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 }
 
 @media (min-width: 900px) {
-  .supporters-section p, .roadmap-steps-block > p { max-width: var(--content-w) !important; }
+  .supporters-section > p, .roadmap-steps-block > p { max-width: var(--content-w) !important; }
   .fund-inner { max-width: 760px !important; }
   .roadmap-section { max-width: 980px !important; }
   .about-syam-section { max-width: 900px !important; }
@@ -6729,7 +6729,7 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 /* Reading width v2: measured first-line length capped on every text-heavy block (journey timeline was 218). Widened 6 Dec on Syam's steer. Phones unchanged. */
 @media (min-width: 900px) {
   .about-vision-intro { max-width: var(--content-w) !important; }
-  .supporters-section > p, .supporters-section .container > p, .supporters-section p { max-width: var(--content-w) !important; }
+  .supporters-section > p { max-width: var(--content-w) !important; }
   .roadmap-steps-block > p { max-width: var(--content-w) !important; }
   .about-syam-text { max-width: var(--content-w) !important; margin-left: auto !important; margin-right: auto !important; }
   .skydive-hero-intro { max-width: var(--content-w) !important; }
@@ -6749,7 +6749,7 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 
 /* Wide screens: only text content widens (Syam, 6 Dec). Text blocks centre-break out of their narrower wrappers to --content-w; images, map, cards and form elements keep their widths. */
 @media (min-width: 1500px) {
-  .hero-desc, .about-vision-intro, .supporters-section > p, .supporters-section .container > p, .supporters-section p, .roadmap-steps-block > p, .about-syam-text, .skydive-hero-intro, .fmap-sub, .fmap-note, .skydive-text, .skydive-book-sub, .fund-desc {
+  .hero-desc, .about-vision-intro, .supporters-section > p, .roadmap-steps-block > p, .about-syam-text, .skydive-hero-intro, .fmap-sub, .fmap-note, .skydive-text, .skydive-book-sub, .fund-desc {
     width: var(--content-w) !important;
     max-width: calc(100vw - 3rem) !important;
     margin-left: calc((100% - var(--content-w)) / 2) !important;
