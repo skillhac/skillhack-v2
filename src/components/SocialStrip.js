@@ -35,7 +35,7 @@ export default function SocialStrip() {
 
   const count = (k) => {
     const v = stats[k];
-    if (v === undefined || v === null || v === "") return null;
+    if (v === undefined || v === null || v === "" || v === 0) return null;
     if (typeof v === "number") {
       return v >= 1e6 ? (v / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : v >= 1e4 ? Math.round(v / 1e3) + "K" : v >= 1e3 ? (v / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : String(v);
     }
