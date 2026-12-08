@@ -155,7 +155,7 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, s
           <input type="hidden" name="venue_countries" value={chosen.map((v) => v.c).join("; ")} />
           <input type="hidden" name="venue_websites" value={chosen.map((v) => v.u).join("; ")} />
           <input type="hidden" name="visitor_place" value={vplace || "Not given"} />
-          <input type="hidden" name="passed_to_venue_consent" value="Visitor agreed their details may be passed to the chosen venues" />
+          <input type="hidden" name="venue_details_shared" value="false" />
 
           <div className="skydive-field skydive-field-full">
             <span>Your choices</span>
@@ -200,8 +200,8 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, s
           </label>
 
           <label className="skydive-consent">
-            <input maxLength={200} type="checkbox" name="consent" required />
-            <span>I agree that my name, email, phone, preferred jump date, age, weight and message will be passed to {chosen.length && chosen.length <= 5 ? names : "the places I chose (listed above)"} so they can reply to me. I also agree that the city and country my place search found (not my exact position) is included, so Syam can see where I am writing from. Syam may keep a copy to follow up. I know this is an enquiry, not a booking.</span>
+            <input type="checkbox" name="privacy_notice_acknowledged" required />
+            <span>I understand that this form sends my enquiry and the details I enter to Syam through FormSubmit for delivery to his email. My personal contact details are not sent to the venues I select. This is an enquiry, not a booking. See the <a href="/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
           </label>
 
           <button type="submit" className="btn-fund skydive-submit" disabled={sending}>{sending ? "Sending..." : "Send enquiry"}</button>
