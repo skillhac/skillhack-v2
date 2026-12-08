@@ -29,7 +29,7 @@ export default function WitnessSection() {
               <span className="witness-mission-highlight">Cliff Jump</span> Film Idea
             </div>
             <div className="witness-mission-item">
-              <span className="witness-mission-highlight">41,000 ft</span> Wingsuit Flying
+              <span className="witness-mission-highlight">43,000 ft</span> Wingsuit Flying
             </div>
             <div className="witness-mission-item">
               <span className="witness-mission-highlight">Life Story</span> Docufiction

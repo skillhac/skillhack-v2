@@ -167,7 +167,7 @@ export default function AboutTimeline() {
           </p>
           <p>
             Then the jump the whole mission points toward: a wingsuit flight from
-            41,000 ft, the edge of the stratosphere. The path there is engineering, not
+            43,000 ft, the edge of the stratosphere. The path there is engineering, not
             willpower. Wind tunnel research and development, with wingsuit maker Squirrel
             (in conversation, nothing agreed in writing yet). I hope to approach a
             climatic wind tunnel such as Ontario Tech ACE in Canada; there is no
@@ -192,10 +192,10 @@ export default function AboutTimeline() {
       title: "The Fourth Human",
       text: (
         <>
-          <p>And then, space.</p>
+          <p>And then, the edge of space.</p>
           <p>
-            More than 700 people have been to space. Only three have jumped from the
-            edge of it. I intend to become the fourth, and the first with a body
+            More than 700 people have been to space. Only a handful of people have ever
+            jumped from the stratosphere. I intend to be the fourth ever, and the first with a body
             like mine.
           </p>
           <p>

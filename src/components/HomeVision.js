@@ -58,18 +58,18 @@ export default function HomeVision() {
               <h3 className="ladder-title">Convince the World</h3>
             </div>
             <div className="ladder-detail">
-              <p>With these wings, prove that a body like mine can fly a wingsuit from 41,000 ft. Documented, measured, undeniable.</p>
+              <p>With these wings, prove that a body like mine can fly a wingsuit from 43,000 ft. Documented, measured, undeniable.</p>
               <p><strong>When and cost:</strong> 2029, aircraft slot about $15,000 to 23,700. Total with the leg research $48,400 to 75,300. Estimates.</p>
             </div>
           </div>
           <div className={`ladder-card${openCard === 4 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 4 ? null : 4)}>
             <div className="ladder-card-head">
               <span className="ladder-num">4</span>
-              <h3 className="ladder-title">Space</h3>
+              <h3 className="ladder-title">Edge of space</h3>
             </div>
             <div className="ladder-detail">
               <p>Build the team and the science. When a person like me jumps from the edge of space, the data itself becomes research that helps everyone who comes after.</p>
-              <p>More than 700 people have been to space. Only three have jumped from the edge of it. I intend to become the fourth.</p>
+              <p>More than 700 people have been to space. Only a handful of people have ever jumped from the stratosphere. I intend to be the fourth ever.</p>
               <p><strong>When:</strong> groundwork 2030 to 2031. Cost to be confirmed.</p>
             </div>
           </div>

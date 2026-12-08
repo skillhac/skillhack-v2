@@ -57,7 +57,7 @@ export default function HeroSection() {
           I want it to inspire millions of people to rethink their limits.
         </p>
         <p className="hero-subtitle" style={{ marginTop: '0.9rem', letterSpacing: '0.3em', textTransform: 'uppercase', fontSize: '0.95rem', color: 'var(--yellow)', fontWeight: 600 }}>
-          Skydiving. Wingsuit. Space.
+          Skydiving. Wingsuit. Edge of space.
         </p>
 
       </div>
