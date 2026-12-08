@@ -13,7 +13,7 @@ export default function SkydivingRiskPage() {
     <>
       <main className="terms-main">
         <h1 className="terms-title">Skydiving Risk and Medical Notice</h1>
-        <p className="terms-updated">Last updated: December 2026. Draft, pending legal review.</p>
+        <p className="terms-updated">Last updated: December 8, 2026. This plain-language template is not legal advice and has not been reviewed by a lawyer.</p>
 
         <RiskBody />
       </main>
