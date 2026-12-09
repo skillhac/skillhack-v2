@@ -6865,3 +6865,6 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 @media (max-width: 700px) { .nav-cluster { font-size: 0.74rem; padding: 0.4rem 0.6rem; } }
 /* The form keeps clear of the cluster at the bottom of the page. */
 @media (max-width: 700px) { .fmap-enq-wrap { padding-bottom: 210px; } }
+/* Phones: the places list keeps a right-hand gutter the width of the floating cluster,
+   so no row text runs under it. Nothing moves on the left. */
+@media (max-width: 700px) { .skydive-page .fmap-places { padding-right: 116px; } }
