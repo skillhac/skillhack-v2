@@ -57,7 +57,7 @@ export default function SkydiveClient() {
             <section className="skydive-section">
               <div className="container skydive-narrow" style={{ display: "flex", justifyContent: "center" }}>
                 <blockquote className="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DHsyx5ApR7o/" data-instgrm-version="14" style={{ background: "#FFF", border: 0, borderRadius: "3px", margin: "1px", maxWidth: "540px", minWidth: "326px", padding: 0, width: "100%" }}>
-                  <a href="https://www.instagram.com/reel/DHsyx5ApR7o/" target="_blank" rel="noopener noreferrer">Watch this reel on Instagram</a>
+                  <a className="btn-fund reel-btn" href="https://www.instagram.com/reel/DHsyx5ApR7o/" target="_blank" rel="noopener noreferrer">Watch this reel on Instagram</a>
                 </blockquote>
               </div>
             </section>

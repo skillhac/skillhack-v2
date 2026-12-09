@@ -119,11 +119,20 @@ export default function DropzoneMap({ experience = "skydiving" }) {
     layer.current.clearLayers();
     const zs = mode === "tunnel" ? [] : near ? near.z : dz;
     const ts = other || mode === "tandem" ? [] : near ? near.t : TUNNELS;
-    const pin = (x, k) => l.marker([x.la, x.lo], { icon: l.divIcon({ className: "", html: `<span class="fmap-pin fmap-pin-${k}"></span>`, iconSize: [20, 20] }), interactive: false, keyboard: false }).addTo(layer.current);
+    const pin = (x, k) => l.marker([x.la, x.lo], { icon: l.divIcon({ className: "", html: `<span class="fmap-pin fmap-pin-${k}"></span>`, iconSize: other ? [34, 34] : [20, 20] }), interactive: false, keyboard: false }).addTo(layer.current);
     if (other) { places.forEach((d) => pin(d, experience === "scuba" ? "sp" : "ac")); return; }
     if (show !== "tn") zs.forEach((d) => pin(d, "dz"));
     if (show !== "dz") ts.forEach((t) => pin(t, "tn"));
   }, [ready, dz, show, near, mode, other, experience]);
+
+  useEffect(() => {
+    if (!ready || !other || !places.length) return;
+    const l = L.current;
+    const fit = () => { map.current.invalidateSize(); map.current.fitBounds(l.latLngBounds(places.map((d) => [d.la, d.lo])).pad(0.12), { maxZoom: 6, animate: false }); };
+    fit();
+    const t = setTimeout(fit, 400);
+    return () => clearTimeout(t);
+  }, [ready, other, experience]);
 
   useEffect(() => {
     if (!ready || !me || !near) return;

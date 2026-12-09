@@ -6783,3 +6783,9 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 #navbar .nav-links .nav-pill-item a.nav-act { background: var(--yellow); color: #000 !important; font-size: 0.8rem; line-height: 1; height: 2rem; padding: 0 0.9rem; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; transform: none; }
 #navbar .nav-links .nav-pill-item a.nav-act:hover { background: var(--yellow-dark); }
 @media (min-width: 641px) { .lang-label { width: 36px !important; height: 36px !important; } .lang-globe { width: 18px !important; height: 18px !important; } }
+/* Bigger, outlined markers on the scuba and paragliding maps */
+.fmap-pin-ac, .fmap-pin-sp { font-size: 30px !important; width: 34px !important; height: 34px !important; display: flex !important; align-items: center; justify-content: center; text-shadow: 2px 0 0 #fff, -2px 0 0 #fff, 0 2px 0 #fff, 0 -2px 0 #fff, 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff !important; color: #000 !important; }
+.fmap-pin-ac::before, .fmap-pin-sp::before { line-height: 1; }
+/* Reel slot: the button sits inside the blockquote, so it shows until Instagram's embed replaces it */
+.instagram-media { text-align: center; }
+.instagram-media .reel-btn { display: inline-flex; margin: 1.5rem auto; text-decoration: none; color: #000; }
