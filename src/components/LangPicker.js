@@ -29,6 +29,18 @@ function alignPill() {
   const bar = document.getElementById("navbar");
   const pill = document.querySelector(".lang-pill");
   if (!bar || !pill) return;
+  // On scroll the globe is the top item of the floating cluster on the right edge.
+  const cluster = document.querySelector(".float-cluster.on");
+  if (cluster) {
+    const r = cluster.getBoundingClientRect();
+    pill.style.left = "auto";
+    pill.style.bottom = "auto";
+    pill.style.right = Math.round(window.innerWidth - r.right) + "px";
+    pill.style.top = Math.round(r.top - pill.offsetHeight - 10) + "px";
+    return;
+  }
+  pill.style.left = "";
+  pill.style.bottom = "";
   if (!window.matchMedia("(min-width: 641px)").matches) {
     pill.style.top = "";
     pill.style.right = "";

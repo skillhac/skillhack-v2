@@ -6859,3 +6859,56 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 /* The falling character and the language globe stay clear of the places list:
    the rows and their tick boxes paint above both, so neither ever covers a row or a checkbox. */
 .skydive-page .fmap-places li { position: relative; z-index: 950; background: #fff; }
+
+/* Floating cluster: the four actions pin to the right edge once the page scrolls,
+   top to bottom globe, Fuel my dream, Book Now, home logo. Same on phone and desktop. */
+.float-cluster {
+  position: fixed; right: 10px; top: 50%;
+  transform: translateY(-50%) translateX(160%);
+  display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+  z-index: 1002; opacity: 0; pointer-events: none;
+  transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.28s ease;
+}
+.float-cluster.on { transform: translateY(-50%) translateX(0); opacity: 1; pointer-events: auto; }
+.float-cluster .cluster-btn { font-size: 0.8rem; padding: 0.5rem 0.9rem; }
+.float-cluster .cluster-home {
+  width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 2px solid #000;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.float-cluster .cluster-home img { width: 32px; height: 32px; object-fit: contain; }
+@media (max-width: 700px) {
+  .float-cluster { right: 8px; gap: 8px; }
+  .float-cluster .cluster-btn { font-size: 0.74rem; padding: 0.42rem 0.62rem; }
+  .float-cluster .cluster-home { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .float-cluster { transition: none; } }
+/* The bar keeps its links; its two action pills hand over to the cluster on scroll. */
+.nav-pill-item { transition: opacity 0.26s ease, transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1); }
+#navbar.scrolled .nav-pill-item { opacity: 0; transform: translateX(28px); pointer-events: none; }
+
+/* Phones: the places list keeps a right-hand gutter the width of the cluster, so no row
+   text runs under it. Nothing moves on the left. */
+@media (max-width: 700px) {
+  .skydive-page .fmap-places { padding-right: calc(var(--cluster-w, 0px) + 12px); }
+  .skydive-page .fmap-enq-wrap { padding-bottom: calc(var(--cluster-h, 0px) + 40px); }
+}
+
+/* The falling character never covers text: headings and paragraphs paint above it,
+   on the same background as their own section. */
+.skydive-page .fmap { --sec-bg: #fff; }
+.skydive-page .skydive-section { --sec-bg: #fff; }
+.skydive-page .skydive-section-alt { --sec-bg: #f6f6f6; }
+.skydive-page .fmap h2, .skydive-page .fmap .fmap-sub, .skydive-page .fmap .fmap-note,
+.skydive-page .fmap .fmap-small, .skydive-page .fmap .fmap-key, .skydive-page .fmap .fmap-modes,
+.skydive-page .fmap .fmap-form, .skydive-page .skydive-section .skydive-heading,
+.skydive-page .skydive-section .skydive-text {
+  position: relative; z-index: 950; background: var(--sec-bg, #fff);
+}
+
+/* Phones: the place search controls stack one above the other, so nothing runs off the screen. */
+@media (max-width: 640px) {
+  .skydive-page .fmap-form { flex-direction: column; align-items: stretch; gap: 0.6rem; }
+  .skydive-page .fmap-form input, .skydive-page .fmap-form select, .skydive-page .fmap-form button {
+    width: 100%; max-width: 100%; box-sizing: border-box;
+  }
+}
