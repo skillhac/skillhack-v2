@@ -11,6 +11,16 @@ export default function SkydiveClient() {
     if (typeof window !== "undefined" && window.location.hash === "#paragliding") setTab("paragliding");
     if (typeof window !== "undefined" && window.location.hash === "#scuba") setTab("scuba");
   }, []);
+  useEffect(() => {
+    if (tab !== "scuba") return;
+    const run = () => { if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process(); };
+    if (window.instgrm) { run(); return; }
+    const sc = document.createElement("script");
+    sc.src = "https://www.instagram.com/embed.js";
+    sc.async = true;
+    sc.onload = run;
+    document.body.appendChild(sc);
+  }, [tab]);
   const pick = (t) => {
     setTab(t);
     if (typeof window !== "undefined") window.history.replaceState(null, "", t === "skydiving" ? window.location.pathname : "#" + t);
@@ -42,6 +52,13 @@ export default function SkydiveClient() {
                   teach or certify anyone.
                 </p>
                 <a href="/speaking" className="btn-fund skydive-book-cta">Ask me about diving</a>
+              </div>
+            </section>
+            <section className="skydive-section">
+              <div className="container skydive-narrow" style={{ display: "flex", justifyContent: "center" }}>
+                <blockquote className="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DHsyx5ApR7o/" data-instgrm-version="14" style={{ background: "#FFF", border: 0, borderRadius: "3px", margin: "1px", maxWidth: "540px", minWidth: "326px", padding: 0, width: "100%" }}>
+                  <a href="https://www.instagram.com/reel/DHsyx5ApR7o/" target="_blank" rel="noopener noreferrer">Watch this reel on Instagram</a>
+                </blockquote>
               </div>
             </section>
             <DropzoneMap experience="scuba" />

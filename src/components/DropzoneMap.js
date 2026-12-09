@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 import { DROPZONES, TUNNELS } from "@/data/dropzones";
+import { EXPERIENCES } from "@/data/experiences";
 import EnquiryForm from "@/components/EnquiryForm";
 
 const km = (a, b, c, d) => {
@@ -37,6 +38,7 @@ export default function DropzoneMap({ experience = "skydiving" }) {
   const [pickCountry, setPickCountry] = useState("");
   const [vplace, setVplace] = useState("");
 
+  const places = other ? (EXPERIENCES[experience] || []) : [];
   const dz = useMemo(() => other ? [] : DROPZONES.filter((d) => (mode === "tandem" ? d.tw : mode === "learn" ? d.lr : true)), [mode, other]);
   const near = useMemo(() => {
     if (!me) return null;
@@ -118,9 +120,10 @@ export default function DropzoneMap({ experience = "skydiving" }) {
     const zs = mode === "tunnel" ? [] : near ? near.z : dz;
     const ts = other || mode === "tandem" ? [] : near ? near.t : TUNNELS;
     const pin = (x, k) => l.marker([x.la, x.lo], { icon: l.divIcon({ className: "", html: `<span class="fmap-pin fmap-pin-${k}"></span>`, iconSize: [20, 20] }), interactive: false, keyboard: false }).addTo(layer.current);
+    if (other) { places.forEach((d) => pin(d, experience === "scuba" ? "sp" : "ac")); return; }
     if (show !== "tn") zs.forEach((d) => pin(d, "dz"));
     if (show !== "dz") ts.forEach((t) => pin(t, "tn"));
-  }, [ready, dz, show, near, mode]);
+  }, [ready, dz, show, near, mode, other, experience]);
 
   useEffect(() => {
     if (!ready || !me || !near) return;
@@ -170,9 +173,9 @@ export default function DropzoneMap({ experience = "skydiving" }) {
     );
   };
   return (
-    <section className="fmap" id="map" aria-label="Find a wind tunnel and a dropzone">
+    <section className={`fmap${other ? " fmap-other" : ""}`} id="map" aria-label="Find a wind tunnel and a dropzone">
       <div className="container fmap-wrap">
-        <h2 className="fmap-title">Find your wind tunnel and dropzone</h2>
+        <h2 className="fmap-title">{other ? (experience === "scuba" ? "Where you can scuba dive" : "Where you can paraglide") : "Find your wind tunnel and dropzone"}</h2>
         <p className="fmap-sub">Pick what you want, then type where you are. The pins show where they are. Zoom with the + and - buttons. On a phone you can also pinch with two fingers. On a laptop, scroll with the mouse wheel over the map to zoom.</p>
         <div className="fmap-modes" id="pick-mode" role="group" aria-label="What do you want to do?">
           <button type="button" className={mode === "learn" ? "on" : ""} aria-pressed={mode === "learn"} onClick={() => { setMode("learn"); setShow("both"); }}>Learn to skydive</button>
@@ -207,7 +210,16 @@ export default function DropzoneMap({ experience = "skydiving" }) {
           <span className="fmap-keyhint">{show === "both" ? "Tap one to show only that kind. Tap it again to show both." : "Tap it again to show both."}</span>
         </div>
 
-        <EnquiryForm mode={mode} country={pickCountry} setCountry={setPickCountry} cards={cards} where={where} selected={selected} setSelected={setSelected} vplace={vplace} />
+        {other && (
+          <div className="skydive-narrow" style={{ margin: "1.5rem auto" }}>
+            <p className="fmap-note">These are places where {experience === "scuba" ? "scuba diving" : "paragliding"} is available. They are listed for information only. None of them is a partner, sponsor or affiliated centre, and none has agreed to anything with me. Pins are placed by town, so they are approximate. Check current details with each place.</p>
+            <ul className="fmap-places">
+              {places.map((d) => <li key={d.n + d.t}><a href={d.u} target="_blank" rel="noopener noreferrer">{d.n}</a>, {d.t}, {d.c}</li>)}
+            </ul>
+            <p><a className="btn-fund" href="/speaking">Send me an enquiry</a></p>
+          </div>
+        )}
+        {!other && <EnquiryForm mode={mode} country={pickCountry} setCountry={setPickCountry} cards={cards} where={where} selected={selected} setSelected={setSelected} vplace={vplace} />}
         <p className="fmap-note">
           {DROPZONES.length} dropzones and {TUNNELS.length} wind tunnels so far, most in the USA and Europe, more being added. Pins are placed by town, so they are approximate. Prices are in dollars, taken from our own research in November 2026 and not rechecked on each dropzone&apos;s site, except where marked. Other currencies are converted at the November 2026 rate. Please confirm every price and date with the dropzone. Learn to skydive shows only dropzones whose own site mentions student training (such as AFF or static line). Tandem shows only where the dropzone&apos;s site mentions it. Some dropzones were found through OpenStreetMap and confirmed on their own websites. Map data from OpenStreetMap contributors.
         </p>
