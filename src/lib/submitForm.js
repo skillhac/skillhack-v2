@@ -2,9 +2,12 @@
 // Resolves { ok: true } on success, { ok: false } on any failure (network, timeout, server error).
 export const CONTACT_EMAIL = "skillhac@gmail.com";
 // One inbox, three labelled streams: the tab decides the recipient.
+// Temporary: only the scuba address is activated with the form service, so every
+// tab sends there until the other two keys are in place. A lost enquiry matters
+// more than tidy sorting. Restore the per-tab addresses when the keys arrive.
 export const RECIPIENTS = {
-  skydiving: "skillhac+skydive@gmail.com",
-  paragliding: "skillhac+paraglide@gmail.com",
+  skydiving: "skillhac+scuba@gmail.com",
+  paragliding: "skillhac+scuba@gmail.com",
   scuba: "skillhac+scuba@gmail.com",
 };
 export const WHATSAPP_GROUP = "https://chat.whatsapp.com/CTjCYaXfQIv1XkwgEBMyt2";

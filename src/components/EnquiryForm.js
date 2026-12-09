@@ -155,7 +155,7 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, m
           <p>Thank you. Your enquiry{(chosen.length ? chosen.map((v) => v.n) : sentNames).length ? ` about ${joinNames(chosen.length ? chosen.map((v) => v.n) : sentNames)}` : ""} has reached us. We will get back to you.</p>
         </div>
       ) : (
-        <form className="skydive-form" action="https://formsubmit.co/skillhac+skydive@gmail.com" method="POST" onSubmit={onSubmit}>
+        <form className="skydive-form" action="https://formsubmit.co/skillhac+scuba@gmail.com" method="POST" onSubmit={onSubmit}>
           <input type="hidden" name="_subject" value="Skydiving enquiry" />
           <input type="hidden" name="_next" value="https://skillhac.com/skydive/?booked=1" />
           <input type="text" name="_honey" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
