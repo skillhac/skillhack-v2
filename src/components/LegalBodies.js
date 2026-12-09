@@ -2,7 +2,7 @@ export function TermsBody() {
   return (
     <div className="terms-body">
       <h2>About this website</h2>
-      <p>This is the personal website of Syam Kumar S S, based in Thiruvananthapuram, Kerala, India. It shares information about his story, skydiving, speaking enquiries and mission. The site is informational. Sending a form does not make a booking, create a contract, reserve a place or confirm a price or date.</p>
+      <p>This is the personal website of Syam Kumar S S, based in Thiruvananthapuram, Keralam, India. It shares information about his story, skydiving, speaking enquiries and mission. The site is informational. Sending a form does not make a booking, create a contract, reserve a place or confirm a price or date.</p>
 
       <h2>Information may change</h2>
       <p>Stories, plans, records, venue listings, prices and other details are shared in good faith and may change or be out of date. Check important details with the original source or service provider. A venue listing is not a recommendation, approval, safety assessment or promise that the venue is available or suitable for you.</p>
@@ -29,7 +29,7 @@ export function TermsBody() {
       <p>These terms are governed by the laws of India. This does not take away any non-waivable rights or mandatory protections that apply to you where you live.</p>
 
       <h2>Contact</h2>
-      <p>Questions about this website or these terms: <a href="mailto:skillhac@gmail.com">skillhac@gmail.com</a>.</p>
+      <p>Questions about this website or these terms: <a href="mailto:skillhac@gmail.com">skillhac@gmail.com</a></p>
     </div>
   );
 }
@@ -106,7 +106,7 @@ export function RiskBody() {
       <p>Any future jump, wingsuit flight, event, cost or date described on this site is a personal plan or estimate, not a guarantee that it will happen. Nothing here is an offer of instruction or a confirmed booking.</p>
 
       <h2>Contact</h2>
-      <p>Questions about this notice: <a href="mailto:skillhac@gmail.com">skillhac@gmail.com</a>.</p>
+      <p>Questions about this notice: <a href="mailto:skillhac@gmail.com">skillhac@gmail.com</a></p>
     </div>
   );
 }
