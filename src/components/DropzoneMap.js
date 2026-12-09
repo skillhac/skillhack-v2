@@ -287,9 +287,18 @@ export default function DropzoneMap({ experience = "skydiving" }) {
         )}
         {other && chosen.length > 0 && <ExperienceForm experience={experience} chosen={chosen} />}
         {!other && <EnquiryForm mode={mode} country={pickCountry} setCountry={setPickCountry} cards={cards} where={where} me={me} selected={selected} setSelected={setSelected} vplace={vplace} />}
+        {!other && (
         <p className="fmap-note">
           {DROPZONES.length} dropzones and {TUNNELS.length} wind tunnels so far, most in the USA and Europe, more being added. Pins are placed by town, so they are approximate. Prices are in dollars, taken from our own research in November 2026 and not rechecked on each dropzone&apos;s site, except where marked. Other currencies are converted at the November 2026 rate. Please confirm every price and date with the dropzone. Learn to skydive shows only dropzones whose own site mentions student training (such as AFF or static line). Tandem shows only where the dropzone&apos;s site mentions it. Some dropzones were found through OpenStreetMap and confirmed on their own websites. Map data from OpenStreetMap contributors.
         </p>
+        )}
+        {other && (
+        <p className="fmap-note">
+          {experience === "scuba"
+            ? `${EXPERIENCES.scuba.length} dive centres and dive sites so far, more being added. They are places where scuba diving is available, listed for information only: none is a partner, sponsor or affiliated centre, and none has agreed to anything with me. Pins are placed by town, so they are approximate. Dive courses shows only places whose own site mentions courses, certification or training. Dive trips shows only places that mention trips, fun dives, liveaboards or boat diving. Some places were found through OpenStreetMap and confirmed on their own websites. Please confirm every price and date with the place itself. Map data from OpenStreetMap contributors.`
+            : `${EXPERIENCES.paragliding.length} paragliding schools and flying sites so far, more being added. They are places where paragliding is available, listed for information only: none is a partner, sponsor or affiliated centre, and none has agreed to anything with me. Pins are placed by town, so they are approximate. Learn paragliding shows only places whose own site mentions courses, training or instruction. Tandem shows only places that mention tandem or passenger flights. Some places were found through OpenStreetMap and confirmed on their own websites. Please confirm every price and date with the place itself. Map data from OpenStreetMap contributors.`}
+        </p>
+        )}
         <p className="fmap-note">
           Browse by country:{" "}
           {BROWSE.map(([c, sl], i) => (
