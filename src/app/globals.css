@@ -6770,7 +6770,7 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 .fmap-pin-ac, .fmap-pin-sp { background: none; border: 0; box-shadow: none; width: auto; height: auto; font-size: 20px; line-height: 1; color: #000; text-shadow: 0 0 0 var(--yellow), 1px 1px 0 var(--yellow), -1px -1px 0 var(--yellow), 1px -1px 0 var(--yellow), -1px 1px 0 var(--yellow); font-weight: 800; }
 .fmap-pin-ac::before { content: "A"; }
 .fmap-pin-sp::before { content: "\2660"; }
-.fmap-other .fmap-sub, .fmap-other .fmap-modes, .fmap-other .fmap-form, .fmap-other .fmap-key { display: none; }
+.fmap-other .fmap-sub, .fmap-other .fmap-modes, .fmap-other .fmap-form { display: none; }
 .fmap-places { columns: 2; padding-left: 1.2rem; margin: 1rem 0; }
 @media (max-width: 640px) { .fmap-places { columns: 1; } }
 .nav-links .nav-pill-item { display: flex; align-items: center; }
@@ -6807,3 +6807,4 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 .fmap-key .fmap-key-sym.fmap-pin-ac, .fmap-key .fmap-key-sym.fmap-pin-sp { width: 20px !important; height: 20px !important; margin: 0 0.3rem 0 0.6rem !important; }
 .fmap-key .fmap-key-sym.fmap-pin-ac { border-width: 3px !important; }
 .fmap-key .fmap-key-sym.fmap-pin-sp { background: var(--yellow) !important; }
+.fmap-other .fmap-key { display: flex; justify-content: center; align-items: center; }
