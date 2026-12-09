@@ -41,7 +41,7 @@ export default function DropzoneMap({ experience = "skydiving" }) {
 
   const [omode, setOmode] = useState("");
   useEffect(() => { setOmode(""); }, [experience]);
-  const OMODES = experience === "scuba" ? [["learn", "Learn to scuba dive"], ["try", "Try scuba with an instructor"], ["fun", "Fun dive"]] : [["learn", "Learn to paraglide"], ["tandem", "Tandem paragliding"]];
+  const OMODES = experience === "scuba" ? [["learn", "Dive courses"], ["fun", "Dive trips"]] : [["learn", "Learn paragliding"], ["tandem", "Tandem"]];
   const places = other ? (EXPERIENCES[experience] || []).filter((d) => !omode || (d.k || []).includes(omode)) : [];
   const placesNear = useMemo(() => (other && me ? places.map((x) => ({ ...x, d: km(me[0], me[1], x.la, x.lo) })).sort((a, b) => a.d - b.d) : places), [places, me, other]);
   const dz = useMemo(() => other ? [] : DROPZONES.filter((d) => (mode === "tandem" ? d.tw : mode === "learn" ? d.lr : true)), [mode, other]);
