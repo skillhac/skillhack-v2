@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { submitForm, fallbackLinks } from "@/lib/submitForm";
+import { submitForm, fallbackLinks, ACCESS_KEYS } from "@/lib/submitForm";
 import Footer from "@/components/Footer";
 
 const SUBJECT = "Speaking booking inquiry";
@@ -17,7 +17,7 @@ export default function SpeakingClient() {
     const form = e.currentTarget;
     setSending(true);
     setFailed(null);
-    const { ok } = await submitForm(form, SUBJECT);
+    const { ok } = await submitForm(form, SUBJECT, ACCESS_KEYS.speaking);
     setSending(false);
     if (ok) {
       setBooked(true);
@@ -76,13 +76,12 @@ export default function SpeakingClient() {
             ) : (
               <form
                 className="skydive-form"
-                action="https://formsubmit.co/skillhac@gmail.com"
+                action="https://api.web3forms.com/submit"
                 method="POST"
                 onSubmit={onSubmit}
               >
-                <input type="hidden" name="_subject" value="Speaking booking inquiry" />
-                <input type="hidden" name="_captcha" value="false" />
-                <input type="hidden" name="_next" value="https://skillhac.com/speaking/?booked=1" />
+                <input type="hidden" name="access_key" value={ACCESS_KEYS.speaking} />
+                <input type="hidden" name="subject" value={SUBJECT} />
                 <input type="text" name="_honey" style={{ display: "none" }} />
 
                 <label className="skydive-field">

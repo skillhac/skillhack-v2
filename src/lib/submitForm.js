@@ -12,6 +12,7 @@ export const ACCESS_KEYS = {
   skydiving: SCUBA_KEY,
   paragliding: SCUBA_KEY,
   scuba: SCUBA_KEY,
+  speaking: SCUBA_KEY,
 };
 
 let lastSentAt = 0;
