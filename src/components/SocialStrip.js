@@ -19,7 +19,8 @@ export default function SocialStrip() {
   const drag = useRef({ active: false, moved: false, startX: 0, startY: 0, baseX: 0, baseY: 0 });
   const suppressClick = useRef(false);
 
-  // Counts: stats.json is refreshed periodically; Bluesky is fetched live from its public API.
+  // Counts: stats.json is refreshed at build time for YouTube and by hand for the
+  // rest, each with the date it was read; Bluesky is fetched live from its public API.
   useEffect(() => {
     let alive = true;
     fetch("/stats.json", { cache: "no-cache" })
@@ -33,9 +34,22 @@ export default function SocialStrip() {
     return () => { alive = false; };
   }, []);
 
+  // A count is only shown while its read date is recent. Bluesky is live and
+  // Instagram is the rounded figure Syam keeps himself, so neither is date-checked.
+  const READ_KEY = { youtube: "youtube_read", facebook: "facebook_read", fbcommunity: "fbcommunity_read", linkedin: "linkedin_read" };
+  const FRESH_MS = 7 * 24 * 60 * 60 * 1000;
+  const fresh = (k) => {
+    const rk = READ_KEY[k];
+    if (!rk) return true;
+    const read = Date.parse(stats[rk]);
+    if (!isFinite(read)) return false;
+    return Date.now() - read <= FRESH_MS;
+  };
+
   const count = (k) => {
     const v = stats[k];
     if (v === undefined || v === null || v === "" || v === 0) return null;
+    if (!fresh(k)) return null;
     if (typeof v === "number") {
       return v >= 1e6 ? (v / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : v >= 1e4 ? Math.round(v / 1e3) + "K" : v >= 1e3 ? (v / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : String(v);
     }
