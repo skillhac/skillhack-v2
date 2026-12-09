@@ -39,13 +39,17 @@ export default function DropzoneMap({ experience = "skydiving" }) {
   const [pickCountry, setPickCountry] = useState("");
   const [vplace, setVplace] = useState("");
 
-  const places = other ? (EXPERIENCES[experience] || []) : [];
+  const [omode, setOmode] = useState("");
+  useEffect(() => { setOmode(""); }, [experience]);
+  const OMODES = experience === "scuba" ? [["learn", "Learn to scuba dive"], ["try", "Try scuba with an instructor"], ["fun", "Fun dive"]] : [["learn", "Learn to paraglide"], ["tandem", "Tandem paragliding"]];
+  const places = other ? (EXPERIENCES[experience] || []).filter((d) => !omode || (d.k || []).includes(omode)) : [];
+  const placesNear = useMemo(() => (other && me ? places.map((x) => ({ ...x, d: km(me[0], me[1], x.la, x.lo) })).sort((a, b) => a.d - b.d) : places), [places, me, other]);
   const dz = useMemo(() => other ? [] : DROPZONES.filter((d) => (mode === "tandem" ? d.tw : mode === "learn" ? d.lr : true)), [mode, other]);
   const near = useMemo(() => {
-    if (!me) return null;
+    if (!me || other) return null;
     const f = (a) => a.map((x) => ({ ...x, d: km(me[0], me[1], x.la, x.lo) })).sort((a, b) => a.d - b.d);
     return { t: f(TUNNELS).slice(0, mode === "tunnel" ? 6 : 3), z: f(dz).slice(0, 6) };
-  }, [me, dz, mode]);
+  }, [me, dz, mode, other]);
 
   const cards = useMemo(() => {
     if (!near) return [];
@@ -124,16 +128,18 @@ export default function DropzoneMap({ experience = "skydiving" }) {
     if (other) { places.forEach((d) => pin(d, experience === "scuba" ? "sp" : "ac")); return; }
     if (show !== "tn") zs.forEach((d) => pin(d, "dz"));
     if (show !== "dz") ts.forEach((t) => pin(t, "tn"));
-  }, [ready, dz, show, near, mode, other, experience]);
+  }, [ready, dz, show, near, mode, other, experience, omode]);
 
   useEffect(() => {
     if (!ready || !other || !places.length) return;
     const l = L.current;
-    const fit = () => { map.current.invalidateSize(); map.current.fitBounds(l.latLngBounds(places.map((d) => [d.la, d.lo])).pad(0.12), { maxZoom: 6, animate: false }); };
+    const pts = me ? [me, ...placesNear.slice(0, 3).map((d) => [d.la, d.lo])] : places.map((d) => [d.la, d.lo]);
+    const fit = () => { map.current.invalidateSize(); map.current.fitBounds(l.latLngBounds(pts).pad(me ? 0.3 : 0.12), { maxZoom: me ? 9 : 6, animate: false }); };
     fit();
+    if (me) l.circleMarker(me, { radius: 8, color: "#000", fillColor: "#fff", fillOpacity: 1, weight: 3 }).addTo(layer.current);
     const t = setTimeout(fit, 400);
     return () => clearTimeout(t);
-  }, [ready, other, experience]);
+  }, [ready, other, experience, omode, me]);
 
   useEffect(() => {
     if (!ready || !me || !near) return;
@@ -188,9 +194,10 @@ export default function DropzoneMap({ experience = "skydiving" }) {
         <h2 className="fmap-title">{other ? (experience === "scuba" ? "Where you can scuba dive" : "Where you can paraglide") : "Find your wind tunnel and dropzone"}</h2>
         <p className="fmap-sub">Pick what you want, then type where you are. The pins show where they are. Zoom with the + and - buttons. On a phone you can also pinch with two fingers. On a laptop, scroll with the mouse wheel over the map to zoom.</p>
         <div className="fmap-modes" id="pick-mode" role="group" aria-label="What do you want to do?">
+          {other ? OMODES.map(([k, lab]) => <button key={k} type="button" className={omode === k ? "on" : ""} aria-pressed={omode === k} onClick={() => setOmode(omode === k ? "" : k)}>{lab}</button>) : <>
           <button type="button" className={mode === "learn" ? "on" : ""} aria-pressed={mode === "learn"} onClick={() => { setMode("learn"); setShow("both"); }}>Learn to skydive</button>
           <button type="button" className={mode === "tandem" ? "on" : ""} aria-pressed={mode === "tandem"} onClick={() => { setMode("tandem"); setShow("both"); }}>Tandem</button>
-          <button type="button" className={mode === "tunnel" ? "on" : ""} aria-pressed={mode === "tunnel"} onClick={() => { setMode("tunnel"); setShow("both"); }}>Wind tunnel</button>
+          <button type="button" className={mode === "tunnel" ? "on" : ""} aria-pressed={mode === "tunnel"} onClick={() => { setMode("tunnel"); setShow("both"); }}>Wind tunnel</button></>}
         </div>
         <form className="fmap-form" onSubmit={search}>
           <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Your city and country" aria-label="Your city and country" />
@@ -236,7 +243,8 @@ export default function DropzoneMap({ experience = "skydiving" }) {
           <div className="skydive-narrow" style={{ margin: "1.5rem auto" }}>
             <p className="fmap-note">These are places where {experience === "scuba" ? "scuba diving" : "paragliding"} is available. They are listed for information only. None of them is a partner, sponsor or affiliated centre, and none has agreed to anything with me. Pins are placed by town, so they are approximate. Check current details with each place.</p>
             <ul className="fmap-places">
-              {places.map((d) => <li key={d.n + d.t}><a href={d.u} target="_blank" rel="noopener noreferrer">{d.n}</a>, {d.t}, {d.c}</li>)}
+              {placesNear.map((d) => <li key={d.n + d.t}><a href={d.u} target="_blank" rel="noopener noreferrer">{d.n}</a>, {d.t}, {d.c}{d.d != null ? `, about ${Math.round(d.d)} km away` : ""}</li>)}
+              {places.length === 0 && <li>No places match this choice yet.</li>}
             </ul>
             </div>
         )}
