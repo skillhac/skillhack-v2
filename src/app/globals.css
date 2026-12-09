@@ -6794,3 +6794,7 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 .fmap-keyitem { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.7rem; font-weight: 700; }
 .fmap-keydim { opacity: 0.5; }
 .fmap-key .fmap-key-sym { position: static; display: inline-flex !important; width: 22px !important; height: 22px !important; font-size: 20px !important; }
+/* Nav pair: tight gap, glow on Fuel my dream only */
+.nav-links .nav-pill-item + .nav-pill-item { margin-left: 0.45rem; }
+#navbar .nav-links .nav-pill-item a.nav-act[href*="buymeacoffee"] { box-shadow: 0 0 12px 3px rgba(255, 211, 19, 0.65); }
+#navbar .nav-links .nav-pill-item a.nav-act[href*="buymeacoffee"]:hover { box-shadow: 0 0 18px 5px rgba(255, 211, 19, 0.8); }
