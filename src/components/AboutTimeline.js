@@ -143,9 +143,11 @@ export default function AboutTimeline() {
             follow the journey on Instagram.
           </p>
           <p>
-            In my workshop, the mission becomes hardware. My own team is building a
-            wingsuit prosthetic leg, engineered for flight rather than walking, and it
-            completes in January 2027. A motocross impact leg is in development beside it.
+            In my workshop, the mission becomes hardware. The wingsuit leg is the part nobody sees.
+            Three years of research and development, done on my own, sitting with a CNC
+            machinist from my own town who machines it with me. It is engineered for flight
+            rather than walking, it is at prototype level now, and it is ready in January 2027.
+            A motocross impact leg is in development beside it.
           </p>
           <p>
             Why I do it: for everyone living with a chronic illness, and especially
@@ -166,13 +168,11 @@ export default function AboutTimeline() {
             World Championships near Munich, entry through the Aero Club of India, carrying the mission onto the sport&apos;s biggest stage.
           </p>
           <p>
-            Then the jump the whole mission points toward: a wingsuit flight from
-            43,000 ft, the edge of the stratosphere. The path there is engineering, not
-            willpower. Wind tunnel research and development, with wingsuit maker Squirrel
-            (in conversation, nothing agreed in writing yet). I hope to approach a
-            climatic wind tunnel such as Ontario Tech ACE in Canada; there is no
-            agreement yet. A thermal life support suit and redundant oxygen. Progressive jump
-            validation, every test done in public.
+            After Munich, the plan is the C licence and then the wingsuit. The target is a
+            wingsuit flight from 43,000 ft, with Squirrel, the wingsuit maker I am in
+            conversation with, and ACE in Canada. There is no agreement yet. The path there
+            is engineering, not willpower. A thermal life support suit and redundant oxygen.
+            Progressive jump validation, every test done in public.
           </p>
           <p>
             Along the way, a cinematic cliff jump in Norway on the motocross impact leg
