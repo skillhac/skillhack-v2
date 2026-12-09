@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { submitForm, fallbackLinks } from "@/lib/submitForm";
+import { submitForm, fallbackLinks, RECIPIENTS } from "@/lib/submitForm";
+import { joinNames } from "@/lib/rowtext";
 import { DROPZONES, TUNNELS } from "@/data/dropzones";
 import { rate, openm, line } from "@/lib/rowtext";
 
@@ -42,9 +43,12 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, m
   const [more, setMore] = useState(false);
   const [full, setFull] = useState(false);
 
+  const [sentNames, setSentNames] = useState([]);
   useEffect(() => {
     setRef(makeRef());
-    setBooked(new URLSearchParams(window.location.search).get("booked") === "1");
+    const back = new URLSearchParams(window.location.search).get("booked") === "1";
+    setBooked(back);
+    if (back) { try { const s = sessionStorage.getItem("sk-enq-names"); if (s) setSentNames(s.split("|").filter(Boolean)); } catch {} }
   }, []);
 
   const chosen = selected.map((id) => BY_ID[id]).filter(Boolean);
@@ -65,7 +69,8 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, m
     if (typeof navigator !== "undefined" && !navigator.onLine) { setFailed(fallbackLinks(`${SUBJECT} ${code}`, form)); return; }
     setSending(true);
     setFailed(null);
-    const { ok } = await submitForm(form, `${SUBJECT} ${code}${chosen.length ? ` - ${chosen.length <= 3 ? names : chosen.length + " places"}` : ""}`);
+    try { sessionStorage.setItem("sk-enq-names", chosen.map((v) => v.n).join("|")); } catch {}
+    const { ok } = await submitForm(form, `${SUBJECT} ${code}${chosen.length ? ` - ${chosen.length <= 3 ? names : chosen.length + " places"}` : ""}`, RECIPIENTS.skydiving);
     setSending(false);
     if (ok) {
       setSentRef(code);
@@ -147,11 +152,10 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, m
 
       {booked ? (
         <div className="skydive-thanks">
-          <p>Thank you. Your enquiry is on its way to me. I will get back to you soon.</p>
-          {sentRef && <p>Your reference is <strong>{sentRef}</strong>. Quote it if you write to us or to the venue.</p>}
+          <p>Thank you. Your enquiry about {joinNames(chosen.length ? chosen.map((v) => v.n) : sentNames)} has reached us. We will get back to you.</p>
         </div>
       ) : (
-        <form className="skydive-form" action="https://formsubmit.co/skillhac@gmail.com" method="POST" onSubmit={onSubmit}>
+        <form className="skydive-form" action="https://formsubmit.co/skillhac+skydive@gmail.com" method="POST" onSubmit={onSubmit}>
           <input type="hidden" name="_subject" value="Skydiving enquiry" />
           <input type="hidden" name="_next" value="https://skillhac.com/skydive/?booked=1" />
           <input type="text" name="_honey" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />

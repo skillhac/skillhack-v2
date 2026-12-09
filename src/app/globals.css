@@ -6797,6 +6797,15 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 /* Nav pair: tight gap, glow on Fuel my dream only */
 .nav-links .nav-pill-item + .nav-pill-item { margin-left: 0.45rem; }
 #navbar .nav-links .nav-pill-item a.nav-act[href*="buymeacoffee"] { box-shadow: 0 0 12px 3px rgba(255, 211, 19, 0.65); }
+/* The same glow, breathing: about 2.8 s a cycle, never reaching zero. Steady for reduced motion. */
+@keyframes fund-breathe {
+  0%, 100% { box-shadow: 0 0 12px 3px rgba(255, 211, 19, 0.45); }
+  50% { box-shadow: 0 0 19px 6px rgba(255, 211, 19, 0.82); }
+}
+#navbar .nav-links .nav-pill-item a.nav-act[href*="buymeacoffee"] { animation: fund-breathe 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  #navbar .nav-links .nav-pill-item a.nav-act[href*="buymeacoffee"] { animation: none; box-shadow: 0 0 12px 3px rgba(255, 211, 19, 0.65); }
+}
 #navbar .nav-links .nav-pill-item a.nav-act[href*="buymeacoffee"]:hover { box-shadow: 0 0 18px 5px rgba(255, 211, 19, 0.8); }
 /* Scuba = triangle, paragliding = square: plain shapes in the same family as the circle and diamond */
 .fmap-pin-ac::before, .fmap-pin-sp::before { content: "" !important; }

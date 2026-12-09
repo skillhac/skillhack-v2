@@ -1,11 +1,17 @@
 // Sends a booking form to FormSubmit in the background so the visitor stays on the site.
 // Resolves { ok: true } on success, { ok: false } on any failure (network, timeout, server error).
 export const CONTACT_EMAIL = "skillhac@gmail.com";
+// One inbox, three labelled streams: the tab decides the recipient.
+export const RECIPIENTS = {
+  skydiving: "skillhac+skydive@gmail.com",
+  paragliding: "skillhac+paraglide@gmail.com",
+  scuba: "skillhac+scuba@gmail.com",
+};
 export const WHATSAPP_GROUP = "https://chat.whatsapp.com/CTjCYaXfQIv1XkwgEBMyt2";
 
 let lastSentAt = 0;
 const loadedAt = typeof Date !== "undefined" ? Date.now() : 0;
-export async function submitForm(formEl, subject) {
+export async function submitForm(formEl, subject, to = CONTACT_EMAIL) {
   const data = {};
   new FormData(formEl).forEach((v, k) => { data[k] = typeof v === "string" ? v.slice(0, 2000) : ""; });
   data._subject = subject;
@@ -17,7 +23,7 @@ export async function submitForm(formEl, subject) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 120000);
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+    const res = await fetch(`https://formsubmit.co/ajax/${to}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(data),

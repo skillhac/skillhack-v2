@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { submitForm, fallbackLinks, WHATSAPP_GROUP } from "@/lib/submitForm";
+import { submitForm, fallbackLinks, WHATSAPP_GROUP, RECIPIENTS } from "@/lib/submitForm";
+import { joinNames } from "@/lib/rowtext";
 
 const LABEL = { scuba: "Scuba diving", paragliding: "Paragliding", skydiving: "Skydiving" };
 const rate = (d) => (d.r != null ? `${Number(d.r).toFixed(1)}${d.rc ? ` (${d.rc})` : ""}` : "");
@@ -22,12 +23,12 @@ export default function ExperienceForm({ experience, chosen = [] }) {
     if (typeof navigator !== "undefined" && !navigator.onLine) { setFailed(fallbackLinks(subject, form)); return; }
     setSending(true);
     setFailed(null);
-    const { ok } = await submitForm(form, subject);
+    const { ok } = await submitForm(form, subject, RECIPIENTS[experience] || undefined);
     setSending(false);
     if (ok) setSent(true); else setFailed(fallbackLinks(subject, form));
   };
 
-  if (sent) return <div className="fmap-enq-wrap" id="book"><div className="skydive-thanks"><p>Thank you. Your enquiry is on its way to me. I will get back to you soon.</p></div></div>;
+  if (sent) return <div className="fmap-enq-wrap" id="book"><div className="skydive-thanks"><p>Thank you. Your enquiry about {joinNames(chosen.map((c) => c.n))} has reached us. We will get back to you.</p></div></div>;
 
   return (
     <div className="fmap-enq-wrap" id="book">
