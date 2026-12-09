@@ -1,7 +1,7 @@
 import PartnerRail from "@/components/PartnerRail";
 // Volunteer WhatsApp group invite link (Syam, Dec 5 2026). Do not replace with a personal number.
 // Fallback only, not in use: a direct wa.me chat link built from a phone number. Do not use unless Syam says so.
-const VOLUNTEER_GROUP_INVITE_LINK = "https://chat.whatsapp.com/CTjCYaXfQIv1XkwgEBMyt2";
+const VOLUNTEER_GROUP_INVITE_LINK = "https://chat.whatsapp.com/De2JPdXEj9aJ28CmUFjcyV?s=cl&p=a&iam=2";
 
 export default function RailPreviewSection() {
   const volunteerHref = VOLUNTEER_GROUP_INVITE_LINK || null;
