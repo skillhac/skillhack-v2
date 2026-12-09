@@ -1,7 +1,7 @@
 // Sends a booking form to FormSubmit in the background so the visitor stays on the site.
 // Resolves { ok: true } on success, { ok: false } on any failure (network, timeout, server error).
 export const CONTACT_EMAIL = "skillhac@gmail.com";
-export const WHATSAPP_GROUP = "https://chat.whatsapp.com/CTjCYaXfQIv1XkwgEBMyt2";
+export const WHATSAPP_GROUP = "https://chat.whatsapp.com/De2JPdXEj9aJ28CmUFjcyV?s=cl&p=a&iam=2";
 
 let lastSentAt = 0;
 const loadedAt = typeof Date !== "undefined" ? Date.now() : 0;
