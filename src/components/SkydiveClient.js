@@ -6,9 +6,19 @@ import DropzoneMap from "@/components/DropzoneMap";
 
 export default function SkydiveClient() {
   const [tab, setTab] = useState("skydiving");
+  // The hash decides the tab on load and again whenever it changes, so switching
+  // tabs by hand (or following a link to #paragliding or #scuba) shows that tab's
+  // own copy straight away instead of the previous tab's.
   useEffect(() => {
-    if (typeof window !== "undefined" && window.location.hash === "#paragliding") setTab("paragliding");
-    if (typeof window !== "undefined" && window.location.hash === "#scuba") setTab("scuba");
+    const fromHash = () => {
+      const h = window.location.hash;
+      if (h === "#paragliding") setTab("paragliding");
+      else if (h === "#scuba") setTab("scuba");
+      else if (h === "" || h === "#skydiving") setTab("skydiving");
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
   }, []);
   useEffect(() => {
     if (tab !== "scuba") return;

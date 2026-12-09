@@ -242,19 +242,18 @@ export default function DropzoneMap({ experience = "skydiving" }) {
         </svg>
         <div className="fmap-mapbox"><div className="fmap-map" ref={el}></div>{hint && <div className="fmap-hint">Use two fingers to move and zoom the map</div>}</div>
         <div className="fmap-key" role="group" aria-label="Map symbols">
+          {/* Only the symbols that can appear on this tab: dropzones and wind tunnels on
+              skydiving, the scuba symbol on scuba, the paragliding symbol on paragliding. */}
           {other ? (
-            <>
-              <span className="fmap-keyitem fmap-keydim"><span className="fmap-pin fmap-pin-dz"></span> Dropzone</span>
-              <span className="fmap-keyitem fmap-keydim"><span className="fmap-pin fmap-pin-tn"></span> Wind tunnel</span>
-              <span className={"fmap-keyitem" + (experience === "scuba" ? "" : " fmap-keydim")}><span className="fmap-pin fmap-pin-sp fmap-key-sym"></span> Scuba diving</span>
-              <span className={"fmap-keyitem" + (experience === "paragliding" ? "" : " fmap-keydim")}><span className="fmap-pin fmap-pin-ac fmap-key-sym"></span> Paragliding</span>
-            </>
+            experience === "scuba" ? (
+              <span className="fmap-keyitem"><span className="fmap-pin fmap-pin-sp fmap-key-sym"></span> Scuba diving</span>
+            ) : (
+              <span className="fmap-keyitem"><span className="fmap-pin fmap-pin-ac fmap-key-sym"></span> Paragliding</span>
+            )
           ) : (
             <>
               <button type="button" disabled={mode === "tunnel"} className={show === "dz" ? "on" : ""} aria-pressed={show === "dz"} onClick={() => setShow(show === "dz" ? "both" : "dz")}><span className="fmap-pin fmap-pin-dz"></span> Dropzone</button>
               <button type="button" disabled={mode === "tandem"} className={show === "tn" ? "on" : ""} aria-pressed={show === "tn"} onClick={() => setShow(show === "tn" ? "both" : "tn")}><span className="fmap-pin fmap-pin-tn"></span> Wind tunnel</button>
-              <span className="fmap-keyitem fmap-keydim"><span className="fmap-pin fmap-pin-sp fmap-key-sym"></span> Scuba diving</span>
-              <span className="fmap-keyitem fmap-keydim"><span className="fmap-pin fmap-pin-ac fmap-key-sym"></span> Paragliding</span>
               <span className="fmap-keyhint">{show === "both" ? "Tap one to show only that kind. Tap it again to show both." : "Tap it again to show both."}</span>
             </>
           )}
