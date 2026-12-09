@@ -21,7 +21,9 @@ function protect() {
   document.querySelectorAll(NO_TRANSLATE).forEach((el) => { if (!el.hasAttribute("translate")) el.setAttribute("translate", "no"); });
 }
 
-// Desktop only: sit the pill on the navbar's centre line and flush with its right edge.
+// Desktop only: sit the pill inside the navbar, at its right end and on the bar's centre line.
+// The inset matches the bar's own inner padding (1.2rem + 1px border) plus a little breathing room,
+// and the pill never crowds the last nav link on narrow desktop widths.
 // The phone layout stays exactly as globals.css defines it.
 function alignPill() {
   const bar = document.getElementById("navbar");
@@ -32,9 +34,19 @@ function alignPill() {
     pill.style.right = "";
     return;
   }
-  const r = bar.getBoundingClientRect();
+  const linksBar = bar.querySelector(".nav-inner");
+  // Centre on whichever row of the toolbar is showing: links bar at rest, action row once scrolled.
+  const row = (bar.classList.contains("scrolled") ? bar.querySelector(".nav-inner-2") : linksBar) || bar;
+  const r = row.getBoundingClientRect();
   pill.style.top = Math.round(r.top + r.height / 2 - pill.offsetHeight / 2) + "px";
-  pill.style.right = Math.round(Math.max(20, (window.innerWidth - r.width) / 2)) + "px";
+  // Right end of the toolbar: inset by the bar's inner padding (1.2rem + 1px border) plus 4px.
+  const barRect = (linksBar || bar).getBoundingClientRect();
+  const cs = getComputedStyle(linksBar || bar);
+  const inner = Math.round(parseFloat(cs.paddingRight) + parseFloat(cs.borderRightWidth) + 4);
+  const last = bar.querySelector(".nav-links li:last-child");
+  const room = last ? barRect.right - last.getBoundingClientRect().right - 8 - pill.offsetWidth : Infinity;
+  const inset = Math.min(inner, Math.max(8, room));
+  pill.style.right = Math.round(Math.max(0, document.documentElement.clientWidth - barRect.right + inset)) + "px";
 }
 
 export default function LangPicker() {
