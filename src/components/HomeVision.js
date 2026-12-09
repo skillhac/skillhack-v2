@@ -19,14 +19,14 @@ export default function HomeVision() {
         <br /><br />
         When I was at my lowest, I had no hope.
         <br /><br />
-        My vision is to be that hope now: for everyone living with chronic illness,
+        My vision is to be that hope now for everyone living with chronic illness,
         physical limitation, and the extremes of suffering. I fly so they can see
         what is still possible.
       </p>
 
 
       <div className="mission-intro" style={{ maxWidth: '1100px', margin: '0 auto 3rem', padding: '0 1.5rem', position: 'relative', zIndex: 5 }}>
-        <h2 className="hero-handwritten" style={{ position: 'relative', top: 'auto', left: 'auto', transform: 'none', width: '100%', textAlign: 'center', fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', marginBottom: '2rem' }}>Climb the ladder</h2>
+        <h2 className="hero-handwritten" style={{ position: 'relative', top: 'auto', left: 'auto', transform: 'none', width: '100%', textAlign: 'center', fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', marginBottom: '2rem' }}><span style={{ fontSize: '1.3em', lineHeight: 1 }}>C</span>limb the ladder</h2>
         <div className="ladder-grid">
           <div className={`ladder-card${openCard === 1 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 1 ? null : 1)}>
             <div className="ladder-card-head">
