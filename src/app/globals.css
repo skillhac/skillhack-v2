@@ -6826,3 +6826,16 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 .fmap-rate { display: inline-block; font-style: normal; font-weight: 700; font-size: .78rem; background: var(--yellow); color: #000; border: 1px solid #000; border-radius: 9999px; padding: 0 .45rem; margin-left: .35rem; line-height: 1.5; }
 .fmap-chosen .fmap-rate { margin-left: .4rem; }
 .fmap-pin-sel { transform: scale(1.7); filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 3px var(--yellow)); }
+/* Scuba and paragliding symbols drawn like Dropzone and Wind tunnel: black outline, yellow field, black inner mark */
+.fmap-pin-sp { background: #000 !important; border: 0 !important; box-shadow: none !important; clip-path: polygon(50% 2%, 98% 96%, 2% 96%) !important; }
+.fmap-pin-sp::before { content: "" !important; position: absolute !important; left: 0; top: 0; width: 100% !important; height: 100% !important; background: var(--yellow) !important; clip-path: polygon(50% 17%, 89% 88%, 11% 88%) !important; }
+.fmap-pin-sp::after { content: "" !important; position: absolute !important; left: 0; top: 0; width: 100% !important; height: 100% !important; background: #000 !important; clip-path: polygon(50% 37%, 78% 79%, 22% 79%) !important; }
+.fmap-pin-ac { background: #000 !important; border: 4px solid var(--yellow) !important; border-radius: 3px !important; box-shadow: 0 0 0 1.5px #000 !important; }
+.fmap-dense .fmap-pin-ac, .fmap-key .fmap-key-sym.fmap-pin-ac { border-width: 3px !important; }
+.fmap-key .fmap-key-sym.fmap-pin-sp { background: #000 !important; }
+.fmap-key .fmap-key-sym.fmap-pin-sp::before { background: var(--yellow) !important; }
+/* Checkbox rows on the scuba and paragliding lists */
+.fmap-places .fmap-row { display: flex; align-items: flex-start; gap: .55rem; }
+.fmap-places .fmap-row input[type="checkbox"] { width: 22px; height: 22px; margin: .15rem 0 0; flex: 0 0 auto; accent-color: #000; cursor: pointer; }
+.fmap-places .fmap-row input[type="checkbox"]:disabled { opacity: .35; cursor: not-allowed; }
+.fmap-places .fmap-row-text { display: block; }

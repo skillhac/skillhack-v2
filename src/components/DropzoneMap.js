@@ -14,7 +14,9 @@ const km = (a, b, c, d) => {
 };
 const loc = (d) => (d.t.endsWith(d.c) ? d.t : `${d.t}, ${d.c}`);
 const pkey = (d) => `${d.n}|${d.t}`;
-const rate = (d) => (d.r != null ? `${Number(d.r).toFixed(1)}${d.rc ? ` (${d.rc})` : ""}` : "");
+const rate = (d) => (d.r != null ? `${Number(d.r).toFixed(1)}${d.rc ? ` (${d.rc} reviews)` : ""}` : "");
+const away = (d) => (d.d != null ? `about ${Math.round(d.d)} km away` : "");
+const line = (...parts) => parts.filter((x) => x != null && x !== "").join(", ");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const BROWSE = [...new Set([...DROPZONES, ...TUNNELS].map((x) => (x.c === "United States" ? "USA" : x.c)))]
   .filter((c) => c !== "Russia" && c !== "Belarus").sort()
@@ -53,9 +55,14 @@ export default function DropzoneMap({ experience = "skydiving" }) {
     return places.slice().sort((a, b) => (b.r ?? -1) - (a.r ?? -1));
   }, [places, me, other]);
   const chosen = useMemo(() => (other ? places.filter((d) => selKeys.includes(pkey(d))) : []), [places, selKeys, other]);
+  const MAXTICK = 3;
   const toggleRow = (d) => {
     const k = pkey(d);
-    setSelKeys((cur) => (cur.includes(k) ? cur.filter((x) => x !== k) : [...cur, k]));
+    setSelKeys((cur) => {
+      if (cur.includes(k)) return cur.filter((x) => x !== k);
+      if (cur.length >= MAXTICK) return cur;
+      return [...cur, k];
+    });
   };
   const dz = useMemo(() => other ? [] : DROPZONES.filter((d) => (mode === "tandem" ? d.tw : mode === "learn" ? d.lr : true)), [mode, other]);
   const near = useMemo(() => {
@@ -67,8 +74,8 @@ export default function DropzoneMap({ experience = "skydiving" }) {
   const cards = useMemo(() => {
     if (!near) return [];
     const out = [];
-    if (mode !== "tunnel") near.z.forEach((d) => { const i = DROPZONES.findIndex((x) => x.n === d.n); const z = DROPZONES[i] || {}; out.push({ id: `dz:${i}`, kind: "Dropzone", n: d.n, sub: loc(d), r: z.r ?? null, rc: z.rc ?? null }); });
-    if (mode !== "tandem") near.t.forEach((t) => { const i = TUNNELS.findIndex((x) => x.n === t.n); const z = TUNNELS[i] || {}; out.push({ id: `tn:${i}`, kind: "Wind tunnel", n: t.n, sub: t.c, r: z.r ?? null, rc: z.rc ?? null }); });
+    if (mode !== "tunnel") near.z.forEach((d) => { const i = DROPZONES.findIndex((x) => x.n === d.n); const z = DROPZONES[i] || {}; out.push({ id: `dz:${i}`, kind: "Dropzone", n: d.n, sub: line(loc(d), rate(z), away(d)), r: z.r ?? null, rc: z.rc ?? null, d: d.d }); });
+    if (mode !== "tandem") near.t.forEach((t) => { const i = TUNNELS.findIndex((x) => x.n === t.n); const z = TUNNELS[i] || {}; out.push({ id: `tn:${i}`, kind: "Wind tunnel", n: t.n, sub: line(t.c, rate(z), away(t)), r: z.r ?? null, rc: z.rc ?? null, d: t.d }); });
     return out.sort((a, b) => (b.r ?? -1) - (a.r ?? -1));
   }, [near, mode]);
 
@@ -241,15 +248,15 @@ export default function DropzoneMap({ experience = "skydiving" }) {
             <>
               <span className="fmap-keyitem fmap-keydim"><span className="fmap-pin fmap-pin-dz"></span> Dropzone</span>
               <span className="fmap-keyitem fmap-keydim"><span className="fmap-pin fmap-pin-tn"></span> Wind tunnel</span>
-              <span className={"fmap-keyitem" + (experience === "scuba" ? "" : " fmap-keydim")}><span className="fmap-key-chip"><span className="fmap-pin fmap-pin-sp fmap-key-sym"></span></span> Scuba diving</span>
-              <span className={"fmap-keyitem" + (experience === "paragliding" ? "" : " fmap-keydim")}><span className="fmap-key-chip"><span className="fmap-pin fmap-pin-ac fmap-key-sym"></span></span> Paragliding</span>
+              <span className={"fmap-keyitem" + (experience === "scuba" ? "" : " fmap-keydim")}><span className="fmap-pin fmap-pin-sp fmap-key-sym"></span> Scuba diving</span>
+              <span className={"fmap-keyitem" + (experience === "paragliding" ? "" : " fmap-keydim")}><span className="fmap-pin fmap-pin-ac fmap-key-sym"></span> Paragliding</span>
             </>
           ) : (
             <>
               <button type="button" disabled={mode === "tunnel"} className={show === "dz" ? "on" : ""} aria-pressed={show === "dz"} onClick={() => setShow(show === "dz" ? "both" : "dz")}><span className="fmap-pin fmap-pin-dz"></span> Dropzone</button>
               <button type="button" disabled={mode === "tandem"} className={show === "tn" ? "on" : ""} aria-pressed={show === "tn"} onClick={() => setShow(show === "tn" ? "both" : "tn")}><span className="fmap-pin fmap-pin-tn"></span> Wind tunnel</button>
-              <span className="fmap-keyitem fmap-keydim"><span className="fmap-key-chip"><span className="fmap-pin fmap-pin-sp fmap-key-sym"></span></span> Scuba diving</span>
-              <span className="fmap-keyitem fmap-keydim"><span className="fmap-key-chip"><span className="fmap-pin fmap-pin-ac fmap-key-sym"></span></span> Paragliding</span>
+              <span className="fmap-keyitem fmap-keydim"><span className="fmap-pin fmap-pin-sp fmap-key-sym"></span> Scuba diving</span>
+              <span className="fmap-keyitem fmap-keydim"><span className="fmap-pin fmap-pin-ac fmap-key-sym"></span> Paragliding</span>
               <span className="fmap-keyhint">{show === "both" ? "Tap one to show only that kind. Tap it again to show both." : "Tap it again to show both."}</span>
             </>
           )}
@@ -263,22 +270,25 @@ export default function DropzoneMap({ experience = "skydiving" }) {
                 const on = selKeys.includes(pkey(d));
                 return (
                   <li key={pkey(d)} className={on ? "on" : ""}>
-                    <button type="button" className="fmap-row" aria-pressed={on} onClick={() => toggleRow(d)}>
-                      <b>{d.n}</b>
-                      <span>{d.t}{d.t && d.c ? ", " : ""}{d.c}{d.d != null ? `, about ${Math.round(d.d)} km away` : ""}</span>
-                      {d.r != null && <span className="fmap-rate">{rate(d)}</span>}
-                    </button>
+                    <label className="fmap-row">
+                      <input type="checkbox" checked={on} disabled={!on && selKeys.length >= MAXTICK} onChange={() => toggleRow(d)} />
+                      <span className="fmap-row-text">
+                        <b>{d.n}</b>
+                        <span>{line(d.t, d.c, d.r != null ? rate(d) : null, away(d))}</span>
+                      </span>
+                    </label>
                     <a className="fmap-row-site" href={d.u} target="_blank" rel="noopener noreferrer">Their site</a>
                   </li>
                 );
               })}
               {places.length === 0 && <li>No places match this choice yet.</li>}
             </ul>
+            {selKeys.length >= MAXTICK && <p className="fmap-small">Three places ticked, the most one enquiry can carry. Untick one to pick another.</p>}
             {placesNear.length > 30 && <p className="fmap-small">{showAll ? <button type="button" className="fmap-linkbtn" onClick={() => setShowAll(false)}>Show fewer</button> : <>Showing {me ? "the nearest" : "the first"} 30 of {placesNear.length}. <button type="button" className="fmap-linkbtn" onClick={() => setShowAll(true)}>Show all {placesNear.length}</button></>}</p>}
             </div>
         )}
         {other && <ExperienceForm experience={experience} chosen={chosen} />}
-        {!other && <EnquiryForm mode={mode} country={pickCountry} setCountry={setPickCountry} cards={cards} where={where} selected={selected} setSelected={setSelected} vplace={vplace} />}
+        {!other && <EnquiryForm mode={mode} country={pickCountry} setCountry={setPickCountry} cards={cards} where={where} me={me} selected={selected} setSelected={setSelected} vplace={vplace} />}
         <p className="fmap-note">
           {DROPZONES.length} dropzones and {TUNNELS.length} wind tunnels so far, most in the USA and Europe, more being added. Pins are placed by town, so they are approximate. Prices are in dollars, taken from our own research in November 2026 and not rechecked on each dropzone&apos;s site, except where marked. Other currencies are converted at the November 2026 rate. Please confirm every price and date with the dropzone. Learn to skydive shows only dropzones whose own site mentions student training (such as AFF or static line). Tandem shows only where the dropzone&apos;s site mentions it. Some dropzones were found through OpenStreetMap and confirmed on their own websites. Map data from OpenStreetMap contributors.
         </p>
