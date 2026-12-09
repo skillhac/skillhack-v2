@@ -1,0 +1,5 @@
+/* Desktop language selector: align with the navigation bar's vertical centre. */
+@media (min-width: 641px) {
+  .lang-pill { top: 40.875px; right: 18px; }
+  #navbar.scrolled ~ .lang-pill { top: 30.875px; }
+}
