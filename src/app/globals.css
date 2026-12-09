@@ -6859,9 +6859,3 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 /* The falling character and the language globe stay clear of the places list:
    the rows and their tick boxes paint above both, so neither ever covers a row or a checkbox. */
 .skydive-page .fmap-places li { position: relative; z-index: 950; background: #fff; }
-
-/* Floating cluster: the actions that leave the bar sit a little smaller and tighter on a phone. */
-.nav-cluster { font-size: 0.8rem; padding: 0.45rem 0.7rem; }
-@media (max-width: 700px) { .nav-cluster { font-size: 0.74rem; padding: 0.4rem 0.6rem; } }
-/* The form keeps clear of the cluster at the bottom of the page. */
-@media (max-width: 700px) { .fmap-enq-wrap { padding-bottom: 210px; } }
