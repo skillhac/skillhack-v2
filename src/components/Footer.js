@@ -10,7 +10,7 @@ export default function Footer() {
         </div>
         <div className="footer-col">
           <h4 className="footer-col-title">Address</h4>
-          <p>Sandhya Bhavan<br/>Moongode PO, Peyad<br/>Thiruvananthapuram<br/>Kerala 695573</p>
+          <p>Sandhya Bhavan<br/>Moongode PO, Peyad<br/>Thiruvananthapuram<br/>Keralam 695573<br/>India</p>
         </div>
         <div className="footer-col">
           <h4 className="footer-col-title">Social</h4>
