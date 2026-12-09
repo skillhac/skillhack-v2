@@ -6875,7 +6875,7 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
   width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 2px solid #000;
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
-.float-cluster .cluster-home img { width: 32px; height: 32px; object-fit: contain; }
+.float-cluster .cluster-home img { width: 34px; height: 34px; object-fit: contain; }
 @media (max-width: 700px) {
   .float-cluster { right: 8px; gap: 8px; }
   .float-cluster .cluster-btn { font-size: 0.74rem; padding: 0.42rem 0.62rem; }
@@ -6910,5 +6910,6 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
   .skydive-page .fmap-form { flex-direction: column; align-items: stretch; gap: 0.6rem; }
   .skydive-page .fmap-form input, .skydive-page .fmap-form select, .skydive-page .fmap-form button {
     width: 100%; max-width: 100%; box-sizing: border-box;
+    flex: 0 0 auto; height: 3rem;
   }
 }
