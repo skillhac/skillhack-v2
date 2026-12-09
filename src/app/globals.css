@@ -6810,3 +6810,8 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 .fmap-other .fmap-key { display: flex; justify-content: center; align-items: center; }
 .fmap-dense .fmap-pin-ac, .fmap-dense .fmap-pin-sp { width: 20px !important; height: 20px !important; margin: 7px !important; }
 .fmap-dense .fmap-pin-ac { border-width: 3px !important; }
+/* Legend symbols match the map pins exactly: no dimming of the symbols, only of the label */
+.fmap-keydim { opacity: 1 !important; color: #777; }
+.fmap-key .fmap-key-sym.fmap-pin-sp { background: #fff !important; }
+.fmap-key-chip { display: inline-flex; align-items: center; justify-content: center; background: var(--yellow); border-radius: 6px; padding: 2px; margin: 0 0.1rem 0 0.5rem; }
+.fmap-key-chip .fmap-key-sym { margin: 0 !important; }

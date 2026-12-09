@@ -131,16 +131,18 @@ export default function DropzoneMap({ experience = "skydiving" }) {
     if (show !== "dz") ts.forEach((t) => pin(t, "tn"));
   }, [ready, dz, show, near, mode, other, experience, omode]);
 
+  const regionName = (c) => { try { return new Intl.DisplayNames(["en"], { type: "region" }).of(c); } catch { return c; } };
+  const cplaces = other && pickCountry ? places.filter((d) => regionName(d.c).toLowerCase() === pickCountry.toLowerCase()) : [];
   useEffect(() => {
     if (!ready || !other || !places.length) return;
     const l = L.current;
-    const pts = me ? [me, ...placesNear.slice(0, 3).map((d) => [d.la, d.lo])] : places.map((d) => [d.la, d.lo]);
-    const fit = () => { map.current.invalidateSize(); map.current.fitBounds(l.latLngBounds(pts).pad(me ? 0.3 : 0.12), { maxZoom: me ? 9 : 6, animate: false }); };
+    const pts = cplaces.length ? cplaces.map((d) => [d.la, d.lo]) : me ? [me, ...placesNear.slice(0, 3).map((d) => [d.la, d.lo])] : places.map((d) => [d.la, d.lo]);
+    const fit = () => { map.current.invalidateSize(); map.current.fitBounds(l.latLngBounds(pts).pad(me && !cplaces.length ? 0.3 : 0.12), { maxZoom: cplaces.length ? 8 : me ? 9 : 6, animate: false }); };
     fit();
-    if (me) l.circleMarker(me, { radius: 8, color: "#000", fillColor: "#fff", fillOpacity: 1, weight: 3 }).addTo(layer.current);
+    if (me && !cplaces.length) l.circleMarker(me, { radius: 8, color: "#000", fillColor: "#fff", fillOpacity: 1, weight: 3 }).addTo(layer.current);
     const t = setTimeout(fit, 400);
     return () => clearTimeout(t);
-  }, [ready, other, experience, omode, me]);
+  }, [ready, other, experience, omode, me, pickCountry]);
 
   useEffect(() => {
     if (!ready || !me || !near) return;
@@ -202,7 +204,7 @@ export default function DropzoneMap({ experience = "skydiving" }) {
         </div>
         <form className="fmap-form" onSubmit={search}>
           <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Your city and country" aria-label="Your city and country" />
-          <select className="fmap-country" aria-label="Or pick your country" value={pickCountry} onChange={(e) => { const c = e.target.value; setPickCountry(c); if (c) { setPlace(c); search(null, c); } }}>
+          <select className="fmap-country" aria-label="Or pick your country" value={pickCountry} onChange={(e) => { const c = e.target.value; setPickCountry(c); if (c) { setPlace(c); search(null, c); } else if (other) { setMe(null); setWhere(""); setPlace(""); } }}>
             <option value="">Or pick your country (all)</option>
             {ALL_COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
@@ -226,15 +228,15 @@ export default function DropzoneMap({ experience = "skydiving" }) {
             <>
               <span className="fmap-keyitem fmap-keydim"><span className="fmap-pin fmap-pin-dz"></span> Dropzone</span>
               <span className="fmap-keyitem fmap-keydim"><span className="fmap-pin fmap-pin-tn"></span> Wind tunnel</span>
-              <span className={"fmap-keyitem" + (experience === "scuba" ? "" : " fmap-keydim")}><span className="fmap-pin fmap-pin-sp fmap-key-sym"></span> Scuba diving</span>
-              <span className={"fmap-keyitem" + (experience === "paragliding" ? "" : " fmap-keydim")}><span className="fmap-pin fmap-pin-ac fmap-key-sym"></span> Paragliding</span>
+              <span className={"fmap-keyitem" + (experience === "scuba" ? "" : " fmap-keydim")}><span className="fmap-key-chip"><span className="fmap-pin fmap-pin-sp fmap-key-sym"></span></span> Scuba diving</span>
+              <span className={"fmap-keyitem" + (experience === "paragliding" ? "" : " fmap-keydim")}><span className="fmap-key-chip"><span className="fmap-pin fmap-pin-ac fmap-key-sym"></span></span> Paragliding</span>
             </>
           ) : (
             <>
               <button type="button" disabled={mode === "tunnel"} className={show === "dz" ? "on" : ""} aria-pressed={show === "dz"} onClick={() => setShow(show === "dz" ? "both" : "dz")}><span className="fmap-pin fmap-pin-dz"></span> Dropzone</button>
               <button type="button" disabled={mode === "tandem"} className={show === "tn" ? "on" : ""} aria-pressed={show === "tn"} onClick={() => setShow(show === "tn" ? "both" : "tn")}><span className="fmap-pin fmap-pin-tn"></span> Wind tunnel</button>
-              <span className="fmap-keyitem fmap-keydim"><span className="fmap-pin fmap-pin-sp fmap-key-sym"></span> Scuba diving</span>
-              <span className="fmap-keyitem fmap-keydim"><span className="fmap-pin fmap-pin-ac fmap-key-sym"></span> Paragliding</span>
+              <span className="fmap-keyitem fmap-keydim"><span className="fmap-key-chip"><span className="fmap-pin fmap-pin-sp fmap-key-sym"></span></span> Scuba diving</span>
+              <span className="fmap-keyitem fmap-keydim"><span className="fmap-key-chip"><span className="fmap-pin fmap-pin-ac fmap-key-sym"></span></span> Paragliding</span>
               <span className="fmap-keyhint">{show === "both" ? "Tap one to show only that kind. Tap it again to show both." : "Tap it again to show both."}</span>
             </>
           )}
