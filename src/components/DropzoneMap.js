@@ -277,7 +277,6 @@ export default function DropzoneMap({ experience = "skydiving" }) {
                         <span>{line(d.t, d.c, d.r != null ? rate(d) : null, away(d))}</span>
                       </span>
                     </label>
-                    <a className="fmap-row-site" href={d.u} target="_blank" rel="noopener noreferrer">Their site</a>
                   </li>
                 );
               })}

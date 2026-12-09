@@ -6839,3 +6839,7 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 .fmap-places .fmap-row input[type="checkbox"] { width: 22px; height: 22px; margin: .15rem 0 0; flex: 0 0 auto; accent-color: #000; cursor: pointer; }
 .fmap-places .fmap-row input[type="checkbox"]:disabled { opacity: .35; cursor: not-allowed; }
 .fmap-places .fmap-row-text { display: block; }
+.fmap-places li { list-style: none; }
+.fmap-places { padding-left: 0; }
+.fmap-places .fmap-row { align-items: center; }
+.fmap-places .fmap-row-text b { display: block; }
