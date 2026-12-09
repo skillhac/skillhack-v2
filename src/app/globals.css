@@ -6920,3 +6920,25 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
     flex: 0 0 auto; height: 3rem;
   }
 }
+
+/* The bar stays on screen while the cluster is out: the nav is the base, the cluster is the extra.
+   This overrides the older rule that collapsed the links row on scroll. */
+#navbar.scrolled .nav-inner {
+  opacity: 1;
+  max-height: 80px;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+  margin: 0;
+  border-width: 1px;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* The same right-hand gutter at every width, so no control or line of text ever sits under the
+   cluster or the character: section text, the places list and the search controls. */
+.skydive-page .fmap .fmap-title, .skydive-page .fmap .fmap-sub, .skydive-page .fmap .fmap-note,
+.skydive-page .fmap .fmap-small, .skydive-page .fmap .fmap-key, .skydive-page .fmap .fmap-modes,
+.skydive-page .fmap .fmap-places, .skydive-page .fmap .fmap-form, .skydive-page .fmap .fmap-cards-title,
+.skydive-page .fmap .fmap-more, .skydive-page .fmap .fmap-chosen, .skydive-page .fmap .fmap-msg {
+  padding-right: calc(var(--cluster-w, 0px) + 12px);
+}
