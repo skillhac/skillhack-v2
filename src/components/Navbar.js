@@ -11,16 +11,62 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
 
+  // The four actions leave the bar on scroll and pin to the right edge as one
+  // vertical stack, in this order: globe, Fuel my dream, Book Now, home logo.
+  // They slide sideways out of the nav and slide back in when you scroll up.
   useEffect(() => {
-    const handleScroll = () => {
-      if (navbarRef.current) {
-        const scrolled = window.scrollY > 60;
-        navbarRef.current.style.top = scrolled ? "6px" : "16px";
-        navbarRef.current.classList.toggle("scrolled", scrolled);
-      }
+    const GAP = 10;
+    const cluster = (on) => {
+      const nb = navbarRef.current;
+      if (!nb) return;
+      const pills = [...nb.querySelectorAll(".nav-act")];
+      const book = pills.find((p) => /book now/i.test(p.textContent));
+      const fuel = pills.find((p) => /fuel/i.test(p.textContent));
+      const logos = [...nb.querySelectorAll(".nav-links .nav-logo, .nav-logo-mobile")];
+      const logo = logos.find((l) => l.getBoundingClientRect().width > 0);
+      const items = [fuel, book, logo].filter(Boolean);
+      const clear = () => {
+        pills.forEach((p) => { p.style.transition = "none"; p.style.translate = ""; p.classList.remove("nav-cluster"); });
+        void nb.offsetWidth;
+        pills.forEach((p) => { p.style.transition = ""; });
+        window.__skCluster = null;
+      };
+      if (!on) { clear(); window.dispatchEvent(new Event("scroll")); return; }
+      clear();
+      const rects = items.map((el) => el.getBoundingClientRect());
+      if (!rects.length) return;
+      const wide = Math.max(...rects.map((r) => r.width));
+      const right = Math.max(6, Math.round(window.innerWidth - 12 - wide));
+      const total = rects.reduce((a, r) => a + r.height, 0) + GAP * items.length;
+      const top = Math.max(70, Math.round((window.innerHeight - total) / 2));
+      let y = top;
+      items.forEach((el, i) => {
+        const r = rects[i];
+        el.classList.add("nav-cluster");
+        el.style.transition = "translate 0.42s cubic-bezier(0.2, 0.8, 0.2, 1)";
+        el.style.translate = `${Math.round(right - r.left)}px ${Math.round(y - r.top)}px`;
+        y += r.height + GAP;
+      });
+      window.__skCluster = { top, right };
+      window.dispatchEvent(new Event("scroll"));
     };
+    let wasScrolled = null;
+    const handleScroll = () => {
+      if (!navbarRef.current) return;
+      const scrolled = window.scrollY > 60;
+      navbarRef.current.style.top = scrolled ? "6px" : "16px";
+      navbarRef.current.classList.toggle("scrolled", scrolled);
+      if (scrolled !== wasScrolled) { wasScrolled = scrolled; cluster(scrolled); }
+    };
+    const onResize = () => { if (wasScrolled) cluster(true); };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", onResize);
+      cluster(false);
+    };
   }, []);
 
   // Line the three action pills up with the links bar below:
