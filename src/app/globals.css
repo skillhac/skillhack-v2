@@ -6808,3 +6808,5 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 .fmap-key .fmap-key-sym.fmap-pin-ac { border-width: 3px !important; }
 .fmap-key .fmap-key-sym.fmap-pin-sp { background: var(--yellow) !important; }
 .fmap-other .fmap-key { display: flex; justify-content: center; align-items: center; }
+.fmap-dense .fmap-pin-ac, .fmap-dense .fmap-pin-sp { width: 20px !important; height: 20px !important; margin: 7px !important; }
+.fmap-dense .fmap-pin-ac { border-width: 3px !important; }

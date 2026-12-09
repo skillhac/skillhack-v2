@@ -40,6 +40,7 @@ export default function DropzoneMap({ experience = "skydiving" }) {
   const [vplace, setVplace] = useState("");
 
   const [omode, setOmode] = useState("");
+  const [showAll, setShowAll] = useState(false);
   useEffect(() => { setOmode(""); }, [experience]);
   const OMODES = experience === "scuba" ? [["learn", "Dive courses"], ["fun", "Dive trips"]] : [["learn", "Learn paragliding"], ["tandem", "Tandem"]];
   const places = other ? (EXPERIENCES[experience] || []).filter((d) => !omode || (d.k || []).includes(omode)) : [];
@@ -189,7 +190,7 @@ export default function DropzoneMap({ experience = "skydiving" }) {
     );
   };
   return (
-    <section className={`fmap${other ? " fmap-other" : ""}`} id="map" aria-label="Find a wind tunnel and a dropzone">
+    <section className={`fmap${other ? " fmap-other" : ""}${other && places.length > 60 ? " fmap-dense" : ""}`} id="map" aria-label="Find a wind tunnel and a dropzone">
       <div className="container fmap-wrap">
         <h2 className="fmap-title">{other ? (experience === "scuba" ? "Where you can scuba dive" : "Where you can paraglide") : "Find your wind tunnel and dropzone"}</h2>
         <p className="fmap-sub">Pick what you want, then type where you are. The pins show where they are. Zoom with the + and - buttons. On a phone you can also pinch with two fingers. On a laptop, scroll with the mouse wheel over the map to zoom.</p>
@@ -243,9 +244,10 @@ export default function DropzoneMap({ experience = "skydiving" }) {
           <div className="skydive-narrow" style={{ margin: "1.5rem auto" }}>
             <p className="fmap-note">These are places where {experience === "scuba" ? "scuba diving" : "paragliding"} is available. They are listed for information only. None of them is a partner, sponsor or affiliated centre, and none has agreed to anything with me. Pins are placed by town, so they are approximate. Check current details with each place.</p>
             <ul className="fmap-places">
-              {placesNear.map((d) => <li key={d.n + d.t}><a href={d.u} target="_blank" rel="noopener noreferrer">{d.n}</a>, {d.t}, {d.c}{d.d != null ? `, about ${Math.round(d.d)} km away` : ""}</li>)}
+              {placesNear.slice(0, showAll ? placesNear.length : 30).map((d) => <li key={d.n + d.t}><a href={d.u} target="_blank" rel="noopener noreferrer">{d.n}</a>, {d.t}, {d.c}{d.d != null ? `, about ${Math.round(d.d)} km away` : ""}</li>)}
               {places.length === 0 && <li>No places match this choice yet.</li>}
             </ul>
+            {placesNear.length > 30 && <p className="fmap-small">{showAll ? <button type="button" className="fmap-linkbtn" onClick={() => setShowAll(false)}>Show fewer</button> : <>Showing {me ? "the nearest" : "the first"} 30 of {placesNear.length}. <button type="button" className="fmap-linkbtn" onClick={() => setShowAll(true)}>Show all {placesNear.length}</button></>}</p>}
             </div>
         )}
         {other && <ExperienceForm experience={experience} />}
