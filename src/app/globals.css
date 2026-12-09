@@ -6776,3 +6776,4 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 .nav-links .nav-pill-item { display: flex; align-items: center; }
 .nav-links .nav-pill-item a { pointer-events: auto; font-size: 0.8rem; padding: 0.35rem 0.9rem; white-space: nowrap; }
 @media (min-width: 641px) { .nav-inner-2 { display: none !important; } }
+#navbar .nav-links .nav-pill-item a.btn-fund { color: #000 !important; text-shadow: none !important; opacity: 1 !important; }

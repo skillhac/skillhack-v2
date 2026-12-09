@@ -192,7 +192,6 @@ export default function DropzoneMap({ experience = "skydiving" }) {
           <button type="button" className="fmap-loc" onClick={locate}>Use my location</button>
         </form>
         {msg && <p className="fmap-msg" role="status">{msg}</p>}
-        {other && <p className="fmap-msg" role="status">{experience === "scuba" ? "Scuba diving locations are not on this map yet." : "Paragliding locations are not on this map yet."}</p>}
         <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
           <filter id="fmap-duo" colorInterpolationFilters="sRGB">
             <feColorMatrix in="SourceGraphic" type="matrix" values="0.299 0.587 0.114 0 -0.6  0.299 0.587 0.114 0 -0.6  0.299 0.587 0.114 0 -0.6  0 0 0 1 0" result="l" />
