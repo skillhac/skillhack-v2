@@ -6757,3 +6757,16 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
   }
   .skydive-form .fmap-sub, .fmap-form .fmap-sub { width: auto !important; max-width: 100% !important; }
 }
+
+/* ---- Hub: Overcome your fear tabs, and nav action pills on the right ---- */
+.hub-tabs { display: flex; justify-content: center; gap: 0.8rem; padding: 6.5rem 1rem 1rem; background: #fff; position: relative; z-index: 4; }
+.hub-tab { font-size: 0.95rem; padding: 0.5rem 1.4rem; cursor: pointer; border: 2px solid transparent; opacity: 0.75; }
+.hub-tab.active { opacity: 1; border-color: #000; }
+.skydive-page .learn-embedded .learn-hero-redesign { padding-top: 3rem; }
+@media (min-width: 641px) {
+  #navbar:not(.scrolled) .nav-inner-2.nav-inner-2-right { display: flex; justify-content: flex-end; gap: 0.6rem; padding: 0 5.2rem 0 0; }
+}
+/* Marker symbols per experience (playing-card style): skydiving circle and diamond (existing), paragliding ace, scuba spade */
+.fmap-pin-ac, .fmap-pin-sp { background: none; border: 0; box-shadow: none; width: auto; height: auto; font-size: 20px; line-height: 1; color: #000; text-shadow: 0 0 0 var(--yellow), 1px 1px 0 var(--yellow), -1px -1px 0 var(--yellow), 1px -1px 0 var(--yellow), -1px 1px 0 var(--yellow); font-weight: 800; }
+.fmap-pin-ac::before { content: "A"; }
+.fmap-pin-sp::before { content: "\2660"; }

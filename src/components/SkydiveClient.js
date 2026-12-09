@@ -1,12 +1,126 @@
 "use client";
 
 import Footer from "@/components/Footer";
+import { useEffect, useState } from "react";
 import DropzoneMap from "@/components/DropzoneMap";
+import LearnWithMe from "@/components/LearnWithMe";
 
 export default function SkydiveClient() {
+  const [tab, setTab] = useState("skydiving");
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location.hash === "#paragliding") setTab("paragliding");
+    if (typeof window !== "undefined" && window.location.hash === "#scuba") setTab("scuba");
+  }, []);
+  const pick = (t) => {
+    setTab(t);
+    if (typeof window !== "undefined") window.history.replaceState(null, "", t === "skydiving" ? window.location.pathname : "#" + t);
+  };
   return (
     <div className="skydive-page">
       <main>
+        <div className="hub-tabs" role="tablist" aria-label="Experiences">
+          <button type="button" role="tab" aria-selected={tab === "skydiving"} className={`btn-fund hub-tab${tab === "skydiving" ? " active" : ""}`} onClick={() => pick("skydiving")}>Skydiving</button>
+          <button type="button" role="tab" aria-selected={tab === "paragliding"} className={`btn-fund hub-tab${tab === "paragliding" ? " active" : ""}`} onClick={() => pick("paragliding")}>Paragliding</button>
+          <button type="button" role="tab" aria-selected={tab === "scuba"} className={`btn-fund hub-tab${tab === "scuba" ? " active" : ""}`} onClick={() => pick("scuba")}>Scuba diving</button>
+        </div>
+        {tab === "scuba" ? (
+          <>
+            <section className="skydive-hero">
+              <div className="skydive-hero-bg">
+                <img src="/images/scubadiving.webp" alt="Syam Kumar S S scuba diving" />
+                <div className="skydive-hero-overlay"></div>
+              </div>
+              <div className="container skydive-hero-content">
+                <span className="hero-greeting" style={{ color: "var(--yellow)" }}>Come dive with me</span>
+                <h1 className="skydive-hero-title">
+                  Overcome Your Fear
+                  <span className="skydive-h1-sub">Scuba diving</span>
+                </h1>
+                <p className="skydive-hero-intro">
+                  I am Syam Kumar S S, and I scuba dive. If you want to ask about
+                  diving, you can ask me here. I am not an instructor, and I do not
+                  teach or certify anyone.
+                </p>
+                <a href="/speaking" className="btn-fund skydive-book-cta">Ask me about diving</a>
+              </div>
+            </section>
+            <DropzoneMap experience="scuba" />
+            <section className="skydive-section">
+              <div className="container skydive-narrow">
+                <h2 className="skydive-heading">What I do, and what I do not</h2>
+                <p className="skydive-text">
+                  I am not a diving instructor or examiner. Any training or dive is
+                  done by qualified instructors and operators under their own rules
+                  and prices. No dive partners, sites, prices or dates are confirmed
+                  yet. Nothing is a booking until it is confirmed to you in writing.
+                </p>
+              </div>
+            </section>
+          </>
+        ) : null}
+        {tab === "paragliding" ? (
+          <>
+            <section className="skydive-hero">
+              <div className="skydive-hero-bg">
+                <img src="/images/paragliding.jpg" alt="Syam Kumar S S paragliding" />
+                <div className="skydive-hero-overlay"></div>
+              </div>
+              <div className="container skydive-hero-content">
+                <span className="hero-greeting" style={{ color: "var(--yellow)" }}>Come fly with me</span>
+                <h1 className="skydive-hero-title">
+                  Overcome Your Fear
+                  <span className="skydive-h1-sub">Paragliding</span>
+                </h1>
+                <p className="skydive-hero-intro">
+                  I am Syam Kumar S S, a paragliding pilot from India. Paragliding
+                  showed me flight in its simplest form. If you want to try it, you
+                  can ask me here. I am not an instructor, and I do not teach or
+                  license anyone. Training is done only by qualified instructors.
+                </p>
+                <a href="/speaking" className="btn-fund skydive-book-cta">Ask me about paragliding</a>
+              </div>
+            </section>
+            <DropzoneMap experience="paragliding" />
+            <section className="skydive-section">
+              <div className="container skydive-narrow">
+                <h2 className="skydive-heading">What I do, and what I do not</h2>
+                <p className="skydive-text">
+                  I trained as a paragliding pilot with the Billing Paragliding
+                  Association at Bir Billing in January 2024. I am not a paragliding
+                  instructor, coach or examiner. I do not run a flying site, issue
+                  licences or give any promise about what you will achieve.
+                </p>
+                <p className="skydive-text">
+                  What I can do is stand beside you as a well-wisher and motivator and
+                  share what I have learned about fear. All training, equipment and
+                  flights are done by qualified instructors and operators under their
+                  own rules and prices.
+                </p>
+              </div>
+            </section>
+            <section className="skydive-section skydive-section-alt">
+              <div className="container skydive-narrow">
+                <h2 className="skydive-heading">Why paragliding</h2>
+                <p className="skydive-text">
+                  Paragliding asks you to trust the air and your own calm. That is a
+                  personal experience, not a promise. I am recognised by the
+                  International Book of Records as the youngest paragliding pilot with
+                  a prosthetic leg.
+                </p>
+                <p className="skydive-text">
+                  No partners are confirmed in writing yet, so there is no fixed
+                  price, place, date or batch. Nothing is a booking until it is
+                  confirmed to you in writing. Paragliding is dangerous and can cause
+                  serious injury or death. Please read the{" "}
+                  <a href="/skydiving-risk">Risk and Medical Notice</a> and talk to
+                  your own doctor before you decide.
+                </p>
+              </div>
+            </section>
+          </>
+        ) : null}
+        {tab === "skydiving" ? (
+          <>
         <section className="skydive-hero">
           <div className="skydive-hero-bg">
             <img src="/images/skydiving.webp" alt="Syam Kumar S S skydiving" />
@@ -33,7 +147,7 @@ export default function SkydiveClient() {
           </div>
         </section>
 
-        <DropzoneMap />
+        <DropzoneMap experience={tab} />
 
         <section className="skydive-section">
           <div className="container skydive-narrow">
@@ -160,6 +274,9 @@ export default function SkydiveClient() {
           </div>
         </section>
 
+          </>
+        ) : null}
+        <LearnWithMe />
       </main>
       <Footer />
     </div>

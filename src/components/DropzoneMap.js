@@ -18,7 +18,8 @@ const BROWSE = [...new Set([...DROPZONES, ...TUNNELS].map((x) => (x.c === "Unite
 
 const ALL_COUNTRIES = ["Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Brazil", "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cambodia", "Cameroon", "Canada", "Cape Verde", "Central African Republic", "Chad", "Chile", "China", "Colombia", "Comoros", "Costa Rica", "Croatia", "Cuba", "Cyprus", "Czechia", "Democratic Republic of the Congo", "Denmark", "Djibouti", "Dominica", "Dominican Republic", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia", "Fiji", "Finland", "France", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Grenada", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Honduras", "Hungary", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy", "Ivory Coast", "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kosovo", "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Mauritania", "Mauritius", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nauru", "Nepal","New Caledonia", "Netherlands", "New Zealand", "Nicaragua", "Niger", "Nigeria", "North Korea", "North Macedonia", "Norway", "Oman", "Pakistan", "Palau", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Poland", "Portugal", "Qatar","Reunion", "Republic of the Congo", "Romania", "Russia", "Rwanda", "Saint Kitts and Nevis", "Saint Lucia", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "Sao Tome and Principe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Sweden", "Switzerland", "Syria", "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo", "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "Uruguay", "Uzbekistan", "Vanuatu", "Vatican City", "Venezuela", "Vietnam", "Yemen", "Zambia", "Zimbabwe"];
 
-export default function DropzoneMap() {
+export default function DropzoneMap({ experience = "skydiving" }) {
+  const other = experience !== "skydiving";
   const el = useRef(null);
   const map = useRef(null);
   const L = useRef(null);
@@ -36,7 +37,7 @@ export default function DropzoneMap() {
   const [pickCountry, setPickCountry] = useState("");
   const [vplace, setVplace] = useState("");
 
-  const dz = useMemo(() => DROPZONES.filter((d) => (mode === "tandem" ? d.tw : mode === "learn" ? d.lr : true)), [mode]);
+  const dz = useMemo(() => other ? [] : DROPZONES.filter((d) => (mode === "tandem" ? d.tw : mode === "learn" ? d.lr : true)), [mode, other]);
   const near = useMemo(() => {
     if (!me) return null;
     const f = (a) => a.map((x) => ({ ...x, d: km(me[0], me[1], x.la, x.lo) })).sort((a, b) => a.d - b.d);
@@ -115,7 +116,7 @@ export default function DropzoneMap() {
     const l = L.current;
     layer.current.clearLayers();
     const zs = mode === "tunnel" ? [] : near ? near.z : dz;
-    const ts = mode === "tandem" ? [] : near ? near.t : TUNNELS;
+    const ts = other || mode === "tandem" ? [] : near ? near.t : TUNNELS;
     const pin = (x, k) => l.marker([x.la, x.lo], { icon: l.divIcon({ className: "", html: `<span class="fmap-pin fmap-pin-${k}"></span>`, iconSize: [20, 20] }), interactive: false, keyboard: false }).addTo(layer.current);
     if (show !== "tn") zs.forEach((d) => pin(d, "dz"));
     if (show !== "dz") ts.forEach((t) => pin(t, "tn"));
@@ -188,6 +189,7 @@ export default function DropzoneMap() {
           <button type="button" className="fmap-loc" onClick={locate}>Use my location</button>
         </form>
         {msg && <p className="fmap-msg" role="status">{msg}</p>}
+        {other && <p className="fmap-msg" role="status">{experience === "scuba" ? "Scuba diving locations are not on this map yet." : "Paragliding locations are not on this map yet."}</p>}
         <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
           <filter id="fmap-duo" colorInterpolationFilters="sRGB">
             <feColorMatrix in="SourceGraphic" type="matrix" values="0.299 0.587 0.114 0 -0.6  0.299 0.587 0.114 0 -0.6  0.299 0.587 0.114 0 -0.6  0 0 0 1 0" result="l" />
