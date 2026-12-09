@@ -6843,3 +6843,6 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 .fmap-places { padding-left: 0; }
 .fmap-places .fmap-row { align-items: center; }
 .fmap-places .fmap-row-text b { display: block; }
+/* Even the yellow-to-black balance across the four symbols: paragliding keeps a smaller black mark inside a wider yellow field */
+.fmap-pin-ac { border-width: 8px !important; }
+.fmap-dense .fmap-pin-ac, .fmap-key .fmap-key-sym.fmap-pin-ac { border-width: 6px !important; }
