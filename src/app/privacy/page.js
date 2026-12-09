@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <>
       <main className="terms-main">
         <h1 className="terms-title">Privacy Policy</h1>
-        <p className="terms-updated">Last updated: December 8, 2026. This plain-language template is not legal advice and has not been reviewed by a lawyer.</p>
+        <p className="terms-updated">Last updated: December 10, 2026. This plain-language template is not legal advice and has not been reviewed by a lawyer.</p>
 
         <PrivacyBody />
       </main>

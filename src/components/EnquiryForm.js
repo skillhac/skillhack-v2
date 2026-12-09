@@ -212,7 +212,7 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, m
 
           <label className="skydive-consent">
             <input type="checkbox" name="privacy_notice_acknowledged" required />
-            <span>I understand that this form sends my enquiry and the details I enter to Syam through FormSubmit for delivery to his email. My personal contact details are not sent to the venues I select. This is an enquiry, not a booking. See the <a href="/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
+            <span>I understand that this form sends my enquiry and the details I enter to Syam through Web3Forms for delivery to his email. My personal contact details are not sent to the venues I select. This is an enquiry, not a booking. See the <a href="/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
           </label>
 
           <button type="submit" className="btn-fund skydive-submit" disabled={sending}>{sending ? "Sending..." : "Send enquiry"}</button>
