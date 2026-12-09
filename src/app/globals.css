@@ -6815,3 +6815,4 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 .fmap-key .fmap-key-sym.fmap-pin-sp { background: #fff !important; }
 .fmap-key-chip { display: inline-flex; align-items: center; justify-content: center; background: var(--yellow); border-radius: 6px; padding: 2px; margin: 0 0.1rem 0 0.5rem; }
 .fmap-key-chip .fmap-key-sym { margin: 0 !important; }
+.fmap-key .fmap-key-sym.fmap-pin-sp, .fmap-key .fmap-key-sym.fmap-pin-ac { position: relative !important; }
