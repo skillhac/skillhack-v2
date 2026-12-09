@@ -28,7 +28,7 @@ export default function ExperienceForm({ experience, chosen = [] }) {
     if (ok) setSent(true); else setFailed(fallbackLinks(subject, form));
   };
 
-  if (sent) return <div className="fmap-enq-wrap" id="book"><div className="skydive-thanks"><p>Thank you. Your enquiry about {joinNames(chosen.map((c) => c.n))} has reached us. We will get back to you.</p></div></div>;
+  if (sent) return <div className="fmap-enq-wrap" id="book"><div className="skydive-thanks"><p>Thank you. Your enquiry{chosen.length ? ` about ${joinNames(chosen.map((c) => c.n))}` : ""} has reached us. We will get back to you.</p></div></div>;
 
   return (
     <div className="fmap-enq-wrap" id="book">
