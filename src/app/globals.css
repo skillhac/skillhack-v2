@@ -6889,8 +6889,14 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 /* Phones: the places list keeps a right-hand gutter the width of the cluster, so no row
    text runs under it. Nothing moves on the left. */
 @media (max-width: 700px) {
-  .skydive-page .fmap-places { padding-right: calc(var(--cluster-w, 0px) + 12px); }
-  .skydive-page .fmap-form { padding-right: calc(var(--cluster-w, 0px) + 12px); }
+  /* Every block of text in the map section keeps the same right-hand gutter as the rows,
+     so nothing in the section runs under the cluster. */
+  .skydive-page .fmap .fmap-title, .skydive-page .fmap .fmap-sub, .skydive-page .fmap .fmap-note,
+  .skydive-page .fmap .fmap-small, .skydive-page .fmap .fmap-key, .skydive-page .fmap .fmap-modes,
+  .skydive-page .fmap .fmap-places, .skydive-page .fmap .fmap-form, .skydive-page .fmap .fmap-cards-title,
+  .skydive-page .fmap .fmap-more, .skydive-page .fmap .fmap-chosen, .skydive-page .fmap .fmap-msg {
+    padding-right: calc(var(--cluster-w, 0px) + 12px);
+  }
   .skydive-page .fmap-enq-wrap { padding-bottom: calc(var(--cluster-h, 0px) + 40px); }
 }
 
