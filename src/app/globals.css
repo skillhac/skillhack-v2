@@ -6890,6 +6890,7 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
    text runs under it. Nothing moves on the left. */
 @media (max-width: 700px) {
   .skydive-page .fmap-places { padding-right: calc(var(--cluster-w, 0px) + 12px); }
+  .skydive-page .fmap-form { padding-right: calc(var(--cluster-w, 0px) + 12px); }
   .skydive-page .fmap-enq-wrap { padding-bottom: calc(var(--cluster-h, 0px) + 40px); }
 }
 
