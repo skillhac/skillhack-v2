@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { submitForm, fallbackLinks, WHATSAPP_GROUP, RECIPIENTS } from "@/lib/submitForm";
+import { submitForm, fallbackLinks, WHATSAPP_GROUP, ACCESS_KEYS } from "@/lib/submitForm";
 import { joinNames } from "@/lib/rowtext";
 
 const LABEL = { scuba: "Scuba diving", paragliding: "Paragliding", skydiving: "Skydiving" };
@@ -23,7 +23,7 @@ export default function ExperienceForm({ experience, chosen = [] }) {
     if (typeof navigator !== "undefined" && !navigator.onLine) { setFailed(fallbackLinks(subject, form)); return; }
     setSending(true);
     setFailed(null);
-    const { ok } = await submitForm(form, subject, RECIPIENTS[experience] || undefined);
+    const { ok } = await submitForm(form, subject, ACCESS_KEYS[experience]);
     setSending(false);
     if (ok) setSent(true); else setFailed(fallbackLinks(subject, form));
   };
@@ -77,7 +77,7 @@ export default function ExperienceForm({ experience, chosen = [] }) {
         <button type="submit" className="btn-fund skydive-submit" disabled={sending || !picked}>{sending ? "Sending..." : "Send enquiry"}</button>
         <a className="btn-fund skydive-submit" href={WHATSAPP_GROUP} target="_blank" rel="noopener noreferrer" style={{ marginLeft: "0.8rem" }}>Send on WhatsApp</a>
         {!picked && <p className="skydive-sending" role="status">Pick a place in the list above first. The enquiry goes out about that place.</p>}
-        {sending && <p className="skydive-sending" role="status">Sending your message. This can take up to a minute, please keep this page open.</p>}
+        {sending && <p className="skydive-sending" role="status">Sending your message. This can take up to a minute, so please do not send it twice.</p>}
         {failed && (
           <div className="skydive-error" role="alert">
             <p><strong>Sorry, your message did not go through.</strong> Nothing you typed is lost. Please try again, or reach me directly:</p>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { submitForm, fallbackLinks, RECIPIENTS } from "@/lib/submitForm";
+import { submitForm, fallbackLinks, ACCESS_KEYS } from "@/lib/submitForm";
 import { joinNames } from "@/lib/rowtext";
 import { DROPZONES, TUNNELS } from "@/data/dropzones";
 import { rate, openm, line } from "@/lib/rowtext";
@@ -70,7 +70,7 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, m
     setSending(true);
     setFailed(null);
     try { sessionStorage.setItem("sk-enq-names", chosen.map((v) => v.n).join("|")); } catch {}
-    const { ok } = await submitForm(form, `${SUBJECT} ${code}${chosen.length ? ` - ${chosen.length <= 3 ? names : chosen.length + " places"}` : ""}`, RECIPIENTS.skydiving);
+    const { ok } = await submitForm(form, `${SUBJECT} ${code}${chosen.length ? ` - ${chosen.length <= 3 ? names : chosen.length + " places"}` : ""}`, ACCESS_KEYS.skydiving);
     setSending(false);
     if (ok) {
       setSentRef(code);
@@ -155,10 +155,10 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, m
           <p>Thank you. Your enquiry{(chosen.length ? chosen.map((v) => v.n) : sentNames).length ? ` about ${joinNames(chosen.length ? chosen.map((v) => v.n) : sentNames)}` : ""} has reached us. We will get back to you.</p>
         </div>
       ) : (
-        <form className="skydive-form" action="https://formsubmit.co/skillhac+scuba@gmail.com" method="POST" onSubmit={onSubmit}>
+        <form className="skydive-form" action="https://api.web3forms.com/submit" method="POST" onSubmit={onSubmit}>
           <input type="hidden" name="_subject" value="Skydiving enquiry" />
-          <input type="hidden" name="_next" value="https://skillhac.com/skydive/?booked=1" />
           <input type="text" name="_honey" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
+          <input type="hidden" name="access_key" value={ACCESS_KEYS.skydiving} />
           <input type="hidden" name="reference" value={ref} />
           <input type="hidden" name="venue_names" value={names} />
           <input type="hidden" name="venue_count" value={chosen.length} />
@@ -216,7 +216,7 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, m
           </label>
 
           <button type="submit" className="btn-fund skydive-submit" disabled={sending}>{sending ? "Sending..." : "Send enquiry"}</button>
-          {sending && <p className="skydive-sending" role="status">Sending your message. This can take up to a minute, please keep this page open.</p>}
+          {sending && <p className="skydive-sending" role="status">Sending your message. This can take up to a minute, so please do not send it twice.</p>}
           {failed && (
             <div className="skydive-error" role="alert">
               <p><strong>Sorry, your message did not go through.</strong> Nothing you typed is lost. Please try again, or reach me directly:</p>

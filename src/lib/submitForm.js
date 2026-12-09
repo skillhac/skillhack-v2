@@ -1,42 +1,41 @@
-// Sends a booking form to FormSubmit in the background so the visitor stays on the site.
+// Sends a booking form to Web3Forms in the background so the visitor stays on the site.
 // Resolves { ok: true } on success, { ok: false } on any failure (network, timeout, server error).
 export const CONTACT_EMAIL = "skillhac@gmail.com";
-// One inbox, three labelled streams: the tab decides the recipient.
-// Temporary: only the scuba address is activated with the form service, so every
-// tab sends there until the other two keys are in place. A lost enquiry matters
-// more than tidy sorting. Restore the per-tab addresses when the keys arrive.
-export const RECIPIENTS = {
-  skydiving: "skillhac+scuba@gmail.com",
-  paragliding: "skillhac+scuba@gmail.com",
-  scuba: "skillhac+scuba@gmail.com",
-};
 export const WHATSAPP_GROUP = "https://chat.whatsapp.com/CTjCYaXfQIv1XkwgEBMyt2";
+// One inbox, three labelled streams: the tab decides which key is used.
+// Web3Forms keys are public and tied to the address that receives the mail, so
+// no address appears anywhere in the page source. Until the skydive and
+// paraglide keys exist, every tab sends with the scuba key, so no enquiry is
+// lost while the split is still being set up.
+const SCUBA_KEY = "0fefecac-2013-45e9-9194-5580c2ce5181";
+export const ACCESS_KEYS = {
+  skydiving: SCUBA_KEY,
+  paragliding: SCUBA_KEY,
+  scuba: SCUBA_KEY,
+};
 
 let lastSentAt = 0;
 const loadedAt = typeof Date !== "undefined" ? Date.now() : 0;
-export async function submitForm(formEl, subject, to = CONTACT_EMAIL) {
+export async function submitForm(formEl, subject, key = SCUBA_KEY) {
   const data = {};
   new FormData(formEl).forEach((v, k) => { data[k] = typeof v === "string" ? v.slice(0, 2000) : ""; });
-  data._subject = subject;
-  data._captcha = "false";
-  data._template = "table";
   if (data._honey) return { ok: true }; // bot filled the hidden field: pretend success, send nothing
   if (Date.now() - loadedAt < 4000) return { ok: true }; // submitted within 4 s of page load: a bot, send nothing
   if (Date.now() - lastSentAt < 15000) return { ok: false }; // stops double clicks and rapid repeat sends
+  const payload = { ...data, access_key: key, subject, from_name: "skillhac.com", botcheck: false };
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 120000);
+  const timer = setTimeout(() => ctrl.abort(), 60000);
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${to}`, {
+    const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(data),
+      body: JSON.stringify(payload),
       signal: ctrl.signal,
     });
-    if (!res.ok) return { ok: false };
     const json = await res.json().catch(() => null);
-    const success = json && (json.success === true || json.success === "true");
+    const success = !!(res.ok && json && (json.success === true || json.success === "true"));
     if (success) lastSentAt = Date.now();
-    return { ok: !!success };
+    return { ok: success };
   } catch {
     return { ok: false };
   } finally {
