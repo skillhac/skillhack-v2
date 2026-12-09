@@ -21,8 +21,48 @@ function protect() {
   document.querySelectorAll(NO_TRANSLATE).forEach((el) => { if (!el.hasAttribute("translate")) el.setAttribute("translate", "no"); });
 }
 
+// Desktop only: sit the pill on the navbar's centre line and flush with its right edge.
+// The phone layout stays exactly as globals.css defines it.
+function alignPill() {
+  const bar = document.getElementById("navbar");
+  const pill = document.querySelector(".lang-pill");
+  if (!bar || !pill) return;
+  if (!window.matchMedia("(min-width: 641px)").matches) {
+    pill.style.top = "";
+    pill.style.right = "";
+    return;
+  }
+  const r = bar.getBoundingClientRect();
+  pill.style.top = Math.round(r.top + r.height / 2 - pill.offsetHeight / 2) + "px";
+  pill.style.right = Math.round(Math.max(20, (window.innerWidth - r.width) / 2)) + "px";
+}
+
 export default function LangPicker() {
   const [lang, setLang] = useState("en");
+
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => { raf = 0; alignPill(); };
+    const soon = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    soon();
+    const t1 = setTimeout(soon, 250);
+    const t2 = setTimeout(soon, 1200);
+    window.addEventListener("scroll", soon, { passive: true });
+    window.addEventListener("resize", soon);
+    let ro;
+    if (typeof ResizeObserver !== "undefined") {
+      const bar = document.getElementById("navbar");
+      if (bar) { ro = new ResizeObserver(soon); ro.observe(bar); }
+    }
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      window.removeEventListener("scroll", soon);
+      window.removeEventListener("resize", soon);
+      if (ro) ro.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
 
   useEffect(() => {
     let saved = "en";
