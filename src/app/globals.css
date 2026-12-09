@@ -6855,3 +6855,7 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 /* Even the yellow-to-black balance across the four symbols: paragliding keeps a smaller black mark inside a wider yellow field */
 .fmap-pin-ac { border-width: 8px !important; }
 .fmap-dense .fmap-pin-ac, .fmap-key .fmap-key-sym.fmap-pin-ac { border-width: 6px !important; }
+
+/* The falling character and the language globe stay clear of the places list:
+   the rows and their tick boxes paint above both, so neither ever covers a row or a checkbox. */
+.skydive-page .fmap-places li { position: relative; z-index: 950; background: #fff; }
