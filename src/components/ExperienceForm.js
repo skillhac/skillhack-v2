@@ -72,7 +72,7 @@ export default function ExperienceForm({ experience, chosen = [] }) {
         <label className="skydive-field skydive-field-full"><span>Message</span><textarea maxLength={2000} name="message" rows="4" placeholder="What would you like to ask?"></textarea></label>
         <label className="skydive-consent">
           <input type="checkbox" name="privacy_notice_acknowledged" required />
-          <span>I understand that this form sends my enquiry and the details I enter to Syam through FormSubmit for delivery to his email. This is an enquiry, not a booking.</span>
+          <span>I understand that this form sends my enquiry and the details I enter to Syam through Web3Forms for delivery to his email. This is an enquiry, not a booking.</span>
         </label>
         <button type="submit" className="btn-fund skydive-submit" disabled={sending || !picked}>{sending ? "Sending..." : "Send enquiry"}</button>
         <a className="btn-fund skydive-submit" href={WHATSAPP_GROUP} target="_blank" rel="noopener noreferrer" style={{ marginLeft: "0.8rem" }}>Send on WhatsApp</a>
