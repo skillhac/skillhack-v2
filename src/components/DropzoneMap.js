@@ -137,7 +137,7 @@ export default function DropzoneMap({ experience = "skydiving" }) {
     if (!ready || !other || !places.length) return;
     const l = L.current;
     const pts = cplaces.length ? cplaces.map((d) => [d.la, d.lo]) : me ? [me, ...placesNear.slice(0, 3).map((d) => [d.la, d.lo])] : places.map((d) => [d.la, d.lo]);
-    map.current.setMinZoom(0.5);
+    map.current.setMinZoom(0);
     const fit = () => { map.current.invalidateSize(); map.current.fitBounds(l.latLngBounds(pts).pad(me && !cplaces.length ? 0.3 : 0.12), { maxZoom: cplaces.length ? 8 : me ? 9 : 6, animate: false, padding: [16, 16] }); };
     fit();
     if (me && !cplaces.length) l.circleMarker(me, { radius: 8, color: "#000", fillColor: "#fff", fillOpacity: 1, weight: 3 }).addTo(layer.current);
