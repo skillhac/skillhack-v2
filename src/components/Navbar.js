@@ -134,7 +134,7 @@ export default function Navbar() {
       </div>
       <nav className="nav-inner-2" aria-label="Actions">
         <Link href="/skydive" className="btn-fund nav2-pill">
-          For Your Fear
+          Overcome your fear
         </Link>
         <Link href="/speaking" className="btn-fund nav2-pill nav2-center">
           Book Now
