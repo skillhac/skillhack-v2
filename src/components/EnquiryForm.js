@@ -3,17 +3,17 @@
 import { useEffect, useState } from "react";
 import { submitForm, fallbackLinks } from "@/lib/submitForm";
 import { DROPZONES, TUNNELS } from "@/data/dropzones";
+import { rate, openm, line } from "@/lib/rowtext";
 
 const SUBJECT = "Skydiving enquiry";
 const MAX = 500;
 export const VENUES = [
-  ...DROPZONES.map((d, i) => ({ id: `dz:${i}`, kind: "Dropzone", n: d.n, c: d.c, t: d.t || "", la: d.la, lo: d.lo, u: d.u || "", r: d.r ?? null, rc: d.rc ?? null })),
-  ...TUNNELS.map((t, i) => ({ id: `tn:${i}`, kind: "Wind tunnel", n: t.n, c: t.c, t: t.t || "", la: t.la, lo: t.lo, u: t.u || "", r: t.r ?? null, rc: t.rc ?? null })),
+  ...DROPZONES.map((d, i) => ({ id: `dz:${i}`, kind: "Dropzone", n: d.n, c: d.c, t: d.t || "", la: d.la, lo: d.lo, u: d.u || "", r: d.r ?? null, rc: d.rc ?? null, om: openm(d) })),
+  ...TUNNELS.map((t, i) => ({ id: `tn:${i}`, kind: "Wind tunnel", n: t.n, c: t.c, t: t.t || "", la: t.la, lo: t.lo, u: t.u || "", r: t.r ?? null, rc: t.rc ?? null, om: openm(t) })),
 ].sort((a, b) => a.c.localeCompare(b.c) || a.n.localeCompare(b.n));
 const CANON = { USA: "United States", UAE: "United Arab Emirates" };
 VENUES.forEach((v) => { v.c = CANON[v.c] || v.c; });
 const BY_ID = Object.fromEntries(VENUES.map((v) => [v.id, v]));
-const rate = (v) => (v && v.r != null ? `${Number(v.r).toFixed(1)}${v.rc ? ` (${v.rc} reviews)` : ""}` : "");
 const km = (a, b, c, d) => {
   const r = Math.PI / 180;
   const x = Math.sin(((c - a) * r) / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(((d - b) * r) / 2) ** 2;
@@ -99,7 +99,6 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, m
               <button type="button" className={selected.includes(c.id) ? "on" : ""} aria-pressed={selected.includes(c.id)} onClick={() => toggle(c.id)}>
                 <b>{c.n}</b>
                 <span>{c.sub}</span>
-                {c.r != null && <span className="fmap-rate">{rate(c)}</span>}
                 <em>{c.kind}</em>
               </button>
                   </li>
@@ -117,7 +116,6 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, m
               <button type="button" className={selected.includes(c.id) ? "on" : ""} aria-pressed={selected.includes(c.id)} onClick={() => toggle(c.id)}>
                 <b>{c.n}</b>
                 <span>{c.sub}</span>
-                {c.r != null && <span className="fmap-rate">{rate(c)}</span>}
                 <em>{c.kind}</em>
               </button>
               </li>
@@ -141,7 +139,7 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, m
             <span>Dropzone or wind tunnel</span>
             <select value="" onChange={(e) => { if (e.target.value) { setFull(false); if (!selected.includes(e.target.value)) { if (selected.length >= MAX) setFull(true); else setSelected([...selected, e.target.value]); } } }}>
               <option value="">{`Choose to add (${kindVenues.filter((v) => !country || v.c === country).length} ${wantLabel})`}</option>
-              {[...kindVenues].filter((v) => !country || v.c === country).sort((a, b) => (b.r ?? -1) - (a.r ?? -1)).map((v) => <option key={v.id} value={v.id}>{[`${v.n} (${v.kind}, ${v.c})`, v.r != null ? rate(v) : null, me ? away(v) : null].filter(Boolean).join(", ")}</option>)}
+              {[...kindVenues].filter((v) => !country || v.c === country).sort((a, b) => (b.r ?? -1) - (a.r ?? -1)).map((v) => <option key={v.id} value={v.id}>{line(`${v.n} (${v.kind}, ${v.c})`, v.r != null ? rate(v) : null, me ? away(v) : null, v.om || null)}</option>)}
             </select>
           </label>
         </div>

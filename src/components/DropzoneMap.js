@@ -6,6 +6,7 @@ import { DROPZONES, TUNNELS } from "@/data/dropzones";
 import ExperienceForm from "@/components/ExperienceForm";
 import { EXPERIENCES } from "@/data/experiences";
 import EnquiryForm from "@/components/EnquiryForm";
+import { rate, away, openm, line } from "@/lib/rowtext";
 
 const km = (a, b, c, d) => {
   const r = Math.PI / 180;
@@ -14,9 +15,6 @@ const km = (a, b, c, d) => {
 };
 const loc = (d) => (d.t.endsWith(d.c) ? d.t : `${d.t}, ${d.c}`);
 const pkey = (d) => `${d.n}|${d.t}`;
-const rate = (d) => (d.r != null ? `${Number(d.r).toFixed(1)}${d.rc ? ` (${d.rc} reviews)` : ""}` : "");
-const away = (d) => (d.d != null ? `about ${Math.round(d.d)} km away` : "");
-const line = (...parts) => parts.filter((x) => x != null && x !== "").join(", ");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const BROWSE = [...new Set([...DROPZONES, ...TUNNELS].map((x) => (x.c === "United States" ? "USA" : x.c)))]
   .filter((c) => c !== "Russia" && c !== "Belarus").sort()
@@ -74,8 +72,8 @@ export default function DropzoneMap({ experience = "skydiving" }) {
   const cards = useMemo(() => {
     if (!near) return [];
     const out = [];
-    if (mode !== "tunnel") near.z.forEach((d) => { const i = DROPZONES.findIndex((x) => x.n === d.n); const z = DROPZONES[i] || {}; out.push({ id: `dz:${i}`, kind: "Dropzone", n: d.n, sub: line(loc(d), rate(z), away(d)), r: z.r ?? null, rc: z.rc ?? null, d: d.d }); });
-    if (mode !== "tandem") near.t.forEach((t) => { const i = TUNNELS.findIndex((x) => x.n === t.n); const z = TUNNELS[i] || {}; out.push({ id: `tn:${i}`, kind: "Wind tunnel", n: t.n, sub: line(t.c, rate(z), away(t)), r: z.r ?? null, rc: z.rc ?? null, d: t.d }); });
+    if (mode !== "tunnel") near.z.forEach((d) => { const i = DROPZONES.findIndex((x) => x.n === d.n); const z = DROPZONES[i] || {}; out.push({ id: `dz:${i}`, kind: "Dropzone", n: d.n, sub: line(loc(d), rate(z), away(d), openm(z)), r: z.r ?? null, rc: z.rc ?? null, d: d.d }); });
+    if (mode !== "tandem") near.t.forEach((t) => { const i = TUNNELS.findIndex((x) => x.n === t.n); const z = TUNNELS[i] || {}; out.push({ id: `tn:${i}`, kind: "Wind tunnel", n: t.n, sub: line(t.c, rate(z), away(t), openm(z)), r: z.r ?? null, rc: z.rc ?? null, d: t.d }); });
     return out.sort((a, b) => (b.r ?? -1) - (a.r ?? -1));
   }, [near, mode]);
 
@@ -274,7 +272,7 @@ export default function DropzoneMap({ experience = "skydiving" }) {
                       <input type="checkbox" checked={on} disabled={!on && selKeys.length >= MAXTICK} onChange={() => toggleRow(d)} />
                       <span className="fmap-row-text">
                         <b>{d.n}</b>
-                        <span>{line(d.t, d.c, d.r != null ? rate(d) : null, away(d))}</span>
+                        <span>{line(d.t, d.c, d.r != null ? rate(d) : null, away(d), openm(d))}</span>
                       </span>
                     </label>
                   </li>
