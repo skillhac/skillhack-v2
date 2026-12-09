@@ -284,7 +284,7 @@ export default function DropzoneMap({ experience = "skydiving" }) {
             {placesNear.length > 30 && <p className="fmap-small">{showAll ? <button type="button" className="fmap-linkbtn" onClick={() => setShowAll(false)}>Show fewer</button> : <>Showing {me ? "the nearest" : "the first"} 30 of {placesNear.length}. <button type="button" className="fmap-linkbtn" onClick={() => setShowAll(true)}>Show all {placesNear.length}</button></>}</p>}
             </div>
         )}
-        {other && <ExperienceForm experience={experience} chosen={chosen} />}
+        {other && chosen.length > 0 && <ExperienceForm experience={experience} chosen={chosen} />}
         {!other && <EnquiryForm mode={mode} country={pickCountry} setCountry={setPickCountry} cards={cards} where={where} me={me} selected={selected} setSelected={setSelected} vplace={vplace} />}
         <p className="fmap-note">
           {DROPZONES.length} dropzones and {TUNNELS.length} wind tunnels so far, most in the USA and Europe, more being added. Pins are placed by town, so they are approximate. Prices are in dollars, taken from our own research in November 2026 and not rechecked on each dropzone&apos;s site, except where marked. Other currencies are converted at the November 2026 rate. Please confirm every price and date with the dropzone. Learn to skydive shows only dropzones whose own site mentions student training (such as AFF or static line). Tandem shows only where the dropzone&apos;s site mentions it. Some dropzones were found through OpenStreetMap and confirmed on their own websites. Map data from OpenStreetMap contributors.
