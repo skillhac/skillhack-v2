@@ -49,8 +49,8 @@ export default function DropzoneMap({ experience = "skydiving" }) {
   const places = other ? (EXPERIENCES[experience] || []).filter((d) => !omode || (d.k || []).includes(omode)) : [];
   const placesNear = useMemo(() => {
     if (!other) return [];
-    if (me) return places.map((x) => ({ ...x, d: km(me[0], me[1], x.la, x.lo) })).sort((a, b) => a.d - b.d);
-    return places.slice().sort((a, b) => (b.r ?? -1) - (a.r ?? -1));
+    const list = me ? places.map((x) => ({ ...x, d: km(me[0], me[1], x.la, x.lo) })) : places;
+    return list.slice().sort((a, b) => (b.r ?? -1) - (a.r ?? -1) || (a.d ?? 1e9) - (b.d ?? 1e9));
   }, [places, me, other]);
   const chosen = useMemo(() => (other ? places.filter((d) => selKeys.includes(pkey(d))) : []), [places, selKeys, other]);
   const MAXTICK = 3;
@@ -263,7 +263,8 @@ export default function DropzoneMap({ experience = "skydiving" }) {
         {other && (
           <div className="skydive-narrow" style={{ margin: "1.5rem auto" }}>
             <p className="fmap-note">These are places where {experience === "scuba" ? "scuba diving" : "paragliding"} is available. They are listed for information only. None of them is a partner, sponsor or affiliated centre, and none has agreed to anything with me. Pins are placed by town, so they are approximate. Check current details with each place.</p>
-            <ul className="fmap-places">
+            {!me && <p className="fmap-small fmap-list-hint">Pick a country, type your city and press Show nearest, or press Use my location. The places appear here once I know where you are looking from.</p>}
+            {me && <ul className="fmap-places">
               {placesNear.slice(0, showAll ? placesNear.length : 30).map((d) => {
                 const on = selKeys.includes(pkey(d));
                 return (
@@ -279,9 +280,9 @@ export default function DropzoneMap({ experience = "skydiving" }) {
                 );
               })}
               {places.length === 0 && <li>No places match this choice yet.</li>}
-            </ul>
-            {selKeys.length >= MAXTICK && <p className="fmap-small">Three places ticked, the most one enquiry can carry. Untick one to pick another.</p>}
-            {placesNear.length > 30 && <p className="fmap-small">{showAll ? <button type="button" className="fmap-linkbtn" onClick={() => setShowAll(false)}>Show fewer</button> : <>Showing {me ? "the nearest" : "the first"} 30 of {placesNear.length}. <button type="button" className="fmap-linkbtn" onClick={() => setShowAll(true)}>Show all {placesNear.length}</button></>}</p>}
+            </ul>}
+            {me && selKeys.length >= MAXTICK && <p className="fmap-small">Three places ticked, the most one enquiry can carry. Untick one to pick another.</p>}
+            {me && placesNear.length > 30 && <p className="fmap-small">{showAll ? <button type="button" className="fmap-linkbtn" onClick={() => setShowAll(false)}>Show fewer</button> : <>Showing the nearest 30 of {placesNear.length}. <button type="button" className="fmap-linkbtn" onClick={() => setShowAll(true)}>Show all {placesNear.length}</button></>}</p>}
             </div>
         )}
         {other && chosen.length > 0 && <ExperienceForm experience={experience} chosen={chosen} />}
