@@ -13,6 +13,8 @@ const km = (a, b, c, d) => {
   return 12742 * Math.asin(Math.sqrt(x));
 };
 const loc = (d) => (d.t.endsWith(d.c) ? d.t : `${d.t}, ${d.c}`);
+const pkey = (d) => `${d.n}|${d.t}`;
+const rate = (d) => (d.r != null ? `${Number(d.r).toFixed(1)}${d.rc ? ` (${d.rc})` : ""}` : "");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const BROWSE = [...new Set([...DROPZONES, ...TUNNELS].map((x) => (x.c === "United States" ? "USA" : x.c)))]
   .filter((c) => c !== "Russia" && c !== "Belarus").sort()
@@ -38,13 +40,23 @@ export default function DropzoneMap({ experience = "skydiving" }) {
   const [selected, setSelected] = useState([]);
   const [pickCountry, setPickCountry] = useState("");
   const [vplace, setVplace] = useState("");
+  const [selKeys, setSelKeys] = useState([]);
 
   const [omode, setOmode] = useState("");
   const [showAll, setShowAll] = useState(false);
   useEffect(() => { setOmode(""); }, [experience]);
   const OMODES = experience === "scuba" ? [["learn", "Dive courses"], ["fun", "Dive trips"]] : [["learn", "Learn paragliding"], ["tandem", "Tandem"]];
   const places = other ? (EXPERIENCES[experience] || []).filter((d) => !omode || (d.k || []).includes(omode)) : [];
-  const placesNear = useMemo(() => (other && me ? places.map((x) => ({ ...x, d: km(me[0], me[1], x.la, x.lo) })).sort((a, b) => a.d - b.d) : places), [places, me, other]);
+  const placesNear = useMemo(() => {
+    if (!other) return [];
+    if (me) return places.map((x) => ({ ...x, d: km(me[0], me[1], x.la, x.lo) })).sort((a, b) => a.d - b.d);
+    return places.slice().sort((a, b) => (b.r ?? -1) - (a.r ?? -1));
+  }, [places, me, other]);
+  const chosen = useMemo(() => (other ? places.filter((d) => selKeys.includes(pkey(d))) : []), [places, selKeys, other]);
+  const toggleRow = (d) => {
+    const k = pkey(d);
+    setSelKeys((cur) => (cur.includes(k) ? cur.filter((x) => x !== k) : [...cur, k]));
+  };
   const dz = useMemo(() => other ? [] : DROPZONES.filter((d) => (mode === "tandem" ? d.tw : mode === "learn" ? d.lr : true)), [mode, other]);
   const near = useMemo(() => {
     if (!me || other) return null;
@@ -55,9 +67,9 @@ export default function DropzoneMap({ experience = "skydiving" }) {
   const cards = useMemo(() => {
     if (!near) return [];
     const out = [];
-    if (mode !== "tunnel") near.z.forEach((d) => out.push({ id: `dz:${DROPZONES.findIndex((x) => x.n === d.n)}`, kind: "Dropzone", n: d.n, sub: loc(d) }));
-    if (mode !== "tandem") near.t.forEach((t) => out.push({ id: `tn:${TUNNELS.findIndex((x) => x.n === t.n)}`, kind: "Wind tunnel", n: t.n, sub: t.c }));
-    return out;
+    if (mode !== "tunnel") near.z.forEach((d) => { const i = DROPZONES.findIndex((x) => x.n === d.n); const z = DROPZONES[i] || {}; out.push({ id: `dz:${i}`, kind: "Dropzone", n: d.n, sub: loc(d), r: z.r ?? null, rc: z.rc ?? null }); });
+    if (mode !== "tandem") near.t.forEach((t) => { const i = TUNNELS.findIndex((x) => x.n === t.n); const z = TUNNELS[i] || {}; out.push({ id: `tn:${i}`, kind: "Wind tunnel", n: t.n, sub: t.c, r: z.r ?? null, rc: z.rc ?? null }); });
+    return out.sort((a, b) => (b.r ?? -1) - (a.r ?? -1));
   }, [near, mode]);
 
   useEffect(() => {
@@ -125,11 +137,11 @@ export default function DropzoneMap({ experience = "skydiving" }) {
     layer.current.clearLayers();
     const zs = mode === "tunnel" ? [] : near ? near.z : dz;
     const ts = other || mode === "tandem" ? [] : near ? near.t : TUNNELS;
-    const pin = (x, k) => l.marker([x.la, x.lo], { icon: l.divIcon({ className: "", html: `<span class="fmap-pin fmap-pin-${k}"></span>`, iconSize: other ? [34, 34] : [20, 20] }), interactive: false, keyboard: false }).addTo(layer.current);
-    if (other) { places.forEach((d) => pin(d, experience === "scuba" ? "sp" : "ac")); return; }
+    const pin = (x, k, on) => l.marker([x.la, x.lo], { icon: l.divIcon({ className: "", html: `<span class="fmap-pin fmap-pin-${k}${on ? " fmap-pin-sel" : ""}"></span>`, iconSize: other ? [34, 34] : [20, 20] }), interactive: false, keyboard: false, zIndexOffset: on ? 900 : 0 }).addTo(layer.current);
+    if (other) { places.forEach((d) => pin(d, experience === "scuba" ? "sp" : "ac", selKeys.includes(pkey(d)))); return; }
     if (show !== "tn") zs.forEach((d) => pin(d, "dz"));
     if (show !== "dz") ts.forEach((t) => pin(t, "tn"));
-  }, [ready, dz, show, near, mode, other, experience, omode]);
+  }, [ready, dz, show, near, mode, other, experience, omode, selKeys]);
 
   const regionName = (c) => { try { return new Intl.DisplayNames(["en"], { type: "region" }).of(c); } catch { return c; } };
   const cplaces = other && pickCountry ? places.filter((d) => regionName(d.c).toLowerCase() === pickCountry.toLowerCase()) : [];
@@ -172,7 +184,7 @@ export default function DropzoneMap({ experience = "skydiving" }) {
     let hit = null, failed = false;
     try { hit = await tryNom(); } catch { failed = true; }
     if (!hit) { try { hit = await tryPho(); failed = false; } catch { failed = true; } }
-    if (hit) { const w = hit.n.split(",").slice(0, 3).join(","); setMe(hit.c); setWhere(w); setVplace(`Searched for "${q.slice(0, 80)}", found: ${w}`); setMsg(""); }
+    if (hit) { const w = hit.n.split(",").slice(0, 3).join(","); setSelKeys([]); setSelected([]); setMe(hit.c); setWhere(w); setVplace(`Searched for "${q.slice(0, 80)}", found: ${w}`); setMsg(""); }
     else setMsg(failed ? "Place search is not available now. You can still tap the pins." : "I could not find that place. Try a city and country.");
   };
   const locate = () => {
@@ -180,7 +192,7 @@ export default function DropzoneMap({ experience = "skydiving" }) {
     setMsg("Asking your browser…");
     navigator.geolocation.getCurrentPosition(
       (p) => {
-        setMe([p.coords.latitude, p.coords.longitude]); setWhere("your location"); setMsg("");
+        setSelKeys([]); setSelected([]); setMe([p.coords.latitude, p.coords.longitude]); setWhere("your location"); setMsg("");
         setVplace("Used my location (city not found)");
         fetch(`https://photon.komoot.io/api/reverse?lang=en&lat=${p.coords.latitude}&lon=${p.coords.longitude}`).then((r) => r.json()).then((j) => {
           const f = j.features && j.features[0];
@@ -205,7 +217,7 @@ export default function DropzoneMap({ experience = "skydiving" }) {
         </div>
         <form className="fmap-form" onSubmit={search}>
           <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Your city and country" aria-label="Your city and country" />
-          <select className="fmap-country" aria-label="Or pick your country" value={pickCountry} onChange={(e) => { const c = e.target.value; setPickCountry(c); if (c) { setPlace(c); search(null, c); } else if (other) { setMe(null); setWhere(""); setPlace(""); } }}>
+          <select className="fmap-country" aria-label="Or pick your country" value={pickCountry} onChange={(e) => { const c = e.target.value; setPickCountry(c); setSelKeys([]); setSelected([]); if (c) { setPlace(c); search(null, c); } else if (other) { setMe(null); setWhere(""); setPlace(""); } }}>
             <option value="">Or pick your country (all)</option>
             {ALL_COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
@@ -247,13 +259,25 @@ export default function DropzoneMap({ experience = "skydiving" }) {
           <div className="skydive-narrow" style={{ margin: "1.5rem auto" }}>
             <p className="fmap-note">These are places where {experience === "scuba" ? "scuba diving" : "paragliding"} is available. They are listed for information only. None of them is a partner, sponsor or affiliated centre, and none has agreed to anything with me. Pins are placed by town, so they are approximate. Check current details with each place.</p>
             <ul className="fmap-places">
-              {placesNear.slice(0, showAll ? placesNear.length : 30).map((d) => <li key={d.n + d.t}><a href={d.u} target="_blank" rel="noopener noreferrer">{d.n}</a>, {d.t}, {d.c}{d.d != null ? `, about ${Math.round(d.d)} km away` : ""}</li>)}
+              {placesNear.slice(0, showAll ? placesNear.length : 30).map((d) => {
+                const on = selKeys.includes(pkey(d));
+                return (
+                  <li key={pkey(d)} className={on ? "on" : ""}>
+                    <button type="button" className="fmap-row" aria-pressed={on} onClick={() => toggleRow(d)}>
+                      <b>{d.n}</b>
+                      <span>{d.t}{d.t && d.c ? ", " : ""}{d.c}{d.d != null ? `, about ${Math.round(d.d)} km away` : ""}</span>
+                      {d.r != null && <span className="fmap-rate">{rate(d)}</span>}
+                    </button>
+                    <a className="fmap-row-site" href={d.u} target="_blank" rel="noopener noreferrer">Their site</a>
+                  </li>
+                );
+              })}
               {places.length === 0 && <li>No places match this choice yet.</li>}
             </ul>
             {placesNear.length > 30 && <p className="fmap-small">{showAll ? <button type="button" className="fmap-linkbtn" onClick={() => setShowAll(false)}>Show fewer</button> : <>Showing {me ? "the nearest" : "the first"} 30 of {placesNear.length}. <button type="button" className="fmap-linkbtn" onClick={() => setShowAll(true)}>Show all {placesNear.length}</button></>}</p>}
             </div>
         )}
-        {other && <ExperienceForm experience={experience} />}
+        {other && <ExperienceForm experience={experience} chosen={chosen} />}
         {!other && <EnquiryForm mode={mode} country={pickCountry} setCountry={setPickCountry} cards={cards} where={where} selected={selected} setSelected={setSelected} vplace={vplace} />}
         <p className="fmap-note">
           {DROPZONES.length} dropzones and {TUNNELS.length} wind tunnels so far, most in the USA and Europe, more being added. Pins are placed by town, so they are approximate. Prices are in dollars, taken from our own research in November 2026 and not rechecked on each dropzone&apos;s site, except where marked. Other currencies are converted at the November 2026 rate. Please confirm every price and date with the dropzone. Learn to skydive shows only dropzones whose own site mentions student training (such as AFF or static line). Tandem shows only where the dropzone&apos;s site mentions it. Some dropzones were found through OpenStreetMap and confirmed on their own websites. Map data from OpenStreetMap contributors.

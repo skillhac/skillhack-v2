@@ -4,19 +4,20 @@ import { useState } from "react";
 import { submitForm, fallbackLinks, WHATSAPP_GROUP } from "@/lib/submitForm";
 
 const LABEL = { scuba: "Scuba diving", paragliding: "Paragliding", skydiving: "Skydiving" };
-const DATE_LABEL = { scuba: "Dive date", paragliding: "Jump date", skydiving: "Jump date" };
+const rate = (d) => (d.r != null ? `${Number(d.r).toFixed(1)}${d.rc ? ` (${d.rc})` : ""}` : "");
 
-export default function ExperienceForm({ experience }) {
+export default function ExperienceForm({ experience, chosen = [] }) {
   const [what, setWhat] = useState(LABEL[experience]);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(null);
   const [sent, setSent] = useState(false);
   const needBody = what !== "Scuba diving";
   const subject = `${what} enquiry`;
+  const picked = chosen.length > 0;
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    if (sending) return;
+    if (sending || !picked) return;
     const form = e.currentTarget;
     if (typeof navigator !== "undefined" && !navigator.onLine) { setFailed(fallbackLinks(subject, form)); return; }
     setSending(true);
@@ -31,9 +32,30 @@ export default function ExperienceForm({ experience }) {
   return (
     <div className="fmap-enq-wrap" id="book">
       <h2 className="fmap-title">Send an enquiry</h2>
-      <p className="fmap-sub">This sends me an enquiry only. It is not a booking. Tell me who you are and what you want to do, and I will write back personally.</p>
+      <p className="fmap-sub">This sends me an enquiry only. It is not a booking. Pick a place from the list above, tell me who you are and what you want to do, and I will write back personally.</p>
       <form className="skydive-form" onSubmit={onSubmit} key={experience}>
         <input type="text" name="_honey" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
+        <input type="hidden" name="venue_names" value={chosen.map((c) => c.n).join("; ")} />
+        <input type="hidden" name="venue_count" value={chosen.length} />
+        <input type="hidden" name="venue_types" value={chosen.map(() => LABEL[experience]).join("; ")} />
+        <input type="hidden" name="venue_countries" value={chosen.map((c) => c.c).join("; ")} />
+        <input type="hidden" name="venue_websites" value={chosen.map((c) => c.u).join("; ")} />
+        <input type="hidden" name="venue_ratings" value={chosen.map((c) => (c.r != null ? rate(c) : "")).join("; ")} />
+        <div className="skydive-field skydive-field-full">
+          <span>Your choice</span>
+          {picked ? (
+            <ul className="fmap-chosen">
+              {chosen.map((c) => (
+                <li key={`${c.n}|${c.t}`}>
+                  {c.n}, {c.t}, {c.c}
+                  {c.r != null && <span className="fmap-rate">{rate(c)}</span>}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="fmap-small">No place picked yet. Tap a place in the list above to choose it, then send the enquiry about that place.</p>
+          )}
+        </div>
         <label className="skydive-field"><span>Name</span><input maxLength={100} type="text" name="name" required /></label>
         <label className="skydive-field"><span>Email</span><input maxLength={254} type="email" name="email" required /></label>
         <label className="skydive-field"><span>Phone number</span><input maxLength={30} type="tel" name="phone" /></label>
@@ -51,8 +73,9 @@ export default function ExperienceForm({ experience }) {
           <input type="checkbox" name="privacy_notice_acknowledged" required />
           <span>I understand that this form sends my enquiry and the details I enter to Syam through FormSubmit for delivery to his email. This is an enquiry, not a booking.</span>
         </label>
-        <button type="submit" className="btn-fund skydive-submit" disabled={sending}>{sending ? "Sending..." : "Send enquiry"}</button>
+        <button type="submit" className="btn-fund skydive-submit" disabled={sending || !picked}>{sending ? "Sending..." : "Send enquiry"}</button>
         <a className="btn-fund skydive-submit" href={WHATSAPP_GROUP} target="_blank" rel="noopener noreferrer" style={{ marginLeft: "0.8rem" }}>Send on WhatsApp</a>
+        {!picked && <p className="skydive-sending" role="status">Pick a place in the list above first. The enquiry goes out about that place.</p>}
         {sending && <p className="skydive-sending" role="status">Sending your message. This can take up to a minute, please keep this page open.</p>}
         {failed && (
           <div className="skydive-error" role="alert">
