@@ -3,7 +3,6 @@
 import Footer from "@/components/Footer";
 import { useEffect, useState } from "react";
 import DropzoneMap from "@/components/DropzoneMap";
-import LearnWithMe from "@/components/LearnWithMe";
 
 export default function SkydiveClient() {
   const [tab, setTab] = useState("skydiving");
@@ -293,7 +292,6 @@ export default function SkydiveClient() {
 
           </>
         ) : null}
-        <LearnWithMe />
       </main>
       <Footer />
     </div>

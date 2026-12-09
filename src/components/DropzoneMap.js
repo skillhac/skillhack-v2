@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 import { DROPZONES, TUNNELS } from "@/data/dropzones";
+import ExperienceForm from "@/components/ExperienceForm";
 import { EXPERIENCES } from "@/data/experiences";
 import EnquiryForm from "@/components/EnquiryForm";
 
@@ -212,10 +213,23 @@ export default function DropzoneMap({ experience = "skydiving" }) {
           </filter>
         </svg>
         <div className="fmap-mapbox"><div className="fmap-map" ref={el}></div>{hint && <div className="fmap-hint">Use two fingers to move and zoom the map</div>}</div>
-        <div className="fmap-key" role="group" aria-label="Show on the map">
-          <button type="button" disabled={mode === "tunnel"} className={show === "dz" ? "on" : ""} aria-pressed={show === "dz"} onClick={() => setShow(show === "dz" ? "both" : "dz")}><span className="fmap-pin fmap-pin-dz"></span> Dropzone</button>
-          <button type="button" disabled={mode === "tandem"} className={show === "tn" ? "on" : ""} aria-pressed={show === "tn"} onClick={() => setShow(show === "tn" ? "both" : "tn")}><span className="fmap-pin fmap-pin-tn"></span> Wind tunnel</button>
-          <span className="fmap-keyhint">{show === "both" ? "Tap one to show only that kind. Tap it again to show both." : "Tap it again to show both."}</span>
+        <div className="fmap-key" role="group" aria-label="Map symbols">
+          {other ? (
+            <>
+              <span className="fmap-keyitem fmap-keydim"><span className="fmap-pin fmap-pin-dz"></span> Dropzone</span>
+              <span className="fmap-keyitem fmap-keydim"><span className="fmap-pin fmap-pin-tn"></span> Wind tunnel</span>
+              <span className={"fmap-keyitem" + (experience === "scuba" ? "" : " fmap-keydim")}><span className="fmap-pin fmap-pin-sp fmap-key-sym"></span> Scuba diving</span>
+              <span className={"fmap-keyitem" + (experience === "paragliding" ? "" : " fmap-keydim")}><span className="fmap-pin fmap-pin-ac fmap-key-sym"></span> Paragliding</span>
+            </>
+          ) : (
+            <>
+              <button type="button" disabled={mode === "tunnel"} className={show === "dz" ? "on" : ""} aria-pressed={show === "dz"} onClick={() => setShow(show === "dz" ? "both" : "dz")}><span className="fmap-pin fmap-pin-dz"></span> Dropzone</button>
+              <button type="button" disabled={mode === "tandem"} className={show === "tn" ? "on" : ""} aria-pressed={show === "tn"} onClick={() => setShow(show === "tn" ? "both" : "tn")}><span className="fmap-pin fmap-pin-tn"></span> Wind tunnel</button>
+              <span className="fmap-keyitem fmap-keydim"><span className="fmap-pin fmap-pin-sp fmap-key-sym"></span> Scuba diving</span>
+              <span className="fmap-keyitem fmap-keydim"><span className="fmap-pin fmap-pin-ac fmap-key-sym"></span> Paragliding</span>
+              <span className="fmap-keyhint">{show === "both" ? "Tap one to show only that kind. Tap it again to show both." : "Tap it again to show both."}</span>
+            </>
+          )}
         </div>
 
         {other && (
@@ -224,9 +238,9 @@ export default function DropzoneMap({ experience = "skydiving" }) {
             <ul className="fmap-places">
               {places.map((d) => <li key={d.n + d.t}><a href={d.u} target="_blank" rel="noopener noreferrer">{d.n}</a>, {d.t}, {d.c}</li>)}
             </ul>
-            <p><a className="btn-fund" href="/speaking">Send me an enquiry</a></p>
-          </div>
+            </div>
         )}
+        {other && <ExperienceForm experience={experience} />}
         {!other && <EnquiryForm mode={mode} country={pickCountry} setCountry={setPickCountry} cards={cards} where={where} selected={selected} setSelected={setSelected} vplace={vplace} />}
         <p className="fmap-note">
           {DROPZONES.length} dropzones and {TUNNELS.length} wind tunnels so far, most in the USA and Europe, more being added. Pins are placed by town, so they are approximate. Prices are in dollars, taken from our own research in November 2026 and not rechecked on each dropzone&apos;s site, except where marked. Other currencies are converted at the November 2026 rate. Please confirm every price and date with the dropzone. Learn to skydive shows only dropzones whose own site mentions student training (such as AFF or static line). Tandem shows only where the dropzone&apos;s site mentions it. Some dropzones were found through OpenStreetMap and confirmed on their own websites. Map data from OpenStreetMap contributors.

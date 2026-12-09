@@ -49,7 +49,7 @@ export default function Loader() {
     };
 
     // Other pages are fetched in the background so they open fast later.
-    const PAGES = ["/", "/journey/", "/learn/", "/gallery/", "/skydive/", "/news/", "/speaking/", "/about/"];
+    const PAGES = ["/", "/journey/", "/gallery/", "/skydive/", "/news/", "/speaking/", "/about/"];
     let pagesSettled = 0;
     // On slow links skip the background page fetches so the videos and page code get all the bandwidth.
     if (slowLink()) { pagesSettled = PAGES.length; }
