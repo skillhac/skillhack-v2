@@ -6973,3 +6973,6 @@ html.nav-hidden .lang-pill { opacity: 0; pointer-events: none; }
   font-size: 0.82rem; font-weight: 700; line-height: 1.6;
   font-variant-numeric: tabular-nums; letter-spacing: 0; align-self: center; padding-right: 1px;
 }
+
+/* 2026-12-11: the sponsor strip and the ladder share the same content edge as every other section */
+.sponsor-strip-section, .mission-intro { padding-left: 0 !important; padding-right: 0 !important; }
