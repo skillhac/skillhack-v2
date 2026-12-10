@@ -6942,3 +6942,34 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 .skydive-page .fmap .fmap-more, .skydive-page .fmap .fmap-chosen, .skydive-page .fmap .fmap-msg {
   padding-right: calc(var(--cluster-w, 0px) + 12px);
 }
+
+/* ---- 2026-12-11 hotfixes (mirrored from the shipped build) ----
+   1. The language globe hides only when the nav is hidden, and an invisible globe is not clickable.
+   2. Content keeps a right rail so the pinned cluster and the follow panel never sit over body text.
+   3. On phones the open follow panel is a bottom sheet, not a card over the copy.
+   4. Follow rows: label on one left edge, count right-aligned on one right edge, icon flush right,
+      counts set at the row's own size and weight so digits and the K share one baseline. */
+html.nav-hidden .lang-pill { opacity: 0; pointer-events: none; }
+.float-cluster.idle { opacity: 0; }
+@media (min-width: 701px) {
+  :root { --rail: max(calc(var(--cluster-w, 120px) + 26px), 216px); }
+  body > section:not(.hero):not(.featured-video-section):not(.stats-ticker-bar),
+  body > footer,
+  main { padding-right: var(--rail) !important; }
+}
+@media (max-width: 700px) {
+  .social-strip.open { left: 0; right: 0; bottom: 0; top: auto; transform: none; width: 100%; opacity: 1; }
+  .social-strip.open > .social-strip-toggle { display: none; }
+  .social-strip.open .social-strip-icons {
+    position: static; opacity: 1; visibility: visible; pointer-events: auto; transform: none;
+    width: 100%; min-width: 0; border-radius: 18px 18px 0 0; padding: 10px 14px 16px; background: #0b0b0b;
+  }
+  .social-strip.open .social-strip-icons a { width: 100%; min-width: 0; }
+}
+.social-strip .social-strip-icons a { grid-template-columns: 52px 1fr 20px; column-gap: 12px; min-height: 34px; }
+.social-strip .ss-label { text-align: left; }
+.social-strip .social-strip-icons a .ss-count {
+  justify-self: stretch; text-align: right; white-space: nowrap;
+  font-size: 0.82rem; font-weight: 700; line-height: 1.6;
+  font-variant-numeric: tabular-nums; letter-spacing: 0; align-self: center; padding-right: 1px;
+}
