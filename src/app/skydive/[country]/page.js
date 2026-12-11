@@ -2,12 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { seo } from "@/lib/seo";
 import Footer from "@/components/Footer";
-import { DROPZONES, TUNNELS } from "@/data/dropzones";
+import { DROPZONES, TUNNELS, SLUGS, slugOf } from "@/data/providers";
 
 const SKIP = ["Russia", "Belarus"];
 const norm = (c) => (c === "United States" ? "USA" : c);
 const slug = (c) => c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-const COUNTRIES = [...new Set([...DROPZONES, ...TUNNELS].map((x) => norm(x.c)))].filter((c) => !SKIP.includes(c)).sort();
+const COUNTRIES = [...new Set([...DROPZONES, ...TUNNELS].map((x) => norm(x.c)))]
+  .filter((c) => !SKIP.includes(c) && SLUGS.includes(slugOf(c)))
+  .sort();
 const longName = (c) => (c === "USA" ? "the USA" : c === "UAE" ? "the United Arab Emirates" : c === "United Kingdom" ? "the United Kingdom" : c === "Netherlands" ? "the Netherlands" : c === "Philippines" ? "the Philippines" : c);
 
 export const dynamicParams = false;

@@ -8,13 +8,12 @@ export const metadata = seo({
   path: "/terms/",
 });
 
-export default function TermsPage() {
+export default function Page() {
   return (
     <>
       <main className="terms-main">
         <h1 className="terms-title">Terms and Conditions</h1>
         <p className="terms-updated">Last updated: December 10, 2026. This plain-language template is not legal advice and has not been reviewed by a lawyer.</p>
-
         <TermsBody />
       </main>
       <Footer />

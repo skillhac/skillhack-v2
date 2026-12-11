@@ -1,35 +1,102 @@
 export function TermsBody() {
   return (
     <div className="terms-body">
-      <h2>About this website</h2>
-      <p>This is the personal website of Syam Kumar S S, based in Thiruvananthapuram, Keralam, India. It shares information about his story, skydiving, speaking enquiries and mission. The site is informational. Sending a form does not make a booking, create a contract, reserve a place or confirm a price or date.</p>
-
-      <h2>Information may change</h2>
-      <p>Stories, plans, records, venue listings, prices and other details are shared in good faith and may change or be out of date. Check important details with the original source or service provider. A venue listing is not a recommendation, approval, safety assessment or promise that the venue is available or suitable for you.</p>
-
-      <h2>Skydiving and other activities</h2>
-      <p>Skydiving, wingsuit flying, paragliding, wind-tunnel flying and related activities can cause serious injury or death. Read the <a href="/skydiving-risk/">Risk and Medical Notice</a>. Site content is not medical, training or safety advice. Syam is a skydiver, not an instructor, examiner, rigger, doctor or coach. Training, medical decisions, licensing, equipment and safety decisions belong to qualified professionals and the relevant operator or governing body.</p>
-
-      <h2>Enquiries and operators</h2>
-      <p>Forms send an enquiry to Syam through Web3Forms for delivery to his email. They do not themselves send your personal details to a dropzone or wind tunnel, and do not book or enrol you. Any later introduction or referral will be handled separately. Operators set their own prices, availability, eligibility, training, safety, cancellation and refund terms. Contact the operator directly and read its terms before making plans or paying it.</p>
-
-      <h2>External websites and services</h2>
-      <p>This site links to services such as social networks, YouTube, WhatsApp, Buy Me a Coffee and venue websites. Those services are operated by others and have their own terms, privacy notices and availability. A link is not an endorsement. We do not control what those services or third parties do.</p>
-
-      <h2>Support</h2>
-      <p>The site does not take payments. Voluntary support is available only through the linked Buy Me a Coffee service. That service handles the transaction under its own terms. Support is not a purchase of a service, does not reserve a booking and is not represented here as tax-deductible or as a donation to a registered charity. Check the platform's terms and any applicable tax rules before contributing.</p>
-
-      <h2>Content and permission</h2>
-      <p>Unless a credit or other notice says otherwise, site material is owned by Syam Kumar S S or used with permission. You may share a link to a page. Do not copy, republish or use material in another work without permission from the relevant rights holder. Third-party names, marks, photos, articles and videos remain with their owners.</p>
-
-      <h2>Liability and your rights</h2>
-      <p>To the extent the law allows, the site and its information are provided without a promise that they will always be complete, current or available. Nothing in these terms excludes or limits a right or liability that cannot lawfully be excluded or limited. Syam is not responsible for independent services or operators, subject to any responsibility imposed by law.</p>
-
-      <h2>Governing law</h2>
-      <p>These terms are governed by the laws of India. This does not take away any non-waivable rights or mandatory protections that apply to you where you live.</p>
-
-      <h2>Contact</h2>
-      <p>Questions about this website or these terms: <a href="mailto:skillhac@gmail.com">skillhac@gmail.com</a></p>
+      <h2>About this site
+      </h2>
+      <p>This is the personal website of Syam Kumar S S. He lives in Thiruvananthapuram, Kerala, India. The site shares his story, his skydiving and scuba diving, his speaking and his 43,000 ft mission. It is an information and enquiry site.
+      </p>
+      <h2>What this site does
+      </h2>
+      <p>The site describes activities and lists operators. Both forms send an enquiry to Syam through Web3Forms and deliver it to his email. A form does not book a place, hold a date, confirm a price or create a contract. Syam reads the enquiry and arranges the booking with the operator. The operator quotes it, confirms it and delivers the activity. No payment is taken on this site, and no place is held until the operator confirms.
+      </p>
+      <h2>Money, refunds and returns
+      </h2>
+      <p>No payment is taken on this site. Donations are handled by 
+      <a href="https://buymeacoffee.com/skillhace" target="_blank" rel="noopener noreferrer">Buy Me a Coffee
+      </a>, and speaking fees are invoiced directly by Syam. The shop is not open yet.
+      </p>
+      <p>What happens to money you send, what can be refunded, how to return an item and how to complain are all set out in the 
+      <a href="/refund-and-return/">Refund and Return Policy
+      </a>. That policy forms part of these terms.
+      </p>
+      <p>No cancellation charge is applied to a consumer unless a similar charge would be borne by Syam if he cancelled the same order.
+      </p>
+      <h2>Activities and risk
+      </h2>
+      <p>Skydiving, wingsuit flying, paragliding, scuba diving and wind tunnel flying can cause serious injury, permanent disability or death. These risks stay even with training, good equipment and careful operators. Nothing on this site removes them. Read the 
+      <a href="/skydiving-risk/">Risk and Medical Notice
+      </a> before you enquire. Nothing on this site is medical advice, training advice or a safety procedure. Syam is a skydiver and a scuba diver. He is not an instructor, examiner, rigger, dive professional, doctor or coach.
+      </p>
+      <h2>Medical declaration for skydiving and wind tunnel flying
+      </h2>
+      <p>A tandem skydive, a solo jump and wind tunnel flying ask different things of the body. Tell the operator before you book if you have or have had any of these: a heart condition or high blood pressure; epilepsy or fainting; diabetes; asthma or another breathing condition; a recent operation; a back, neck, joint or bone problem; pregnancy; any medicine that affects alertness; any condition that limits movement or balance. A disclosed condition may stop the jump. The operator's medical form and briefing decide. Answer it honestly and completely.
+      </p>
+      <h2>Medical declaration for paragliding
+      </h2>
+      <p>Paragliding is a flight activity with its own demands. Tell the school before you book if you have or have had any of these: a heart condition; epilepsy or fainting; a recent operation; a back, hip or shoulder problem; pregnancy; any condition that limits your ability to run a few steps or to sit in a harness for the flight; any medicine that affects alertness. Tell the school your weight and height when you book. A disclosed condition may stop the flight. The school's medical form and briefing decide.
+      </p>
+      <h2>Medical declaration for scuba diving
+      </h2>
+      <p>Diving has its own declaration and it is not the same as the jump declaration. Tell the dive centre before you book if you have or have had any of these: an ear or sinus problem; a lung condition including asthma; a heart condition; epilepsy or fainting; diabetes; pregnancy; a recent operation; a history of pneumothorax; anxiety or panic attacks; any medicine that affects alertness. Do not dive with a cold or a blocked ear. A doctor's clearance is often required and some conditions stop diving completely. The dive centre's medical questionnaire decides. Answer it honestly and completely.
+      </p>
+      <h2>Age, weight and certification
+      </h2>
+      <p>Every operator sets its own limits and the site does not set, check or guarantee them. The operator will usually check: a minimum age, and a parent's or guardian's consent if you are under 18; your weight and height against the harness, canopy or aircraft; your licence level and logged jumps for solo or high altitude work; your dive certification card and logged dives for scuba. Confirm the limits with the operator before you pay anything.
+      </p>
+      <h2>Enquiries and payment
+      </h2>
+      <p>No payment is taken on this site. There is no card field, no checkout and no deposit. The operator invoices you under its own terms. Support through Buy Me a Coffee is voluntary. It is not a payment for an activity, it reserves nothing and it is not a charitable donation.
+      </p>
+      <h2>Cancellation, weather and rebooking
+      </h2>
+      <p>Weather, wind, cloud, aircraft serviceability and safety calls can stop an activity at short notice. The operator's cancellation, refund, rebooking and no-show terms apply. They are not this site's terms. Ask for them in writing before you pay. Keep travel and accommodation flexible where you can.
+      </p>
+      <h2>Insurance
+      </h2>
+      <p>Many operators require travel or activity insurance that covers what you are doing, and many do not insure you themselves. Arrange your own cover and check that it names skydiving, paragliding or scuba as applicable. Do not assume the operator's cover protects you.
+      </p>
+      <h2>Photography and video
+      </h2>
+      <p>Operators often film jumps and dives. Footage may appear on this site, on social media and in talks. If you do not want your image used, tell the operator and Syam in writing before the activity. If you appear in something already published and want it removed, email 
+      <a href="mailto:skillhac@gmail.com">skillhac@gmail.com
+      </a> and he will review it.
+      </p>
+      <h2>Listings and information
+      </h2>
+      <p>Operator and venue listings are for discovery. They may be incomplete, approximate or out of date. A listing is not an endorsement, a safety assessment or a promise of availability. Prices, schedules and records on this site are shared in good faith and may change. Check anything important with the operator.
+      </p>
+      <h2>External links
+      </h2>
+      <p>The site links to social networks, YouTube, WhatsApp, Buy Me a Coffee, map services and operator websites. Those services belong to others and have their own terms and privacy notices. A link is not an endorsement.
+      </p>
+      <h2>Liability
+      </h2>
+      <p>To the extent the law allows, this site and its information come without a promise of completeness, accuracy or availability. Syam is not responsible for an independent operator's acts, omissions, equipment, staff or decisions. Nothing in these terms excludes a right or a liability that cannot lawfully be excluded, including any right you have under consumer law where you live.
+      </p>
+      <h2>Governing law
+      </h2>
+      <p>These terms are governed by the laws of India. The courts of Kerala have jurisdiction. This does not remove a mandatory protection you have where you live, including any right under the consumer law that applies to you.
+      </p>
+      <h2>Contact and complaints
+      </h2>
+      <p>Email 
+      <a href="mailto:skillhac@gmail.com">skillhac@gmail.com
+      </a>. For a complaint about an activity, complain to the operator first, since the operator delivered it. If that does not settle it, email the address above with the operator's name, the date and what happened.
+      </p>
+      <p>The grievance officer is Syam Kumar S S, Grievance Officer, skillhac.com, reachable at 
+      <a href="mailto:skillhac@gmail.com">skillhac@gmail.com
+      </a> or at Sandhya Bhavan, Moongode PO, Peyad, Thiruvananthapuram, Keralam 695573, India. Every complaint is acknowledged within 48 hours and resolved within one month of receipt, and you are given a reference number so you can follow it.
+      </p>
+      <p>If the answer does not settle it, the National Consumer Helpline is free on 1915 or at 
+      <a href="https://consumerhelpline.gov.in" target="_blank" rel="noopener noreferrer">consumerhelpline.gov.in
+      </a>.
+      </p>
+      <h2>Privacy and personal data
+      </h2>
+      <p>Personal data sent through this site is handled as described in the 
+      <a href="/privacy/">Privacy Policy
+      </a>, which forms part of these terms. That policy sets out what is collected, why, for how long, and how to ask for it to be corrected or erased.
+      </p>
     </div>
   );
 }
@@ -37,52 +104,142 @@ export function TermsBody() {
 export function PrivacyBody() {
   return (
     <div className="terms-body">
-      <h2>Who is responsible</h2>
-      <p>This policy describes how Syam Kumar S S handles information connected with skillhac.com. For privacy questions or requests, email <a href="mailto:skillhac@gmail.com">skillhac@gmail.com</a>. This policy is a plain-language information notice, not legal advice. Privacy laws and rights depend on where you live and which law applies.</p>
-
-      <h2>What the website does and does not do</h2>
-      <p>The website has no visitor account system, does not sell products or take payments, and does not intentionally run advertising or visitor analytics. It does not operate a server-side database of form submissions. If you send a form, the message is processed by Web3Forms and delivered to Syam's Gmail inbox. The website itself does not forward your form's personal details to a venue.</p>
-
-      <h2>Information you choose to send</h2>
-      <p><strong>Skydiving enquiry form:</strong> name and email are required; phone, preferred date, age, weight and message are optional. The form also includes the venues you select, their public listing details, a reference code, and the place information displayed by the map if you searched for a place or used location lookup. Do not include medical records or sensitive information in the message.</p>
-      <p><strong>Speaking enquiry form:</strong> name and email are required; phone, organisation, event date, event city and message are optional.</p>
-      <p>If you contact Syam by email or WhatsApp, the service you use supplies your message and contact details. The website does not control that service.</p>
-
-      <h2>Why the form information is used</h2>
-      <p>Form information is used to receive, understand and answer your enquiry, and to follow up about that enquiry. Form messages are sent to Web3Forms so it can deliver them to Syam's Gmail inbox. Web3Forms acts as a processor for this, and Google may process the information to provide its service. Web3Forms also sends the IP address and email address of the person submitting the form to its spam-prevention services, CleanTalk and Akismet. Their own privacy terms also apply.</p>
-
-      <h2>Form delivery and third parties</h2>
-      <p>When you submit a form, the information in it is sent over the internet to Web3Forms and forwarded to Syam's Gmail inbox. Those providers may process or store it on systems in locations different from yours or from India. Web3Forms says it operates from India and uses Amazon Web Services, Cloudflare and Hetzner infrastructure. The privacy policy for Web3Forms is at web3forms.com/privacy; Google's privacy policy is at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>. The form code does not send your name, email, phone or message to selected venues. If Syam later proposes sharing your contact details with an operator, he should ask you separately first.</p>
-
-      <h2>Map and location features</h2>
-      <p>The map loads map tiles from OpenStreetMap when you view or zoom the map. This can disclose your IP address and the map areas requested to that service. A place search sends the search text to OpenStreetMap's Nominatim service and, if needed, Photon. If you choose "Use my location", your browser asks permission. After permission, the map uses your coordinates in your browser and sends latitude and longitude to Photon's reverse-geocoding service to find a nearby place name. The form submission includes the place text or approximate place label produced by the feature, not the raw coordinates. These outside services may receive technical data such as your IP address and keep their own logs under their policies. Read the <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap notice</a> and <a href="https://www.komoot.com/privacy" target="_blank" rel="noopener noreferrer">Komoot privacy notice</a>.</p>
-
-      <h2>Fonts, translation, videos and social counts</h2>
-      <p><strong>Fonts:</strong> the site requests fonts from Google Fonts, so Google may receive technical request data such as your IP address and browser information.</p>
-      <p><strong>Optional translation:</strong> if you choose a language other than English, the page loads Google Translate and sets a "googtrans" cookie to remember that choice. Google may receive technical data and page text needed to translate what you view. Choosing English removes the site's translation cookie and stored language choice. Machine translation may be inaccurate; English is the reference text for these pages.</p>
-      <p><strong>Videos:</strong> some pages load YouTube thumbnail images from YouTube. When you choose to play an embedded video, the site loads YouTube's privacy-enhanced player. YouTube may receive technical data when its images or player load and applies its own terms and privacy policy.</p>
-      <p><strong>Social counts:</strong> the floating social panel requests public profile-count information from Bluesky's public API. Bluesky may receive your IP address and request information. Other displayed counts come from a local site file.</p>
-
-      <h2>Hosting and device storage</h2>
-      <p>The site is hosted through GitHub Pages. GitHub and the network services used to deliver the site may process technical information such as an IP address, browser details, requested page and security logs under their own policies. Syam does not have access to GitHub's routine hosting logs through this site. The site also uses browser storage for preferences or temporary functions, including the selected language and whether the opening animation has already played in your session. The optional translation sets the "googtrans" cookie described above. These features are not used by Syam to identify you.</p>
-
-      <h2>Links and voluntary support</h2>
-      <p>Following a link to a social network, WhatsApp, a venue, YouTube or Buy Me a Coffee takes you to a separate service. Its operator may collect information under its own notice. Buy Me a Coffee handles any support payment; payment-card or bank details are not submitted to this website.</p>
-
-      <h2>How long enquiry messages are kept</h2>
-      <p>Enquiry messages and their details are kept for 12 months after the last contact, then Syam deletes his copy. Web3Forms, Gmail and other independent services may keep their own copies or logs under their retention rules. Web3Forms says it keeps form submission data for a maximum of three years, unless a shorter period applies, after which it deletes it automatically. A request to delete information from Syam's inbox does not automatically delete copies held by those providers.</p>
-
-      <h2>Your choices and privacy requests</h2>
-      <p>You can choose not to use the forms, deny browser location access, use English without optional translation, or leave the map and follow-up links unused. Email <a href="mailto:skillhac@gmail.com">skillhac@gmail.com</a> to ask about information Syam holds, request correction or deletion, or raise a privacy concern. He will review and respond as reasonably practicable. Applicable legal rights and complaint routes vary by jurisdiction and commencement of the relevant laws. This notice does not promise a right or remedy beyond what applies under law, and it does not limit any right you have under applicable law.</p>
-
-      <h2>Children</h2>
-      <p>The enquiry forms are intended for people who can make their own enquiry. If you are under 18, ask a parent or guardian to help before sending personal information. If you believe a child has sent information, contact Syam at the email above so he can review and delete his copy where appropriate.</p>
-
-      <h2>Security</h2>
-      <p>Pages and form delivery use HTTPS. Syam does not control the security of the internet or the independent providers that handle form delivery, email, hosting, maps, translation, videos or social data. Please send only information needed for your enquiry and do not send medical records.</p>
-
-      <h2>Changes to this notice</h2>
-      <p>This notice may be updated when the website or its services change. The date at the top shows the latest revision.</p>
+      <h2>Who is responsible
+      </h2>
+      <p>This policy describes how Syam Kumar S S handles information connected with skillhac.com. For privacy questions or requests, email 
+      <a href="mailto:skillhac@gmail.com">skillhac@gmail.com
+      </a>. This policy is a plain-language information notice, not legal advice. Privacy laws and rights depend on where you live and which law applies.
+      </p>
+      <h2>The lawful basis for handling your information
+      </h2>
+      <p>When you send a form on this site, you are choosing to give Syam your name, email address and the details in the form, so that he can answer you. The lawful basis for handling that information is your consent, given by the clear act of sending the form. There is no other basis claimed for it: it is not sold, not used for advertising, and not used to profile you.
+      </p>
+      <p>You can withdraw that consent at any time by emailing 
+      <a href="mailto:skillhac@gmail.com">skillhac@gmail.com
+      </a> and asking for your enquiry to be deleted. Withdrawal does not affect anything done before it.
+      </p>
+      <h2>What you are told before you send
+      </h2>
+      <p>Before you send a form, you are told what is collected, why, who processes it, how long it is kept, and how to ask for it to be corrected or erased. That information is on this page, and a short notice next to each form points to it.
+      </p>
+      <p>Do not send medical records, identity documents, card numbers or passwords through a form or by email. If you send more than is needed, Syam may delete the extra without reading it.
+      </p>
+      <h2>What the website does and does not do
+      </h2>
+      <p>The website has no visitor accounts. It does not sell products or take payments. It does not run advertising or visitor analytics. It does not operate a server-side database of form submissions. If you send a form, the message is processed by Web3Forms and delivered to Syam's Gmail inbox. The website itself does not forward your form's personal details to a venue.
+      </p>
+      <h2>Information you choose to send
+      </h2>
+      <p>
+      <strong>Skydiving enquiry form:
+      </strong> name and email are required; phone, preferred date, age, weight and message are optional. The form also includes the venues you select, their public listing details, a reference code, and the place information displayed by the map if you searched for a place or used location lookup. Do not include medical records or sensitive information in the message.
+      </p>
+      <p>
+      <strong>Speaking enquiry form:
+      </strong> name and email are required; phone, organisation, event date, event city and message are optional.
+      </p>
+      <p>If you contact Syam by email or WhatsApp, the service you use supplies your message and contact details. The website does not control that service.
+      </p>
+      <h2>Why the form information is used
+      </h2>
+      <p>Form information is used to answer your enquiry and to follow up on it. Form messages are sent to Web3Forms so it can deliver them to Syam's Gmail inbox. Web3Forms acts as a processor for this, and Google may process the information to provide its service. Web3Forms also sends the IP address and email address of the person submitting the form to its spam-prevention services, CleanTalk and Akismet. Their own privacy terms also apply.
+      </p>
+      <h2>Form delivery and third parties
+      </h2>
+      <p>When you submit a form, its contents go to Web3Forms and then to Syam's Gmail inbox. Those providers may process or store it on systems in locations different from yours or from India. Web3Forms says it operates from India and uses Amazon Web Services, Cloudflare and Hetzner infrastructure. The privacy policy for Web3Forms is at web3forms.com/privacy; Google's privacy policy is at 
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy
+      </a>. The form code does not send your name, email, phone or message to selected venues. If Syam later proposes sharing your contact details with an operator, he should ask you separately first.
+      </p>
+      <h2>Processors and where data goes
+      </h2>
+      <p>Web3Forms delivers the forms and acts on Syam's instructions, so it is a processor, not an independent user of your data. Google handles the mailbox the forms arrive in. Both may process and store data outside India, including in the United States. India's data protection law allows this unless the Government restricts a particular country, and no such restriction applies to these providers today.
+      </p>
+      <p>The website itself runs no database and no analytics. It sets no advertising cookies.
+      </p>
+      <h2>Map and location features
+      </h2>
+      <p>The map loads tiles from OpenStreetMap when you view or zoom it. This can disclose your IP address and the map areas requested to that service. A place search sends the search text to OpenStreetMap's Nominatim service and, if needed, Photon. If you choose "Use my location", your browser asks permission. After permission, the map uses your coordinates in your browser and sends latitude and longitude to Photon's reverse-geocoding service to find a nearby place name. The form submission includes the place text or approximate place label produced by the feature, not the raw coordinates. These outside services may receive technical data such as your IP address and keep their own logs under their policies. Read the 
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap notice
+      </a> and 
+      <a href="https://www.komoot.com/privacy" target="_blank" rel="noopener noreferrer">Komoot privacy notice
+      </a>.
+      </p>
+      <h2>Fonts, translation, videos and social counts
+      </h2>
+      <p>
+      <strong>Fonts:
+      </strong> the site requests fonts from Google Fonts, so Google may receive technical request data such as your IP address and browser information.
+      </p>
+      <p>
+      <strong>Optional translation:
+      </strong> if you choose a language other than English, the page loads Google Translate and sets a "googtrans" cookie to remember that choice. Google may receive technical data and page text needed to translate what you view. Choosing English removes the site's translation cookie and stored language choice. Machine translation may be inaccurate; English is the reference text for these pages.
+      </p>
+      <p>
+      <strong>Videos:
+      </strong> some pages load YouTube thumbnail images from YouTube. When you choose to play an embedded video, the site loads YouTube's privacy-enhanced player. YouTube may receive technical data when its images or player load and applies its own terms and privacy policy.
+      </p>
+      <p>
+      <strong>Social counts:
+      </strong> the floating social panel requests public profile-count information from Bluesky's public API. Bluesky may receive your IP address and request information. Other displayed counts come from a local site file.
+      </p>
+      <h2>Hosting and device storage
+      </h2>
+      <p>The site is hosted through GitHub Pages. GitHub and the network services used to deliver the site may process technical information such as an IP address, browser details, requested page and security logs under their own policies. Syam does not have access to GitHub's routine hosting logs through this site. The site also uses browser storage for preferences or temporary functions, including the selected language and whether the opening animation has already played in your session. The optional translation sets the "googtrans" cookie described above. These features are not used by Syam to identify you.
+      </p>
+      <h2>Links and voluntary support
+      </h2>
+      <p>Following a link to a social network, WhatsApp, a venue, YouTube or Buy Me a Coffee takes you to a separate service. Its operator may collect information under its own notice. Buy Me a Coffee handles any support payment; payment-card or bank details are not submitted to this website.
+      </p>
+      <h2>How long enquiry messages are kept
+      </h2>
+      <p>Enquiry messages and their details are kept for 12 months after the last contact. After that Syam deletes his copy.
+      </p>
+      <p>You can ask for your enquiry to be deleted sooner, at any time. When you do, Syam erases his copy and asks the processors he uses to erase theirs, unless a law requires a record to be kept. Email 
+      <a href="mailto:skillhac@gmail.com">skillhac@gmail.com
+      </a> to ask.
+      </p>
+      <p>Web3Forms, Gmail and other independent services may keep their own copies or logs under their retention rules. Web3Forms says it keeps form submission data for a maximum of three years, unless a shorter period applies, after which it deletes it automatically. A request to delete information from Syam's inbox does not automatically delete copies held by those providers, which is why he asks them as well.
+      </p>
+      <h2>Your choices and privacy requests
+      </h2>
+      <p>You can choose not to use the forms, deny browser location access, use English without the optional translation, or leave the map and the follow up links unused.
+      </p>
+      <p>You can email 
+      <a href="mailto:skillhac@gmail.com">skillhac@gmail.com
+      </a> to ask what information Syam holds about you, to have it corrected, to have it erased, to withdraw your consent, or to nominate someone to exercise these rights for you if you die or become unable to act. He will reply within 30 days.
+      </p>
+      <p>If you are not satisfied with the answer, you can complain to the grievance officer named below, and after that to the Data Protection Board of India, which is the authority that hears complaints under India's data protection law.
+      </p>
+      <p>This notice does not limit any right you have under the law that applies to you.
+      </p>
+      <h2>Children
+      </h2>
+      <p>The enquiry forms are for people who can make their own enquiry. Under India's data protection law a person below 18 is a child, and a child's personal data may only be handled with the verifiable consent of a parent or guardian.
+      </p>
+      <p>This site has no way to check a parent's or guardian's consent, so it does not invite anyone below 18 to send a form. If you are below 18, ask a parent or guardian to send the enquiry for you from their own email address, or contact Syam directly.
+      </p>
+      <p>If you believe a child has sent information, email 
+      <a href="mailto:skillhac@gmail.com">skillhac@gmail.com
+      </a> and it will be deleted. The site does not track anyone, does not run behavioural monitoring and does not show targeted advertising to anyone, including children.
+      </p>
+      <h2>Security
+      </h2>
+      <p>Pages and form delivery use HTTPS. Syam does not control the security of the internet or the independent providers that handle form delivery, email, hosting, maps, translation, videos or social data. Please send only information needed for your enquiry and do not send medical records.
+      </p>
+      <h2>Grievance officer and complaints about your data
+      </h2>
+      <p>Grievance Officer: Syam Kumar S S, Grievance Officer, skillhac.com.
+      </p>
+      <p>Email: 
+      <a href="mailto:skillhac@gmail.com">skillhac@gmail.com
+      </a>. Post: Sandhya Bhavan, Moongode PO, Peyad, Thiruvananthapuram, Keralam 695573, India.
+      </p>
+      <p>Every complaint about personal data is acknowledged within 48 hours and answered within one month of receipt, with a reference number so you can follow it. If it is not resolved to your satisfaction you can go to the Data Protection Board of India.
+      </p>
+      <h2>Changes to this notice
+      </h2>
+      <p>This notice may be updated when the website or its services change. The date at the top shows the latest revision.
+      </p>
     </div>
   );
 }
@@ -90,23 +247,153 @@ export function PrivacyBody() {
 export function RiskBody() {
   return (
     <div className="terms-body">
-      <h2>Skydiving and related activities involve serious risk</h2>
-      <p>Skydiving, wingsuit flying, paragliding, wind-tunnel flying and high-altitude activities carry risks that can include serious injury, permanent disability and death. These risks remain even when people are trained, follow procedures and use equipment. Nothing on this website removes those risks.</p>
+      <h2>Skydiving and related activities involve serious risk
+      </h2>
+      <p>Skydiving, wingsuit flying, paragliding, wind-tunnel flying and high-altitude activities carry risks that can include serious injury, permanent disability and death. These risks remain even when people are trained, follow procedures and use equipment. Nothing on this website removes those risks.
+      </p>
+      <h2>Personal experience, not instruction
+      </h2>
+      <p>Syam is a skydiver and holds a B licence. He is not an instructor, examiner, rigger, doctor or coach, and does not teach skydiving or issue licences. His story, experience, plans, equipment choices and adaptations are personal to him. They are not medical advice, training advice, a safety procedure or a recommendation for another person.
+      </p>
+      <h2>Medical and eligibility decisions
+      </h2>
+      <p>Health conditions, medicines, disability and pregnancy can affect whether an activity is safe for you. Speak with your own doctor and the relevant operator before making a decision. Only the qualified professionals and operator responsible for an activity can assess fitness, eligibility, training, equipment and local safety requirements. An operator may decline participation under its rules.
+      </p>
+      <h2>Operators and venue listings
+      </h2>
+      <p>Venue information and map listings are for discovery only. They may be incomplete, approximate or out of date, and do not mean Syam owns, runs, licenses, inspects or endorses an operator. Confirm current services, qualifications, prices, rules, insurance, medical requirements and safety arrangements directly with the operator. Each operator is responsible for its own training, aircraft, staff, equipment and decisions.
+      </p>
+      <h2>Scuba diving risk
+      </h2>
+      <p>Scuba diving carries risks that can include decompression illness, lung injury, ear and sinus injury, drowning and death. These risks stay even with training, good equipment and a careful dive centre. Depth, currents, visibility, cold, air supply and your own fitness all change the risk on the day. Never dive beyond your certification and never dive with a cold or a blocked ear. Follow the dive centre's briefing and dive plan exactly.
+      </p>
+      <h2>Paragliding risk
+      </h2>
+      <p>Paragliding carries risks that can include serious injury, permanent disability and death. Collapses, gusts, rotor behind a ridge and a bad landing can all happen to careful pilots on good equipment. Weather and terrain decide more than skill does. Fly only with a licensed school or a qualified instructor, fly within your rating, and never launch in air you do not understand. Follow the school's briefing exactly.
+      </p>
+      <h2>Plans and information may change
+      </h2>
+      <p>Any future jump, wingsuit flight, event, cost or date described on this site is a personal plan or estimate, not a guarantee that it will happen. Nothing here is an offer of instruction or a confirmed booking.
+      </p>
+      <h2>Medical declaration for divers
+      </h2>
+      <p>Diving asks a different declaration from a jump. The dive centre will ask about your ears and sinuses, your lungs including asthma, your heart, epilepsy and fainting, diabetes, pregnancy, recent operations, a history of pneumothorax, anxiety or panic attacks and any medicine that affects alertness. Some answers need a doctor's clearance. Some stop diving completely. Answer the questionnaire honestly and completely. A disclosed condition may stop the dive.
+      </p>
+      <h2>Medical declaration for paragliding
+      </h2>
+      <p>Paragliding asks its own declaration. The school will ask about your heart, epilepsy and fainting, a recent operation, your back, hips and shoulders, pregnancy, any medicine that affects alertness, and any condition that limits your ability to run a few steps or sit in a harness for the flight. It will ask for your weight and height. Some answers need a doctor's clearance, and some stop the flight. Answer honestly and completely. A disclosed condition may stop the flight, and the school's form decides.
+      </p>
+      <h2>Certification and dive rules
+      </h2>
+      <p>A dive centre will ask for your certification card and your logged dives. It may ask for a refresher if you have not dived recently. Its own rules and briefing win over anything on this site. Syam is a diver and not a dive professional. Nothing here is dive training, a dive plan or a safety procedure.
+      </p>
+      <h2>Contact
+      </h2>
+      <p>Questions about this notice: 
+      <a href="mailto:skillhac@gmail.com">skillhac@gmail.com
+      </a>
+      </p>
+    </div>
+  );
+}
 
-      <h2>Personal experience, not instruction</h2>
-      <p>Syam is a skydiver and holds a B licence. He is not an instructor, examiner, rigger, doctor or coach, and does not teach skydiving or issue licences. His story, experience, plans, equipment choices and adaptations are personal to him. They are not medical advice, training advice, a safety procedure or a recommendation for another person.</p>
-
-      <h2>Medical and eligibility decisions</h2>
-      <p>Health conditions, medicines, disability, pregnancy and other circumstances may affect whether an activity is appropriate. Speak with your own doctor and the relevant operator before making a decision. Only the qualified professionals and operator responsible for an activity can assess fitness, eligibility, training, equipment and local safety requirements. An operator may decline participation under its rules.</p>
-
-      <h2>Operators and venue listings</h2>
-      <p>Venue information and map listings are for discovery only. They may be incomplete, approximate or out of date, and do not mean Syam owns, runs, licenses, inspects or endorses an operator. Confirm current services, qualifications, prices, rules, insurance, medical requirements and safety arrangements directly with the operator. Each operator is responsible for its own training, aircraft, staff, equipment and decisions.</p>
-
-      <h2>Plans and information may change</h2>
-      <p>Any future jump, wingsuit flight, event, cost or date described on this site is a personal plan or estimate, not a guarantee that it will happen. Nothing here is an offer of instruction or a confirmed booking.</p>
-
-      <h2>Contact</h2>
-      <p>Questions about this notice: <a href="mailto:skillhac@gmail.com">skillhac@gmail.com</a></p>
+export function RefundBody() {
+  return (
+    <div className="terms-body">
+      <h2>What this page covers
+      </h2>
+      <p>This page explains what happens to money you send through this website or through the links on it: donations, anything you buy from the shop when it opens, and speaking engagements. It also explains how to complain, and who answers.
+      </p>
+      <h2>Where money goes
+      </h2>
+      <p>Nothing is paid on skillhac.com itself. This website takes no card details and holds no money.
+      </p>
+      <p>Donations go through 
+      <a href="https://buymeacoffee.com/skillhace" target="_blank" rel="noopener noreferrer">Buy Me a Coffee
+      </a>, which is a separate service with its own terms and its own refund policy. Speaking fees are invoiced directly by Syam. The shop is not open yet.
+      </p>
+      <p>Because the money is handled by Buy Me a Coffee or by bank transfer, a refund is paid back the same way it came in.
+      </p>
+      <h2>Donations
+      </h2>
+      <p>A donation is voluntary support for the mission. It is not a purchase of goods or a service, and nothing is promised in return.
+      </p>
+      <p>Donations are non-refundable. This matches Buy Me a Coffee's own published policy, which lists a refund request on a support as a reason a refund may be denied.
+      </p>
+      <p>There are two exceptions, and both are about money taken by mistake rather than a change of mind. If you were charged twice for the same donation, or if someone used your card without your permission, email 
+      <a href="mailto:skillhac@gmail.com">skillhac@gmail.com
+      </a> with the date, the amount, the payment reference from Buy Me a Coffee and what went wrong. Syam will check it and, where the payment was duplicated or unauthorised, ask Buy Me a Coffee to reverse it. Buy Me a Coffee reviews these cases itself and says an approved refund takes 5 to 7 business days to process.
+      </p>
+      <p>Nothing on this page takes away a right you have under the law where you live.
+      </p>
+      <h2>The shop, when it opens
+      </h2>
+      <p>The shop is not open yet. When it opens, these terms will apply to it and will be shown on the shop page before you pay.
+      </p>
+      <p>
+      <strong>Goods.
+      </strong> If an item arrives damaged, is defective, or is not what you ordered, email 
+      <a href="mailto:skillhac@gmail.com">skillhac@gmail.com
+      </a> within 7 days of delivery with your order reference and a photo. You choose a replacement or a refund. Return shipping for a damaged, defective or wrong item is paid by Syam. A refund is paid within 7 days of us agreeing to it.
+      </p>
+      <p>
+      <strong>Change of mind on goods.
+      </strong> You can return an unused item in its original packing within 7 days of delivery. Return shipping is paid by you. Once the item is back and checked, the refund is paid within 7 days.
+      </p>
+      <p>
+      <strong>Digital items.
+      </strong> A download or a digital file cannot be returned once it has been delivered, so it is not refundable for a change of mind. If it does not work or is not what was described, it will be fixed or refunded.
+      </p>
+      <p>Refunds go back to the payment method you used, through Buy Me a Coffee.
+      </p>
+      <p>No cancellation charge is applied to you unless a similar charge would be borne by Syam if he cancelled the same order.
+      </p>
+      <h2>Speaking engagements
+      </h2>
+      <p>A speaking booking is confirmed only when Syam confirms it to you in writing. Until then, no date is held.
+      </p>
+      <p>If the organiser cancels more than 30 days before the event, any advance already paid is refunded in full, less bank charges actually incurred.
+      </p>
+      <p>If the organiser cancels 30 days or less before the event, the advance is not refundable, because travel and preparation have already been committed.
+      </p>
+      <p>If the event is moved once, with more than 14 days notice, there is no charge.
+      </p>
+      <p>If Syam cancels for any reason, the advance is refunded in full within 7 days.
+      </p>
+      <p>Where tax applies to a fee, it is shown separately on the invoice.
+      </p>
+      <h2>How to ask for a refund or raise a complaint
+      </h2>
+      <p>Email 
+      <a href="mailto:skillhac@gmail.com">skillhac@gmail.com
+      </a> with your name, the date, the amount, the payment reference if you have one, and what went wrong.
+      </p>
+      <p>You will get a reply within 48 hours acknowledging the complaint, and a reference number so you can follow it. The complaint will be resolved within one month of the day it was received.
+      </p>
+      <p>If it is about an activity you booked through an operator, complain to the operator first, because the operator delivered the activity. If that does not settle it, email the address above.
+      </p>
+      <h2>Grievance officer
+      </h2>
+      <p>Grievance Officer: Syam Kumar S S, Grievance Officer, skillhac.com.
+      </p>
+      <p>Email: 
+      <a href="mailto:skillhac@gmail.com">skillhac@gmail.com
+      </a>
+      </p>
+      <p>Post: Sandhya Bhavan, Moongode PO, Peyad, Thiruvananthapuram, Keralam 695573, India.
+      </p>
+      <p>The grievance officer acknowledges every complaint within 48 hours and resolves it within one month from the date it was received.
+      </p>
+      <h2>If you are not satisfied
+      </h2>
+      <p>If the answer does not settle it, you can take it further at no cost through the National Consumer Helpline on 1915 or at 
+      <a href="https://consumerhelpline.gov.in" target="_blank" rel="noopener noreferrer">consumerhelpline.gov.in
+      </a>, or through the consumer commission that has jurisdiction where you live. Nothing here stops you going to a court or a commission.
+      </p>
+      <h2>Changes to this policy
+      </h2>
+      <p>This policy may be updated when the website or its services change. The date at the top shows the latest version. The version in force is the one published on the day you paid.
+      </p>
     </div>
   );
 }
