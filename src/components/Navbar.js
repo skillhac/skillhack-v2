@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
+import NavBookNow from "./NavBookNow";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -110,7 +111,7 @@ export default function Navbar() {
           <li className="nav-logo-item"><Link href="/" className="nav-logo" aria-label="Home"><img src="/images/let-him-fly-logo.webp" alt="Let Him Fly" className="nav-logo-badge nav-hit" /></Link></li>
           <li><Link href={getSectionHref("#gallery")}><span className="nav-hit">Gallery</span></Link></li>
           <li><Link href="/news"><span className="nav-hit">News</span></Link></li>
-          <li className="nav-pill-item"><Link href="/speaking" className="btn-fund nav-act">Book Now</Link></li>
+          <li className="nav-pill-item"><NavBookNow /></li>
           <li className="nav-pill-item"><a href="https://buymeacoffee.com/skillhace" target="_blank" rel="noopener noreferrer" className="btn-fund nav-act">Fuel my dream</a></li>
         </ul>
         <button
