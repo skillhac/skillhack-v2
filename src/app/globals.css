@@ -370,9 +370,14 @@ img {
 
 .nav-links {
   display: flex;
-  gap: 0;
+  gap: 32px;
   flex: 1;
   justify-content: center;
+}
+
+.nav-links a:not(.btn-fund) {
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .nav-links a {
@@ -5498,7 +5503,7 @@ body {
 .nav-logo-item {
   display: flex;
   align-items: center;
-  margin: 0 0.7rem;
+  margin: 0;
 }
 
 .nav-logo-mobile {
@@ -7003,3 +7008,7 @@ html.nav-hidden .lang-pill { opacity: 0; pointer-events: none; }
 
 /* 2026-12-11: the estimate note starts on the section edge */
 .sponsor-strip-note { max-width: none !important; width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; text-align: left !important; }
+
+/* Equal nav gaps: the row's 32px flex gap is the only spacing, so the pills sit in the same rhythm as the links (matches live). */
+.nav-links .nav-pill-item { margin-left: 0 !important; }
+.nav-links .nav-pill-item + .nav-pill-item { margin-left: 0 !important; }
