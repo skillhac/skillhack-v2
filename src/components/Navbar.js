@@ -1,12 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [bookOpen, setBookOpen] = useState(false);
+  const [bookPos, setBookPos] = useState(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  const bookBtnRef = useRef(null);
+  const openBook = () => {
+    const el = bookBtnRef.current;
+    if (el) {
+      const r = el.getBoundingClientRect();
+      setBookPos({ left: Math.round(r.left + r.width / 2), top: Math.round(r.bottom + 8) });
+    }
+    setBookOpen(true);
+  };
   const navbarRef = useRef(null);
   const hamburgerRef = useRef(null);
   const pathname = usePathname();
@@ -111,15 +124,16 @@ export default function Navbar() {
           <li className="nav-logo-item"><Link href="/" className="nav-logo" aria-label="Home"><img src="/images/let-him-fly-logo.webp" alt="Let Him Fly" className="nav-logo-badge nav-hit" /></Link></li>
           <li><Link href={getSectionHref("#gallery")}><span className="nav-hit">Gallery</span></Link></li>
           <li><Link href="/news"><span className="nav-hit">News</span></Link></li>
-          <li className="nav-pill-item book-wrap" onMouseEnter={() => setBookOpen(true)} onMouseLeave={() => setBookOpen(false)}>
-            <button type="button" className="btn-fund nav-act" aria-haspopup="menu" aria-expanded={bookOpen} onClick={() => setBookOpen((v) => !v)}>Book Now</button>
-            {bookOpen && (
-              <ul className="book-menu" role="menu">
+          <li className="nav-pill-item book-wrap" onMouseEnter={openBook} onMouseLeave={() => setBookOpen(false)}>
+            <button type="button" ref={bookBtnRef} className="btn-fund nav-act" aria-haspopup="menu" aria-expanded={bookOpen} onClick={() => (bookOpen ? setBookOpen(false) : openBook())}>Book Now</button>
+            {bookOpen && bookPos && mounted && createPortal(
+              <ul className="book-menu" role="menu" style={{ left: bookPos.left, top: bookPos.top }}>
                 <li><Link href="/skydive" role="menuitem" onClick={() => setBookOpen(false)}>Skydiving</Link></li>
                 <li><Link href="/skydive" role="menuitem" onClick={() => setBookOpen(false)}>Paragliding</Link></li>
                 <li><Link href="/skydive" role="menuitem" onClick={() => setBookOpen(false)}>Scuba diving</Link></li>
                 <li><Link href="/skydive" role="menuitem" onClick={() => setBookOpen(false)}>Speaker</Link></li>
-              </ul>
+              </ul>,
+              document.body
             )}
           </li>
           <li className="nav-pill-item"><a href="https://buymeacoffee.com/skillhace" target="_blank" rel="noopener noreferrer" className="btn-fund nav-act">Fuel my dream</a></li>
