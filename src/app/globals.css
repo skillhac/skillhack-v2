@@ -7133,3 +7133,14 @@ picture { display: contents; }
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+/* PROPOSAL (item 10): the gallery is laid out by each photo's own shape.
+   Every row fills the width exactly, so no photo is cropped, nothing sits in a box,
+   and the gutter is the same 12px everywhere. */
+.gallery-stack { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+.gallery-stack picture { display: contents; }
+.gallery-stack .gallery-item { width: auto; height: auto; aspect-ratio: auto; border-radius: 0; object-fit: cover; box-shadow: none; border: 0; }
+.gallery-stack .gallery-item:hover { transform: none; }
+
+/* The floating social widget covers text on small screens; it is not shown there. */
+@media (max-width: 768px) { .social-strip { display: none !important; } }
