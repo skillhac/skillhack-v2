@@ -13,7 +13,7 @@ export default function AboutTimeline() {
       text: (
         <>
           <p>
-            I was born in Kattakkada, Kerala, with a body that doctors knew would face
+            I was born in Kattakkada, Keralam, with a body that doctors knew would face
             extraordinary odds.
           </p>
           <p>
@@ -89,7 +89,7 @@ export default function AboutTimeline() {
           </p>
           <p>
             In 2020, I attempted a solo cycling journey of more than 1,000 kilometers
-            across Kerala. The ride ended in Kannur, where my body collapsed into full
+            across Keralam. The ride ended in Kannur, where my body collapsed into full
             kidney failure.
           </p>
           <p>In October 2021, my failed and infected right kidney and ureter were removed. Dialysis began the same year, through a fistula in my right arm, and I spent three years on hemodialysis.</p>
