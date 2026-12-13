@@ -17,7 +17,6 @@ export default function GallerySection() {
     { src: "/images/gallery/picture of syam  (1).webp", alt: "Syam Kumar S S by the sea" },
     { src: "/images/gallery/picture of syam (1).webp", alt: "Syam Kumar S S boarding a small aircraft" },
     { src: "/images/gallery/running .webp", alt: "Syam Kumar S S sprinting on a football pitch" },
-    { src: "/images/gallery/running .webp", alt: "Syam Kumar S S running on a track at dusk" },
     { src: "/images/gallery/scuba diving .webp", alt: "Syam Kumar S S scuba diving" },
     { src: "/images/gallery/skating .webp", alt: "Syam Kumar S S skateboarding" },
     { src: "/images/gallery/syam with his mother .webp", alt: "Syam Kumar S S with his mother" },

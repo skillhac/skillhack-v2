@@ -1,4 +1,4 @@
-// Generated from public/images/resp: base slug -> available widths and formats.
+// Generated from public/images/resp: base slug -> actual pixel widths and formats.
 export const RESP = {
 "2026-03-13-15-26-39": {
 "320": [
