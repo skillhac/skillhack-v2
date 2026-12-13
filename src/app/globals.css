@@ -6883,6 +6883,13 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
   .float-cluster .cluster-home { width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .float-cluster { transition: none; } }
+
+/* Book Now: four choices, all leading to the Overcome your fear page (his answer, 13 Dec). */
+.book-wrap { position: relative; }
+.book-menu { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); list-style: none; margin: 0; padding: 6px; display: flex; flex-direction: column; gap: 6px; background: #111; border: 2px solid var(--yellow); border-radius: 14px; z-index: 1200; min-width: 168px; }
+.book-menu a { display: block; padding: 0.45rem 0.8rem; border-radius: 999px; background: var(--yellow); color: #000; font-weight: 600; font-size: 0.85rem; text-align: center; text-decoration: none; }
+.book-menu a:hover { background: var(--yellow-dark); }
+
 /* Phones: the floating pair covered page content (his report, live commit 70b2bbafb).
    Below 768 it stays out of the way; the nav still carries Book Now and Fuel my dream. */
 @media (max-width: 768px) { .float-cluster { display: none !important; } }

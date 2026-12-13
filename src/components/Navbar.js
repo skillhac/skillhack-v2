@@ -6,6 +6,7 @@ import Link from "next/link";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [bookOpen, setBookOpen] = useState(false);
   const navbarRef = useRef(null);
   const hamburgerRef = useRef(null);
   const pathname = usePathname();
@@ -110,7 +111,17 @@ export default function Navbar() {
           <li className="nav-logo-item"><Link href="/" className="nav-logo" aria-label="Home"><img src="/images/let-him-fly-logo.webp" alt="Let Him Fly" className="nav-logo-badge nav-hit" /></Link></li>
           <li><Link href={getSectionHref("#gallery")}><span className="nav-hit">Gallery</span></Link></li>
           <li><Link href="/news"><span className="nav-hit">News</span></Link></li>
-          <li className="nav-pill-item"><Link href="/speaking" className="btn-fund nav-act">Book Now</Link></li>
+          <li className="nav-pill-item book-wrap" onMouseEnter={() => setBookOpen(true)} onMouseLeave={() => setBookOpen(false)}>
+            <button type="button" className="btn-fund nav-act" aria-haspopup="menu" aria-expanded={bookOpen} onClick={() => setBookOpen((v) => !v)}>Book Now</button>
+            {bookOpen && (
+              <ul className="book-menu" role="menu">
+                <li><Link href="/skydive" role="menuitem" onClick={() => setBookOpen(false)}>Skydiving</Link></li>
+                <li><Link href="/skydive" role="menuitem" onClick={() => setBookOpen(false)}>Paragliding</Link></li>
+                <li><Link href="/skydive" role="menuitem" onClick={() => setBookOpen(false)}>Scuba diving</Link></li>
+                <li><Link href="/skydive" role="menuitem" onClick={() => setBookOpen(false)}>Speaker</Link></li>
+              </ul>
+            )}
+          </li>
           <li className="nav-pill-item"><a href="https://buymeacoffee.com/skillhace" target="_blank" rel="noopener noreferrer" className="btn-fund nav-act">Fuel my dream</a></li>
         </ul>
         <button
@@ -132,7 +143,7 @@ export default function Navbar() {
           <li><Link href="/" onClick={closeMenu}><span className="nav-hit">Home</span></Link></li>
           <li><Link href={getSectionHref("#gallery")} onClick={closeMenu}><span className="nav-hit">Gallery</span></Link></li>
           <li><Link href="/news" onClick={closeMenu}><span className="nav-hit">News</span></Link></li>
-          <li><Link href="/speaking" onClick={closeMenu}><span className="nav-hit">Book Now</span></Link></li>
+          <li><Link href="/skydive" onClick={closeMenu}><span className="nav-hit">Book Now</span></Link></li>
           <li><a href="https://buymeacoffee.com/skillhace" target="_blank" rel="noopener noreferrer" onClick={closeMenu}><span className="nav-hit">Fuel my dream</span></a></li>
         </ul>
       </div>
