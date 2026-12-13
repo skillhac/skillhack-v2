@@ -38,7 +38,13 @@ export default function RespImage({
   };
   const avif = set("avif");
   const webp = set("webp");
-  const fallback = webp ? `/images/resp/${slug}-${widths[widths.length - 1]}.webp` : src;
+  if (!avif && !webp) {
+    return <img src={src} alt={alt} className={className} style={style} loading={loading} width={width} height={height} {...rest} />;
+  }
+  const webpWidths = widths.filter((w) => (variants[w] || []).includes("webp"));
+  const fallback = webpWidths.length
+    ? `/images/resp/${slug}-${webpWidths[webpWidths.length - 1]}.webp`
+    : `/images/resp/${slug}-${widths[widths.length - 1]}.avif`;
   return (
     <picture>
       {avif ? <source type="image/avif" srcSet={avif} sizes={sizes} /> : null}
