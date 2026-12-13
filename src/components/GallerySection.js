@@ -14,10 +14,10 @@ export default function GallerySection() {
     { src: "/images/gallery/SRE_8562 (1).webp", w: 1600, h: 1920, alt: "Syam Kumar S S celebrating outdoors after a jump" },
     { src: "/images/gallery/Vanitha magazine picture  (1).webp", w: 1600, h: 1200, alt: "Syam Kumar S S with his bicycle, featured in Vanitha magazine" },
     { src: "/images/gallery/handstand .webp", w: 1080, h: 1920, alt: "Syam Kumar S S holding a handstand" },
-    { src: "/images/gallery/picture of syam  (1).webp", w: 1236, h: 1920, alt: "Syam Kumar S S by the sea" },
+    { src: "/images/gallery/picture-of-syam-by-the-sea.webp", w: 1236, h: 1920, alt: "Syam Kumar S S by the sea" },
     { src: "/images/gallery/picture of syam (1).webp", w: 1080, h: 1818, alt: "Syam Kumar S S boarding a small aircraft" },
     { src: "/images/gallery/running .webp", w: 1920, h: 1080, alt: "Syam Kumar S S sprinting on a football pitch" },
-    { src: "/images/gallery/scuba diving .webp", w: 1600, h: 1400, alt: "Syam Kumar S S scuba diving" },
+    { src: "/images/gallery/scuba-diving-gallery.webp", w: 1600, h: 1400, alt: "Syam Kumar S S scuba diving" },
     { src: "/images/gallery/skating .webp", w: 855, h: 1280, alt: "Syam Kumar S S skateboarding" },
     { src: "/images/gallery/syam with his mother .webp", w: 1080, h: 1252, alt: "Syam Kumar S S with his mother" },
     { src: "/images/gallery/with skydiving rig.webp", w: 1280, h: 720, alt: "Syam Kumar S S wearing a skydiving rig" },
@@ -44,7 +44,9 @@ export default function GallerySection() {
             src={img.src}
             alt={img.alt}
             className="gallery-item"
-            style={{ flex: `${(img.w / img.h).toFixed(4)} 1 ${Math.round((img.w / img.h) * 260)}px` }}
+            width={img.w}
+            height={img.h}
+            style={{ flex: `${(img.w / img.h).toFixed(4)} 1 ${Math.round((img.w / img.h) * 260)}px`, aspectRatio: `${img.w} / ${img.h}` }}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             loading="lazy"
           />

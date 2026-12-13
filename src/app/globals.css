@@ -4769,6 +4769,9 @@ body {
   padding: 0 1.5rem 3rem;
 }
 .gallery-stack picture { display: contents; }
+/* display:contents on the picture promotes its <source> children into flex items;
+   each one is zero width but still takes a gap, which is what made the gutters uneven. */
+.gallery-stack source { display: none; }
 .gallery-stack img {
   width: auto;
   height: auto;

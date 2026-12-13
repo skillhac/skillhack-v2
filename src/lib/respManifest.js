@@ -1,5 +1,18 @@
 // Generated from public/images/resp: base slug -> actual pixel widths and formats.
 export const RESP = {
+"picture-of-syam-by-the-sea": {
+"320": ["webp"],
+"640": ["webp"],
+"960": ["webp"],
+"1280": ["webp"]
+},
+"scuba-diving-gallery": {
+"320": ["webp"],
+"640": ["webp"],
+"960": ["webp"],
+"1280": ["webp"]
+},
+
 "2026-03-13-15-26-39": {
 "320": [
 "avif",
@@ -215,18 +228,10 @@ export const RESP = {
 ]
 },
 "scuba-diving": {
-"320": [
-"avif",
-"webp"
-],
-"640": [
-"avif",
-"webp"
-],
-"960": [
-"avif",
-"webp"
-]
+"320": ["webp"],
+"640": ["webp"],
+"960": ["webp"],
+"1280": ["webp"]
 },
 "scubadiving": {
 "480": [
