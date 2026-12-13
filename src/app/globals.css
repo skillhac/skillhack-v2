@@ -4757,27 +4757,31 @@ body {
   margin-bottom: 2.5rem;
 }
 
-/* Gallery: compact masonry, natural aspect ratios, all photos visible */
+/* Gallery: justified rows, each photo at its own shape. Every row fills the width,
+   so nothing is cropped, nothing sits in a box, and the gutter is one exact value. */
 .gallery-stack {
-  columns: 3;
-  column-gap: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: stretch;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.5rem 3rem;
 }
+.gallery-stack picture { display: contents; }
 .gallery-stack img {
-  width: 100%;
+  width: auto;
   height: auto;
   aspect-ratio: auto;
-  object-fit: contain;
-  border-radius: 14px;
+  object-fit: cover;
+  border-radius: 0;
   display: block;
-  margin-bottom: 1rem;
-  break-inside: avoid;
+  margin: 0;
+  flex-shrink: 0;
+  box-shadow: none;
+  border: 0;
 }
-@media (max-width: 900px) {
-  .gallery-stack { columns: 2; }
-}
+.gallery-stack img:hover { transform: none; }
 
 /* Ladder tap reveal cards: white at rest, yellow when touched */
 .ladder-grid {
@@ -6143,9 +6147,7 @@ body {
   .nav2-pill { transition: background var(--transition), box-shadow var(--transition), transform 0.45s ease, font-size 0.45s ease, padding 0.45s ease, translate 0.3s ease; }
 }
 
-/* ---- Gallery: tighter spacing between photos ---- */
-.gallery-stack { column-gap: 0.5rem; }
-.gallery-stack img { margin-bottom: 0.5rem; border-radius: 12px; }
+/* ---- Gallery spacing is set once, in the justified-row rule above ---- */
 
 /* ---- Social strip: "Follow for more" bar with counts ---- */
 .social-strip-icons { align-items: stretch; gap: 6px; padding: 8px; background: rgba(0,0,0,0.88); border-radius: 18px; box-shadow: 0 6px 20px rgba(0,0,0,0.3); min-width: 190px; }
@@ -7134,13 +7136,6 @@ picture { display: contents; }
   }
 }
 
-/* PROPOSAL (item 10): the gallery is laid out by each photo's own shape.
-   Every row fills the width exactly, so no photo is cropped, nothing sits in a box,
-   and the gutter is the same 12px everywhere. */
-.gallery-stack { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
-.gallery-stack picture { display: contents; }
-.gallery-stack .gallery-item { width: auto; height: auto; aspect-ratio: auto; border-radius: 0; object-fit: cover; box-shadow: none; border: 0; }
-.gallery-stack .gallery-item:hover { transform: none; }
 
 /* The floating social widget covers text on small screens; it is not shown there. */
 @media (max-width: 768px) { .social-strip { display: none !important; } }
