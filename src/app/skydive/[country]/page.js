@@ -45,8 +45,8 @@ export default async function CountryPage({ params }) {
             <h1 className="skydive-heading">Skydiving and wind tunnels in {longName(c)}</h1>
             <p className="skydive-text">
               These are the dropzones and wind tunnels we know of in {longName(c)}. Each one links to its own website, which is where
-              you should check prices, dates and what they offer. Locations are by town and approximate. We are not an instructor or a
-              booking agent, and a listing is not an endorsement.
+              you should check prices, dates and what they offer. Locations are by town and approximate. We are not instructors or booking
+              agents, and a listing is not an endorsement.
             </p>
             {dz.length > 0 && (
               <>
@@ -71,6 +71,10 @@ export default async function CountryPage({ params }) {
                 </ul>
               </>
             )}
+            <p className="skydive-text" style={{ fontSize: ".85rem", marginTop: ".8rem" }}>
+              United States drop zone data is used with permission from{" "}
+              <a href="https://www.uspa.org/dzlocator" target="_blank" rel="noopener">USPA, the United States Parachute Association</a>. Their Find a Drop Zone locator is at uspa.org/dzlocator.
+            </p>
             <p className="skydive-text">
               Want us to pass your details to one of them? <Link href="/skydive/#map">Pick it on the map</Link> and send an enquiry. It is an
               enquiry only, not a booking.

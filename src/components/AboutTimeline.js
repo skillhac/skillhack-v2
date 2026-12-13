@@ -94,9 +94,9 @@ export default function AboutTimeline() {
   return (
     <section id="journey" className="about-timeline-section">
       <div className="about-timeline-header">
-        <h2 className="about-timeline-main-title text-center">
+        <h1 className="about-timeline-main-title text-center">
           This is not a story about disability.
-        </h2>
+        </h1>
         <p className="about-timeline-subtitle text-center">
           It is a story about engineering the impossible.
         </p>

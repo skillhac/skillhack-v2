@@ -213,7 +213,7 @@ export default function DropzoneMap({ experience = "skydiving" }) {
     <section className={`fmap${other ? " fmap-other" : ""}${other && places.length > 60 ? " fmap-dense" : ""}`} id="map" aria-label="Find a wind tunnel and a dropzone">
       <div className="container fmap-wrap">
         <h2 className="fmap-title">{other ? (experience === "scuba" ? "Where you can scuba dive" : "Where you can paraglide") : "Find your wind tunnel and dropzone"}</h2>
-        <p className="fmap-sub">Pick what you want, then type where you are. The pins show where they are. Zoom with the + and - buttons. On a phone you can also pinch with two fingers. On a laptop, scroll with the mouse wheel over the map to zoom.</p>
+        <p className="fmap-sub">Pick what you want, then type where you are. The pins show where they are. Zoom with the plus and minus buttons. On a phone you can also pinch with two fingers. On a laptop, scroll with the mouse wheel over the map to zoom.</p>
         <div className="fmap-modes" id="pick-mode" role="group" aria-label="What do you want to do?">
           {other ? OMODES.map(([k, lab]) => <button key={k} type="button" className={omode === k ? "on" : ""} aria-pressed={omode === k} onClick={() => setOmode(omode === k ? "" : k)}>{lab}</button>) : <>
           <button type="button" className={mode === "learn" ? "on" : ""} aria-pressed={mode === "learn"} onClick={() => { setMode("learn"); setShow("both"); }}>Learn to skydive</button>
@@ -286,11 +286,14 @@ export default function DropzoneMap({ experience = "skydiving" }) {
         )}
         {other && chosen.length > 0 && <ExperienceForm experience={experience} chosen={chosen} />}
         {!other && <EnquiryForm mode={mode} country={pickCountry} setCountry={setPickCountry} cards={cards} where={where} me={me} selected={selected} setSelected={setSelected} vplace={vplace} />}
-        {!other && (
+        {!other && (<>
         <p className="fmap-note">
-          {DROPZONES.length} dropzones and {TUNNELS.length} wind tunnels so far, most in the USA and Europe, more being added. Pins are placed by town, so they are approximate. Prices are in dollars, taken from our own research in November 2026 and not rechecked on each dropzone&apos;s site, except where marked. Other currencies are converted at the November 2026 rate. Please confirm every price and date with the dropzone. Learn to skydive shows only dropzones whose own site mentions student training (such as AFF or static line). Tandem shows only where the dropzone&apos;s site mentions it. Some dropzones were found through OpenStreetMap and confirmed on their own websites. Map data from OpenStreetMap contributors. United States drop zone data is used with permission from USPA, the United States Parachute Association; their Find a Drop Zone locator is at uspa.org/dzlocator.
+          Dropzone data: <a href="https://www.uspa.org/dzlocator" target="_blank" rel="noopener noreferrer">USPA&apos;s Drop Zone Locator</a>, the current list of USPA group member drop zones. Please check it there as well.
         </p>
-        )}
+        <p className="fmap-note">
+          {DROPZONES.length} dropzones and {TUNNELS.length} wind tunnels so far, most in the USA and Europe, more being added. Pins are placed by town, so they are approximate. Prices are in dollars, taken from my own research in November 2026 and not rechecked on each dropzone&apos;s site, except where marked. Other currencies are converted at the November 2026 rate. Please confirm every price and date with the dropzone. Learn to skydive shows only dropzones whose own site mentions student training (such as AFF or static line). Tandem shows only where the dropzone&apos;s site mentions it. Some dropzones were found through OpenStreetMap and confirmed on their own websites. Map data from OpenStreetMap contributors. United States drop zone data is used with permission from USPA, the United States Parachute Association. Their Find a Drop Zone locator is at uspa.org/dzlocator.
+        </p>
+        </>)}
         {other && (
         <p className="fmap-note">
           {experience === "scuba"

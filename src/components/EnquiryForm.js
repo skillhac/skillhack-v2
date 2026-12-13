@@ -85,7 +85,7 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, m
     <div className="fmap-enq-wrap" id="book">
       <h2 className="fmap-title">Send an enquiry</h2>
       <p className="fmap-sub">
-        This sends me an enquiry only. It is not a booking. Pick as many places as you like below, tell me who you are, and I will write back personally.
+        This sends me an enquiry only. It is not a booking, and asking costs you nothing. Pick as many places as you like, tell me who you are, and I will write back personally.
       </p>
 
       {cards.length === 0 ? (
@@ -215,7 +215,8 @@ export default function EnquiryForm({ mode, country, setCountry, cards, where, m
             <span>I understand that this form sends my enquiry and the details I enter to Syam through Web3Forms for delivery to his email. My personal contact details are not sent to the venues I select. This is an enquiry, not a booking. See the <a href="/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
           </label>
 
-          <button type="submit" className="btn-fund skydive-submit" disabled={sending}>{sending ? "Sending..." : "Send enquiry"}</button>
+          <button type="submit" className="btn-fund skydive-submit" disabled={sending}>{sending ? "Sending..." : "Send skydiving enquiry"}</button>
+          <p className="fmap-small">What is collected, why, who processes it, how long it is kept and how to have it corrected or erased is in the <a href="/privacy/">Privacy Policy</a>. Please do not send medical records, identity documents, card numbers or passwords.</p>
           {sending && <p className="skydive-sending" role="status">Sending your message. This can take up to a minute, so please do not send it twice.</p>}
           {failed && (
             <div className="skydive-error" role="alert">

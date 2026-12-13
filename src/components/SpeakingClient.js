@@ -52,10 +52,15 @@ export default function SpeakingClient() {
               <span className="skydive-h1-sub">Bring my story to your stage</span>
             </h1>
             <p className="skydive-hero-intro">
-              I am Syam Kumar S S, a para skydiver from India. I speak about
-              courage, resilience, and what is still possible when the body you are
-              born with does not get the final word. Tell me about your event and I
-              will write back personally.
+              I am Syam Kumar S S, a para skydiver from India. I speak about fear,
+              and about what a person can still do when the body they were born with
+              does not get the final word. I was born with spina bifida and told I
+              would not live past sixteen. I have had sixteen major surgeries, I lost
+              my right leg at eight, I spent three years on dialysis, and in 2022 my
+              mother gave me a kidney. Today I am a licensed skydiver and a TEDx
+              speaker. This is not a talk about disability. It is about the fear that
+              stops people, and what happens when you walk into it. Tell me about your
+              event, and I will write back to you personally.
             </p>
             <a href="#book" className="btn-fund skydive-book-cta">
               Book Now
@@ -67,8 +72,8 @@ export default function SpeakingClient() {
           <div className="container">
             <h2 className="skydive-book-heading">Book Now</h2>
             <p className="skydive-book-sub">
-              Conferences, colleges, companies, and communities. Share the details
-              and we will plan it together.
+              Conferences, colleges, companies and communities. Tell me the date, the
+              city and who will be in the room, and we will plan it together.
             </p>
 
             {booked ? (
@@ -122,8 +127,9 @@ export default function SpeakingClient() {
                 </label>
 
                 <button type="submit" className="btn-fund skydive-submit" disabled={sending}>
-                  {sending ? "Sending..." : "Book Now"}
+                  {sending ? "Sending..." : "Send storytelling enquiry"}
                 </button>
+                <p className="fmap-small">What is collected, why, who processes it, how long it is kept and how to have it corrected or erased is in the <a href="/privacy/">Privacy Policy</a>. Please do not send medical records, identity documents, card numbers or passwords.</p>
 
                 {sending && (
                   <p className="skydive-sending" role="status">Sending your message. This can take up to a minute, please keep this page open.</p>

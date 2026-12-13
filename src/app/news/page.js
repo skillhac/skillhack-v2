@@ -18,10 +18,10 @@ export default function NewsPage() {
         <div className="news-page-header-row" style={{ paddingTop: '8rem' }}>
           <div className="news-page-title-wrap">
             <h1 className="news-page-title">News & Articles</h1>
-            <p className="news-page-subtitle">Stories from my journey</p>
+            <p className="news-page-subtitle">In their words, not mine</p>
           </div>
           <p className="news-counter-line">
-            {c.stories} stories. {c.outlets} outlets. {c.from} to {c.to}.
+            {c.stories} stories, {c.outlets} outlets, from {c.from} to today.
           </p>
         </div>
         <NewsExplorer />

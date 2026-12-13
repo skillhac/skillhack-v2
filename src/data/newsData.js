@@ -26,7 +26,7 @@ export const newsData = [
   { type: "article", year: 2018, title: "Scaling heights, fighting odds", desc: "The New Indian Express", url: "https://www.newindianexpress.com/cities/thiruvananthapuram/2018/Dec/19/scaling-heights-fighting-odds-1913373.html", image: "/images/gallery-wide-2.webp" },
 
   // --- VIDEOS ---
-  { type: "video", year: 2026, title: "Who had three kidneys, one leg, and zero surrender: Dr. Sathish Balan", desc: "YouTube", url: "https://www.youtube.com/watch?v=DKOD5dHU0TY", image: "https://img.youtube.com/vi/DKOD5dHU0TY/hqdefault.jpg" },
+  { type: "video", year: 2026, title: "Who had three kidneys, one leg, and zero surrender: Dr Satish Balan", desc: "YouTube", url: "https://www.youtube.com/watch?v=DKOD5dHU0TY", image: "https://img.youtube.com/vi/DKOD5dHU0TY/hqdefault.jpg" },
   { type: "video", year: 2026, title: "Inspiring skydiver overcomes disability", desc: "Mathrubhumi", url: "https://www.mathrubhumi.com/videos/specials/shyam-thiruvananthapuram-inspiring-skydiver-story-n9v9ekjo", image: "/images/news/news-34990895.webp" },
   { type: "video", year: 2026, title: "Malayali skydiver with one leg: 2 world records", desc: "YouTube", url: "https://www.youtube.com/watch?v=aDbizqbdB9I", image: "https://img.youtube.com/vi/aDbizqbdB9I/hqdefault.jpg" },
   { type: "video", year: 2025, title: "My journey through 16 surgeries and depression", desc: "YouTube", url: "https://youtu.be/YS-Z-8CzXqc", image: "https://img.youtube.com/vi/YS-Z-8CzXqc/hqdefault.jpg" },
