@@ -5,6 +5,7 @@ import RespImage from "@/components/RespImage";
 import Footer from "@/components/Footer";
 import { useEffect, useState } from "react";
 import DropzoneMap from "@/components/DropzoneMap";
+import PlaceList from "@/components/PlaceList";
 
 export default function SkydiveClient({ initialTab = "skydiving" }) {
   const [tab, setTab] = useState(initialTab);
@@ -164,11 +165,13 @@ export default function SkydiveClient({ initialTab = "skydiving" }) {
               <span className="skydive-h1-sub">Skydiving enquiries</span>
             </h1>
             <p className="skydive-hero-intro">
-              I am Syam Kumar S S, a para skydiver from India. Skydiving is how I
-              learned to overcome instinctive fear. If you want to try it, or
-              become a skydiver, you can ask me here. I am not an instructor, and I
-              do not teach or license anyone. Training is done only by licensed
-              instructors at licensed dropzones.
+              I am Syam Kumar S S, a para skydiver from India. Doctors told my
+              mother I would not live past sixteen. Skydiving is where I learned to
+              face instinctive fear instead of running from it, and it changed what
+              I believed my body could do. If you want to try it, or to become a
+              skydiver, ask me here. I am not an instructor and I do not teach or
+              license anyone. Training is done only by licensed instructors at
+              licensed dropzones.
             </p>
             <a href="#pick-mode" className="btn-fund skydive-book-cta">
               Find your dropzone
@@ -177,6 +180,7 @@ export default function SkydiveClient({ initialTab = "skydiving" }) {
         </section>
 
         <DropzoneMap experience={tab} />
+        <PlaceList experience={tab} />
 
         <section className="skydive-section">
           <div className="container skydive-narrow">
