@@ -2,14 +2,14 @@
    Safe by design: pages are network-first (always fresh when online), hashed build files are
    cache-first, other same-site files are stale-while-revalidate. Videos, forms, other sites and
    non-GET requests are never touched. Bump VERSION to drop every old cache. */
-const VERSION = "v1-2026-12-05";
+const VERSION = "v2-2026-12-13";
 const PAGES = "pages-" + VERSION;
 const ASSETS = "assets-" + VERSION;
 const KEEP = [PAGES, ASSETS];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    caches.open(PAGES).then((c) => c.addAll(["/", "/learn/", "/journey/", "/gallery/", "/skydive/", "/news/", "/about/", "/speaking/"]).catch(() => {})).then(() => self.skipWaiting())
+    caches.open(PAGES).then((c) => c.addAll(["/", "/journey/", "/skydive/", "/news/", "/speaking/", "/paragliding/", "/scuba/"]).catch(() => {})).then(() => self.skipWaiting())
   );
 });
 
