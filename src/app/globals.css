@@ -6886,6 +6886,10 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 
 /* Book Now: four choices, all leading to the Overcome your fear page (his answer, 13 Dec). */
 .book-wrap { position: relative; }
+
+/* My Vision: everything outside the brackets is bold so the difference is visible (his line 188). */
+.vis-out { font-weight: 800; }
+.vis-in { font-weight: 400; }
 .book-menu { position: fixed; transform: translateX(-50%); list-style: none; margin: 0; padding: 6px; display: flex; flex-direction: column; gap: 6px; background: #111; border: 2px solid var(--yellow); border-radius: 14px; z-index: 1200; min-width: 168px; }
 .book-menu a { display: block; padding: 0.45rem 0.8rem; border-radius: 999px; background: var(--yellow); color: #000; font-weight: 600; font-size: 0.85rem; text-align: center; text-decoration: none; }
 .book-menu a:hover { background: var(--yellow-dark); }

@@ -12,34 +12,7 @@ export default function HomeVision() {
       <h2 className="hero-handwritten home-vision-title">My Vision</h2>
 
       <p className="about-vision-intro" style={{ maxWidth: '760px', margin: '0 auto 2.5rem' }}>
-        <strong>Spina bifida</strong> (spine not closed at birth).
-        <strong>Lipomeningocele</strong> (fatty growth on the spine).
-        <strong>Right duplex system</strong> (two tubes, one kidney).
-        <strong>Bilateral vesicoureteral reflux</strong> (urine flows back up).
-        <strong>Neurogenic bladder</strong> (bladder cannot empty).
-        <strong>Lumbar scoliosis</strong> (curved lower spine).
-        <strong>Amniotic band sequence</strong> (leg stopped forming).
-        <strong>Urinary retention</strong> (urine could not leave, at nineteen days).
-        <strong>Clean intermittent catheterisation, CIC</strong> (by tube since the age of five, and for life after the bladder augmentation).
-        <strong>Right leg amputation</strong> (leg removed at eight).
-        <strong>Bladder augmentation</strong> (bladder made larger, 2016).
-        <strong>Excision of an undescended right testis</strong> (testicle removed, 2016).
-        <strong>Chronic kidney disease, CKD</strong> (kidneys failing, stage four before the transplant).
-        <strong>Obstructive nephropathy</strong> (urine could not drain).
-        <strong>Grossly hydronephrotic right system</strong> (swollen, infected kidney).
-        <strong>Right nephroureterectomy</strong> (kidney and ureter removed, October 2021).
-        <strong>Dialysis dependence</strong> (a machine cleaned my blood, three years from 2021).
-        <strong>Cimino fistula</strong> (dialysis needle access).
-        <strong>Kidney transplant, live related donor</strong> (my mother gave a kidney, 30 September 2022).
-        <strong>Steroid free protocol</strong> (transplant medicines without steroids).
-        <strong>Systemic hypertension</strong> (high blood pressure).
-        <strong>Immunosuppression</strong> (anti rejection medicines).
-        <strong>Recurrent urinary tract infections</strong> (repeated urine infections).
-        <strong>Recurrent epididymo orchitis, left</strong> (repeated testicle inflammation).
-        <br /><br />
-        This is the purpose of my life: for a child born tomorrow with these conditions, I become a hope.
-        <br /><br />
-        I fly so they can see what is still possible.
+        <span className="vis-out">Spina bifida </span><span className="vis-in">(spine not closed at birth)</span><span className="vis-out">. Lipomeningocele </span><span className="vis-in">(fatty growth on the spine)</span><span className="vis-out">. Right duplex system </span><span className="vis-in">(two tubes, one kidney)</span><span className="vis-out">. Bilateral vesicoureteral reflux </span><span className="vis-in">(urine flows back up)</span><span className="vis-out">. Neurogenic bladder </span><span className="vis-in">(bladder cannot empty)</span><span className="vis-out">. Lumbar scoliosis </span><span className="vis-in">(curved lower spine)</span><span className="vis-out">. Amniotic band sequence </span><span className="vis-in">(leg stopped forming)</span><span className="vis-out">. Urinary retention </span><span className="vis-in">(urine could not leave, at nineteen days)</span><span className="vis-out">. Clean intermittent catheterisation, CIC </span><span className="vis-in">(by tube since the age of five, and for life after the bladder augmentation)</span><span className="vis-out">. Right leg amputation </span><span className="vis-in">(leg removed at eight)</span><span className="vis-out">.</span><br/><br/><span className="vis-out">Bladder augmentation </span><span className="vis-in">(bladder made larger, 2016)</span><span className="vis-out">. Excision of an undescended right testis </span><span className="vis-in">(testicle removed, 2016)</span><span className="vis-out">. Chronic kidney disease, CKD </span><span className="vis-in">(kidneys failing, stage four before the transplant)</span><span className="vis-out">. Obstructive nephropathy </span><span className="vis-in">(urine could not drain)</span><span className="vis-out">. Grossly hydronephrotic right system </span><span className="vis-in">(swollen, infected kidney)</span><span className="vis-out">. Right nephroureterectomy </span><span className="vis-in">(kidney and ureter removed, October 2021)</span><span className="vis-out">. Dialysis dependence </span><span className="vis-in">(a machine cleaned my blood, three years from 2021)</span><span className="vis-out">. Cimino fistula </span><span className="vis-in">(dialysis needle access)</span><span className="vis-out">. Kidney transplant, live related donor </span><span className="vis-in">(my mother gave a kidney, 30 September 2022)</span><span className="vis-out">. Steroid free protocol </span><span className="vis-in">(transplant medicines without steroids)</span><span className="vis-out">. Systemic hypertension </span><span className="vis-in">(high blood pressure)</span><span className="vis-out">. Immunosuppression </span><span className="vis-in">(anti rejection medicines)</span><span className="vis-out">. Recurrent urinary tract infections </span><span className="vis-in">(repeated urine infections)</span><span className="vis-out">. Recurrent epididymo orchitis, left </span><span className="vis-in">(repeated testicle inflammation)</span><span className="vis-out">.</span><br/><br/><span className="vis-out">This is the purpose of my life: for a child born tomorrow with these conditions, I become a hope.</span><br/><br/><span className="vis-out">I fly so they can see what is still possible.</span>
       </p>
 
 
