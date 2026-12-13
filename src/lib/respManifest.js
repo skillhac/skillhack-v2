@@ -259,6 +259,14 @@ export const RESP = {
 ]
 },
 "skydiving-freefall": {
+"1200": [
+"avif",
+"webp"
+],
+"1600": [
+"avif",
+"webp"
+],
 "320": [
 "avif",
 "webp"
