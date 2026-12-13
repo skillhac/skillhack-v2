@@ -12,65 +12,128 @@ export default function HomeVision() {
       <h2 className="hero-handwritten home-vision-title">My Vision</h2>
 
       <p className="about-vision-intro" style={{ maxWidth: '760px', margin: '0 auto 2.5rem' }}>
-        I was born with spina bifida, congenital scoliosis, a neurogenic bladder, and
-        three kidneys. My right leg was amputated when I was eight. Since then: a
-        kidney removed, a kidney transplant, sixteen surgeries, and catheterisation
-        for life.
+        <strong>Spina bifida</strong> (spine not closed at birth).
+        <strong>Lipomeningocele</strong> (fatty growth on the spine).
+        <strong>Right duplex system</strong> (two tubes, one kidney).
+        <strong>Bilateral vesicoureteral reflux</strong> (urine flows back up).
+        <strong>Neurogenic bladder</strong> (bladder cannot empty).
+        <strong>Lumbar scoliosis</strong> (curved lower spine).
+        <strong>Amniotic band sequence</strong> (leg stopped forming).
+        <strong>Urinary retention</strong> (urine could not leave, at nineteen days).
+        <strong>Clean intermittent catheterisation, CIC</strong> (by tube since the age of five, and for life after the bladder augmentation).
+        <strong>Right leg amputation</strong> (leg removed at eight).
+        <strong>Bladder augmentation</strong> (bladder made larger, 2016).
+        <strong>Excision of an undescended right testis</strong> (testicle removed, 2016).
+        <strong>Chronic kidney disease, CKD</strong> (kidneys failing, stage four before the transplant).
+        <strong>Obstructive nephropathy</strong> (urine could not drain).
+        <strong>Grossly hydronephrotic right system</strong> (swollen, infected kidney).
+        <strong>Right nephroureterectomy</strong> (kidney and ureter removed, October 2021).
+        <strong>Dialysis dependence</strong> (a machine cleaned my blood, three years from 2021).
+        <strong>Cimino fistula</strong> (dialysis needle access).
+        <strong>Kidney transplant, live related donor</strong> (my mother gave a kidney, 30 September 2022).
+        <strong>Steroid free protocol</strong> (transplant medicines without steroids).
+        <strong>Systemic hypertension</strong> (high blood pressure).
+        <strong>Immunosuppression</strong> (anti rejection medicines).
+        <strong>Recurrent urinary tract infections</strong> (repeated urine infections).
+        <strong>Recurrent epididymo orchitis, left</strong> (repeated testicle inflammation).
         <br /><br />
-        When I was at my lowest, I had no hope.
+        This is the purpose of my life: for a child born tomorrow with these conditions, I become a hope.
         <br /><br />
-        My vision is to be that hope now for everyone living with chronic illness,
-        physical limitation, and the extremes of suffering. I fly so they can see
-        what is still possible.
+        I fly so they can see what is still possible.
       </p>
 
 
       <div className="mission-intro" style={{ maxWidth: '1100px', margin: '0 auto 3rem', padding: '0 1.5rem', position: 'relative', zIndex: 5 }}>
         <h2 className="hero-handwritten" style={{ position: 'relative', top: 'auto', left: 'auto', transform: 'none', width: '100%', textAlign: 'center', fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', marginBottom: '2rem' }}><span style={{ fontSize: '1.3em', lineHeight: 1 }}>C</span>limb the ladder</h2>
-        <div className="ladder-grid">
+                <div className="ladder-grid">
           <div className={`ladder-card${openCard === 1 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 1 ? null : 1)}>
             <div className="ladder-card-head">
               <span className="ladder-num">1</span>
-              <h3 className="ladder-title">Skydiving Progressions</h3>
+              <h3 className="ladder-title">{"World Championship"}</h3>
             </div>
             <div className="ladder-detail">
-              <p>B license done, 100+ jumps. Next: C license at 200 jumps with 25 precision landings, then D license at 500.</p>
-              <p>Accuracy landing training, a parachute downsizing course, and serious wind tunnel work, vertical and horizontal.</p>
-              <p>This is the jump support the mission needs first.</p>
-              <p><strong>When and cost:</strong> now to 2028, about $12,900 to 28,000 to reach D. Canopy: 190 sq ft today (about 0.7 wing loading at an assumed 60 kg exit weight), stepping down to about 150, 132 and 117 sq ft, each new main about $2,400 to 2,800. Estimates.</p>
+              <p className="ladder-face-cost">{"Planning estimate: about $12,350"}</p>
+              <p className="ladder-face-when">{"February and March 2027"}</p>
+              <p>{"In March 2027 the indoor para skydiving world championships come to Munich, and I am aiming to be on that start line. Indoor para skydiving is a new discipline, and I was selected for its 2026 world series. This is the rung that proves the level before the ladder gets taller: judged, timed and scored, with the country's name on my back."}</p>
+              <p>{"When and cost: February and March 2027, sixteen days on the ground, ten hours of tunnel in Moscow and nine days in Munich."}</p>
+              <p>{"Russia, ten coached tunnel hours, door to door: about $7,340."}</p>
+              <p>{"Munich championship trip, 12-21 March: about $5,010."}</p>
+              <p>{"Estimated total: about $12,350."}</p>
+              <p>{"For a sponsor conversation: the same ten hours in Dubai would cost $4,750 to $6,500 for the air alone, before flights, hotel or food. Moscow is roughly half the cost of this rung."}</p>
             </div>
           </div>
           <div className={`ladder-card${openCard === 2 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 2 ? null : 2)}>
             <div className="ladder-card-head">
               <span className="ladder-num">2</span>
-              <h3 className="ladder-title">Wingsuit Research</h3>
+              <h3 className="ladder-title">{"Skydiving Progressions"}</h3>
             </div>
             <div className="ladder-detail">
-              <p>The engineered prosthetic leg completes in January 2027.</p>
-              <p>Wind tunnel research and development, with wingsuit maker Squirrel (in conversation, nothing agreed in writing yet).</p>
-              <p>I hope to approach a climatic wind tunnel such as Ontario Tech ACE in Canada. There is no agreement yet.</p>
-              <p><strong>When and cost:</strong> leg January 2027, research 2028, about $3,200 to 26,900. Wingsuit and container about $5,400. Estimates.</p>
+              <p className="ladder-face-cost">{"Planning estimate: $28,149 to $40,854"}</p>
+              <p className="ladder-face-when">{"December 2026 to February 2028"}</p>
+              <p>{"The B license is done, with more than one hundred jumps behind it. The C license comes at two hundred jumps and asks for twenty-five landings within two metres of a target. The D license comes at five hundred."}</p>
+              <p>{"Between them sit accuracy landing training, a canopy course that steps my parachute down one size at a time and real hours in a vertical tunnel, upright and horizontal. The canopy steps down as I gain jumps, and each step down is a new canopy. That makes the mains a purchase every year, not one purchase."}</p>
+              <p>{"This is the first thing the mission needs. Every license buys a higher ceiling, and the ceiling is the point."}</p>
+              <p>{"When and cost: December 2026 to February 2028, thirty-six days on the ground, one month abroad for fifty or more jumps and a six-day block for the canopy course."}</p>
+              <p>{"Travel, accommodation and food, thirty-six days: $1,648 to $2,600."}</p>
+              <p>{"Training: the canopy course, a canopy coach for ten days and five hours of tunnel time with an instructor beyond the February block: $2,462 to $3,222."}</p>
+              <p>{"Gear and jumps: 397 jumps, rig rental for the month abroad, a complete used rig landed in India, three replacement canopies as I step down and reserve repacks every six months: $23,979 to $34,842."}</p>
+              <p>{"Insurance, visa and fees: $60 to $190."}</p>
+              <p>{"Estimated total: $28,149 to $40,854."}</p>
             </div>
           </div>
           <div className={`ladder-card${openCard === 3 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 3 ? null : 3)}>
             <div className="ladder-card-head">
               <span className="ladder-num">3</span>
-              <h3 className="ladder-title">Convince the World</h3>
+              <h3 className="ladder-title">{"Wingsuit Research"}</h3>
             </div>
             <div className="ladder-detail">
-              <p>With these wings, prove that a body like mine can fly a wingsuit from 43,000 ft. Documented, measured, undeniable.</p>
-              <p><strong>When and cost:</strong> 2029, aircraft slot about $15,000 to 23,700. Total with the leg research $48,400 to 75,300. Estimates.</p>
+              <p className="ladder-face-cost">{"Planning estimate: $30,607 to $95,900"}</p>
+              <p className="ladder-face-when">{"Prosthetic leg complete January 2027"}</p>
+              <p>{"The leg is the part nobody sees. The engineered prosthetic leg completes in January 2027. Three years of research and development, done on my own, with a machinist from my own town cutting the metal beside me."}</p>
+              <p>{"Wind tunnel research and development follows, with wingsuit maker Squirrel (in conversation, nothing agreed in writing yet). I hope to approach a climatic wind tunnel such as Ontario Tech ACE in Canada. There is no agreement yet."}</p>
+              <p>{"Then the suit, the container and the course, built around a jumper without a right leg."}</p>
+              <p>{"When and cost: thirty four days on the ground in two blocks, the research visit and then the wingsuit course with its jumps."}</p>
+              <p>{"Travel, accommodation and food, thirty four days: $3,602 to $5,280."}</p>
+              <p>{"Training: the first flight course, a wingsuit coach, five hours of horizontal tunnel with an instructor, hypoxia and chamber preparation and the specialist visit with its fees, instruments and data work: $7,875 to $23,800."}</p>
+              <p>{"Gear and jumps: the leg, the wingsuit, the container, fifty wingsuit jumps and the climatic tunnel research programme: $18,900 to $66,400."}</p>
+              <p>{"Insurance, visa and fees: $230 to $420."}</p>
+              <p>{"Estimated total: $30,607 to $95,900."}</p>
             </div>
           </div>
           <div className={`ladder-card${openCard === 4 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 4 ? null : 4)}>
             <div className="ladder-card-head">
               <span className="ladder-num">4</span>
-              <h3 className="ladder-title">Edge of space</h3>
+              <h3 className="ladder-title">{"Convince the World"}</h3>
             </div>
             <div className="ladder-detail">
-              <p>Build the team and the science. When a person like me jumps from the edge of space, the data itself becomes research that helps everyone who comes after.</p>
-              <p>More than 700 people have been to space. Only a handful of people have ever jumped from the stratosphere. I intend to be the fourth ever.</p>
-              <p><strong>When:</strong> groundwork 2030 to 2031. Cost to be confirmed.</p>
+              <p className="ladder-face-cost">{"Planning estimate: $45,580 to $73,405"}</p>
+              <p className="ladder-face-when">{"2027 to 2029"}</p>
+              <p>{"With these wings, prove that a body like mine can fly a wingsuit from 43,000 ft. The road there has two heights, and I take them in order."}</p>
+              <p>{"The first is the HALO stage, at 36,000 to 41,000 ft. The same oxygen discipline, the same cold, the same thin air, at a height where every system and my own body can be measured, repeated and read. A recording pulse and blood oxygen meter on my body for the whole flight and an oxygen jumpmaster watching it from the climb to under canopy. This is where preparation becomes evidence."}</p>
+              <p>{"The second is the exit at 43,000 ft. Oxygen on the climb, pure oxygen before the door opens, bailout oxygen in freefall, thermal protection against stratospheric cold and validation jumps that go higher one at a time, every test done in public. Documented, measured, undeniable."}</p>
+              <p>{"When and cost: 2027 to 2029, two trips of seven days each in the United States, one for the HALO stage and one for the exit."}</p>
+              <p>{"Travel, accommodation and food, two trips of seven days: $4,540 to $6,380."}</p>
+              <p>{"Gear and jumps: the HALO stage at 36,000 ft, quoted by the operator and the 43,000 ft exit at the planning estimate, because no operator has quoted that altitude yet: $40,650 to $66,500. At 41,000 ft instead of 36,000 ft, add $5,000."}</p>
+              <p>{"Insurance, visa and fees: the US visa and interview trip and high altitude insurance on both trips: $390 to $525."}</p>
+              <p>{"Estimated total: $45,580 to $73,405."}</p>
+            </div>
+          </div>
+          <div className={`ladder-card${openCard === 5 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 5 ? null : 5)}>
+            <div className="ladder-card-head">
+              <span className="ladder-num">5</span>
+              <h3 className="ladder-title">{"Edge of space"}</h3>
+            </div>
+            <div className="ladder-detail">
+              <p className="ladder-face-cost">{"Planning estimate: Not quoted"}</p>
+              <p className="ladder-face-when">{"Groundwork 2030 to 2031"}</p>
+              <p>{"Build the team and the science. When a person like me jumps from the edge of space, the data itself becomes research that helps everyone who comes after."}</p>
+              <p>{"More than 700 people have been to space. Only a handful have ever jumped from the stratosphere. I intend to be the fourth."}</p>
+              <p>{"When: groundwork 2030 to 2031."}</p>
+              <p>{"Travel, accommodation and food: not quoted. This is not a trip, it is a campaign of months, and it cannot be priced until an operator defines the training camp."}</p>
+              <p>{"Training: not quoted."}</p>
+              <p>{"Gear and jumps: the jump itself is not quoted. Nobody has quoted a stratospheric jump to me. The specialist team, the life support and the aircraft are part of the operator's programme, not a line I can buy."}</p>
+              <p>{"Insurance, visa and fees: not quoted."}</p>
+              <p>{"Estimated total: not quoted. The only honest statement today is the comparable range for a programme of this kind, $1 million to $50 million, with travel and campaign costs to be defined by whoever runs it."}</p>
             </div>
           </div>
         </div>
