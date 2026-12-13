@@ -19,9 +19,12 @@ function clearCookies() {
 
 // A visitor who lands with ?lang=en must be able to get out of a stored language.
 // Clear the cookie and the stored choice, then stand on the clean URL so it cannot loop.
+let resetDone = false;
 function resetFromQuery() {
   try {
+    if (resetDone) return false;
     if (!/[?&]lang=en(&|$)/.test(location.search)) return false;
+    resetDone = true;
     clearCookies();
     try {
       localStorage.removeItem(KEY);
