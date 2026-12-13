@@ -6883,6 +6883,10 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
   .float-cluster .cluster-home { width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .float-cluster { transition: none; } }
+/* Phones: the floating pair covered page content (his report, live commit 70b2bbafb).
+   Below 768 it stays out of the way; the nav still carries Book Now and Fuel my dream. */
+@media (max-width: 768px) { .float-cluster { display: none !important; } }
+
 /* The bar keeps its links; its two action pills hand over to the cluster on scroll. */
 .nav-pill-item { transition: opacity 0.26s ease, transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1); }
 #navbar.scrolled .nav-pill-item { opacity: 0; transform: translateX(28px); pointer-events: none; }
