@@ -1,4 +1,5 @@
 import RespImage from "@/components/RespImage";
+import GalleryGrid from "@/components/GalleryGrid";
 
 export default function GallerySection() {
   const gridImages = [
@@ -13,7 +14,7 @@ export default function GallerySection() {
     { src: "/images/gallery/636766536_18400877689180003_7659442306966175574_n.webp", w: 1080, h: 1080, alt: "Syam Kumar S S playing football" },
     { src: "/images/gallery/SRE_8562 (1).webp", w: 1600, h: 1920, alt: "Syam Kumar S S celebrating outdoors after a jump" },
     { src: "/images/gallery/Vanitha magazine picture  (1).webp", w: 1600, h: 1200, alt: "Syam Kumar S S with his bicycle, featured in Vanitha magazine" },
-    { src: "/images/gallery/handstand .webp", w: 1080, h: 1920, alt: "Syam Kumar S S holding a handstand" },
+    { src: "/images/gallery/handstand-gallery.webp", w: 1080, h: 1920, alt: "Syam Kumar S S holding a handstand" },
     { src: "/images/gallery/picture-of-syam-by-the-sea.webp", w: 1236, h: 1920, alt: "Syam Kumar S S by the sea" },
     { src: "/images/gallery/picture of syam (1).webp", w: 1080, h: 1818, alt: "Syam Kumar S S boarding a small aircraft" },
     { src: "/images/gallery/running .webp", w: 1920, h: 1080, alt: "Syam Kumar S S sprinting on a football pitch" },
@@ -36,22 +37,7 @@ export default function GallerySection() {
           loading="lazy"
         />
       </div>
-      <div className="gallery-stack">
-        {gridImages.map((img, i) => (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <RespImage
-            key={i}
-            src={img.src}
-            alt={img.alt}
-            className="gallery-item"
-            width={img.w}
-            height={img.h}
-            style={{ flex: `${(img.w / img.h).toFixed(4)} 1 ${Math.round((img.w / img.h) * 260)}px`, aspectRatio: `${img.w} / ${img.h}` }}
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            loading="lazy"
-          />
-        ))}
-      </div>
+      <GalleryGrid images={gridImages} />
       <div className="gallery-bottom">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <RespImage

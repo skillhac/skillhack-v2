@@ -7142,3 +7142,8 @@ picture { display: contents; }
 
 /* The floating social widget covers text on small screens; it is not shown there. */
 @media (max-width: 768px) { .social-strip { display: none !important; } }
+
+/* Gallery rows: geometry is computed per photo, so the CSS only carries the gutter. */
+.gallery-rows { display: flex; flex-direction: column; width: 100%; gap: 12px; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+.gallery-row { display: flex; gap: 12px; align-items: flex-start; }
+.gallery-row img { display: block; flex: 0 0 auto; margin: 0; border: 0; border-radius: 0; box-shadow: none; object-fit: cover; }
