@@ -1,5 +1,7 @@
 "use client";
 
+import RespImage from "@/components/RespImage";
+
 import { useEffect, useState } from "react";
 import { submitForm, fallbackLinks, ACCESS_KEYS } from "@/lib/submitForm";
 import Footer from "@/components/Footer";
@@ -38,7 +40,7 @@ export default function SpeakingClient() {
       <main>
         <section className="skydive-hero">
           <div className="skydive-hero-bg">
-            <img src="/images/skydiving.webp" alt="Syam Kumar S S speaking on stage" />
+            <RespImage src="/images/skydiving.webp" alt="Syam Kumar S S speaking on stage" sizes="(max-width: 768px) 100vw, 50vw" />
             <div className="skydive-hero-overlay"></div>
           </div>
           <div className="container skydive-hero-content">

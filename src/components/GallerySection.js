@@ -1,3 +1,5 @@
+import RespImage from "@/components/RespImage";
+
 export default function GallerySection() {
   const gridImages = [
     { src: "/images/new/paragliding-flight.webp", alt: "Syam Kumar S S paragliding over the hills" },
@@ -26,10 +28,11 @@ export default function GallerySection() {
     <section id="gallery" className="gallery-section">
       <div className="gallery-top">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <RespImage
           src="/images/new/skydiving-freefall.webp"
           alt="Syam Kumar S S in freefall on a solo skydive"
           className="gallery-main"
+          sizes="(max-width: 768px) 100vw, 1440px"
           style={{ objectPosition: 'center 30%' }}
           loading="lazy"
         />
@@ -37,21 +40,23 @@ export default function GallerySection() {
       <div className="gallery-stack">
         {gridImages.map((img, i) => (
           /* eslint-disable-next-line @next/next/no-img-element */
-          <img
+          <RespImage
             key={i}
             src={img.src}
             alt={img.alt}
             className="gallery-item"
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             loading="lazy"
           />
         ))}
       </div>
       <div className="gallery-bottom">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <RespImage
           src="/images/gallery-wide-2.webp"
           alt="Syam Kumar S S walking on his prosthetic leg"
           className="gallery-wide"
+          sizes="(max-width: 768px) 100vw, 1440px"
           loading="lazy"
         />
       </div>

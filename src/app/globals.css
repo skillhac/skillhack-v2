@@ -7012,3 +7012,6 @@ html.nav-hidden .lang-pill { opacity: 0; pointer-events: none; }
 /* Equal nav gaps: the row's 32px flex gap is the only spacing, so the pills sit in the same rhythm as the links (matches live). */
 .nav-links .nav-pill-item { margin-left: 0 !important; }
 .nav-links .nav-pill-item + .nav-pill-item { margin-left: 0 !important; }
+
+/* Responsive images: <picture> is a wrapper only, so the img keeps its grid or flex slot. */
+picture { display: contents; }

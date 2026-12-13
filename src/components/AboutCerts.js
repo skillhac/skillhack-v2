@@ -1,5 +1,7 @@
 "use client";
 
+import RespImage from "@/components/RespImage";
+
 import { useState } from "react";
 
 export default function AboutCerts() {
@@ -26,7 +28,7 @@ export default function AboutCerts() {
                 <h3 style={{ margin: 0, fontSize: '1.05rem', color: '#000', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>{cert.label}<span style={{ fontSize: '0.78rem', color: 'rgba(0,0,0,0.45)', fontWeight: 400, whiteSpace: 'nowrap' }}>{openCert === cert.src ? 'tap to close' : 'hover or tap'}</span></h3>
                 {openCert === cert.src && (
                   <a href={cert.src} target="_blank" rel="noopener noreferrer" style={{ display: 'block', marginTop: '0.9rem' }}>
-                    <img src={cert.src} alt={cert.alt} loading="lazy" style={{ width: '100%', borderRadius: '12px', border: '1px solid rgba(0,0,0,0.12)' }} />
+                    <RespImage src={cert.src} alt={cert.alt} sizes="(max-width: 768px) 100vw, 33vw" loading="lazy" style={{ width: '100%', borderRadius: '12px', border: '1px solid rgba(0,0,0,0.12)' }} />
                   </a>
                 )}
               </div>

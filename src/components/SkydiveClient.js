@@ -1,5 +1,7 @@
 "use client";
 
+import RespImage from "@/components/RespImage";
+
 import Footer from "@/components/Footer";
 import { useEffect, useState } from "react";
 import DropzoneMap from "@/components/DropzoneMap";
@@ -47,7 +49,7 @@ export default function SkydiveClient({ initialTab = "skydiving" }) {
           <>
             <section className="skydive-hero">
               <div className="skydive-hero-bg">
-                <img src="/images/scubadiving.webp" alt="Syam Kumar S S scuba diving" />
+                <RespImage src="/images/scubadiving.webp" alt="Syam Kumar S S scuba diving" sizes="(max-width: 768px) 100vw, 50vw" />
                 <div className="skydive-hero-overlay"></div>
               </div>
               <div className="container skydive-hero-content">
@@ -89,7 +91,7 @@ export default function SkydiveClient({ initialTab = "skydiving" }) {
           <>
             <section className="skydive-hero">
               <div className="skydive-hero-bg">
-                <img src="/images/paragliding.jpg" alt="Syam Kumar S S paragliding" />
+                <RespImage src="/images/paragliding.jpg" alt="Syam Kumar S S paragliding" sizes="(max-width: 768px) 100vw, 50vw" />
                 <div className="skydive-hero-overlay"></div>
               </div>
               <div className="container skydive-hero-content">
@@ -150,7 +152,7 @@ export default function SkydiveClient({ initialTab = "skydiving" }) {
           <>
         <section className="skydive-hero">
           <div className="skydive-hero-bg">
-            <img src="/images/skydiving.webp" alt="Syam Kumar S S skydiving" />
+            <RespImage src="/images/skydiving.webp" alt="Syam Kumar S S skydiving" sizes="(max-width: 768px) 100vw, 50vw" />
             <div className="skydive-hero-overlay"></div>
           </div>
           <div className="container skydive-hero-content">
