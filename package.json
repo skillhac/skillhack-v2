@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/fetch_stats.mjs && next build && node scripts/postbuild.mjs",
+    "build": "node scripts/fetch_stats.mjs && node scripts/exclude-operators.mjs && next build && node scripts/postbuild.mjs",
     "start": "next start",
     "lint": "eslint"
   },

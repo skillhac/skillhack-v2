@@ -39,3 +39,24 @@ const body =
   "\n</urlset>\n";
 fs.writeFileSync(path.join(out, "sitemap.xml"), body);
 console.log(`postbuild: wrote out/sitemap.xml with ${urls.length} urls`);
+
+// Release guard: an operator that must never ship. Scans every built file, so it catches the
+// hub map data, country pages, sitemap and any JSON payload, not just visible text.
+const rules = JSON.parse(fs.readFileSync(path.resolve("scripts/excluded-operators.json"), "utf8"));
+const blocked = rules.flatMap((r) => [...(r.terms || []), ...(r.domains || [])]);
+const hits = [];
+function scan(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, entry.name);
+    if (entry.isDirectory()) { scan(p); continue; }
+    if (!/\.(html|txt|json|js|xml|css)$/i.test(entry.name)) continue;
+    const body = fs.readFileSync(p, "utf8").toLowerCase();
+    for (const term of blocked) if (body.includes(term)) hits.push(`${path.relative(out, p)} -> ${term}`);
+  }
+}
+scan(out);
+if (hits.length) {
+  console.error("postbuild: BLOCKED OPERATOR IN THE BUILD:\n" + hits.join("\n"));
+  process.exit(1);
+}
+console.log(`postbuild: release guard clean (${blocked.length} blocked terms)`);
