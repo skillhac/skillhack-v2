@@ -6,7 +6,7 @@ export default function FundCTA() {
       <div className="fund-inner">
         <h2 className="fund-title">Support Syam&apos;s<br />Mission</h2>
         <p className="fund-desc">
-          Every contribution brings Syam one step closer to the sky. Join the journey and help make history.
+          Every contribution goes into the mission: the jumps, the training and the height. If the story has meant something to you, this is how you carry it forward.
         </p>
         <a 
           href="https://buymeacoffee.com/skillhace" 

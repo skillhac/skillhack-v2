@@ -75,6 +75,20 @@ export default function AboutTimeline() {
         </>
       ),
     },
+    {
+      num: 6,
+      title: "The Fourth Human",
+      text: (
+        <>
+          <p>{"And then, the edge of space."}</p>
+          <p>{"More than 700 people have been to space. Only a handful have ever jumped from the stratosphere. I intend to be the fourth ever, and the first with a body like mine."}</p>
+          <p>{"When a person like me jumps from the edge of space, the data itself becomes research that helps everyone who comes after."}</p>
+          <p>{"What began as a fight for survival has evolved into something larger."}</p>
+          <p>{"Not a story about overcoming disability."}</p>
+          <p>{"A mission to redefine what the human body can be capable of."}</p>
+        </>
+      ),
+    },
   ];
 
   return (

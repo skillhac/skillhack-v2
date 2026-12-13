@@ -18,7 +18,7 @@ export default function RoadmapSection() {
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setListOpen((v) => !v); } }} style={{ color: '#f5c400', background: '#000', display: 'inline-block', padding: '0.4rem 1.6rem', borderRadius: '999px', fontWeight: 700, letterSpacing: '0.06em', fontSize: 'clamp(1.2rem, 3.2vw, 1.65rem)', textTransform: 'uppercase', }}>Step by step</span>
         </div>
         <p style={{ textAlign: 'center', maxWidth: '640px', margin: '0.9rem auto 2.5rem', color: 'rgba(0,0,0,0.75)' }}>
-          Every step is a real requirement with a number attached. This is what support makes possible.
+          Every step below is a real requirement, with a number attached to it. Nothing here is decoration. This is what support makes possible.
         </p>
         <div className="roadmap-steps-wrap">
         {<div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
@@ -43,9 +43,9 @@ export default function RoadmapSection() {
                 <h3>{t}</h3>
                 {<div className="roadmap-step-detail" style={{ fontSize: '0.92rem' }}>
                   <p style={{ margin: '0 0 0.35rem' }}>{d}</p>
-                  <p style={{ margin: '0 0 0.35rem' }}><strong>When:</strong> {when}</p>
-                  <p style={{ margin: '0 0 0.35rem' }}><strong>Estimated cost:</strong> {cost}</p>
-                  <p style={{ margin: 0 }}><strong>Parachute:</strong> {chute}</p>
+                  <p style={{ margin: '0 0 0.35rem' }}>{when}</p>
+                  <p style={{ margin: '0 0 0.35rem' }}>{cost}</p>
+                  <p style={{ margin: 0 }}>{chute}</p>
                 </div>}
               </div>
             </div>
@@ -59,9 +59,9 @@ export default function RoadmapSection() {
           style={{ marginTop: '1.5rem', color: '#000000', lineHeight: 1.55, textAlign: 'left', display: 'block', cursor: 'pointer' }}>
           <h3 style={{ margin: 0 }}>Month by month, timeline notes and estimated totals</h3>
           <div className="roadmap-step-detail">
-          <p style={{ margin: '0 0 0.6rem' }}><strong>Month by month.</strong> Dec 2026: ask the Aero Club of India about licence and entry, start funding asks. Jan 2027: leg prototype, 8 to 10 jumps a month. Feb 2027: para skydiving classification, tunnel hours. Mar 2027: Munich championship. Apr to Jun 2027: canopy course, about 150 jumps. Jul to Sep 2027: 200 jumps, C licence, first wingsuit course. Oct to Dec 2027: first wingsuit jumps. 2028: leg research, D licence jumps, oxygen practice. 2029: 43,000 ft.</p>
-          <p style={{ margin: '0 0 0.6rem' }}><strong>Timeline notes.</strong> The Indoor Para Skydiving World Championships near Munich run 15 to 20 March 2027. I am aiming to compete; entry goes through the Aero Club of India.</p>
-          <p style={{ margin: '0 0 0.6rem' }}><strong>Estimated totals.</strong> Freefall route to 43,000 ft: $21,500 to 26,900. Wingsuit route to 43,000 ft with leg research: $48,400 to 75,300. Both routes with Munich: $59,100 to 96,800.</p>
+          <p style={{ margin: '0 0 0.6rem' }}>Month by month. December 2026: ask the Aero Club of India about my license and competition entry, and start the funding asks. January 2027: leg prototype, 8 to 10 jumps a month. February 2027: para skydiving classification, tunnel hours. March 2027: the championship near Munich. April to June 2027: canopy course, about 150 jumps. July to September 2027: 200 jumps, C license, first wingsuit course. October to December 2027: first wingsuit jumps. 2028: leg research, D license jumps, oxygen practice. 2029: 43,000 ft.</p>
+          <p style={{ margin: '0 0 0.6rem' }}>Timeline notes. The Indoor Para Skydiving World Championships near Munich are in March 2027. The dates are not published yet. I am aiming to compete, and entry goes through the Aero Club of India.</p>
+          <p style={{ margin: '0 0 0.6rem' }}>Estimated totals. The cards overlap by design, so adding them up is not a total. Skydiving progressions, the wingsuit work and the leg together come to about $85,000, range $61,000 to $122,000, before travel and before Munich. Travel, the championship trip and the HALO stage are not in that figure.</p>
           <p style={{ margin: 0, fontSize: '0.85rem', color: 'rgba(0,0,0,0.65)' }}>All figures are planning estimates, not quotes. All amounts in US dollars. Dates move with funding, medical clearance and the leg.</p>
           </div>
         </div>}
