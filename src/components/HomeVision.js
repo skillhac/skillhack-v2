@@ -45,11 +45,12 @@ export default function HomeVision() {
 
       <div className="mission-intro" style={{ maxWidth: '1100px', margin: '0 auto 3rem', padding: '0 1.5rem', position: 'relative', zIndex: 5 }}>
         <h2 className="hero-handwritten" style={{ position: 'relative', top: 'auto', left: 'auto', transform: 'none', width: '100%', textAlign: 'center', fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', marginBottom: '2rem' }}><span style={{ fontSize: '1.3em', lineHeight: 1 }}>C</span>limb the ladder</h2>
-                <div className="ladder-grid">
-          <div className={`ladder-card${openCard === 1 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 1 ? null : 1)}>
+                <div className="ladder-grid" onMouseLeave={() => setOpenCard(null)}>
+          <div className={`ladder-card${openCard === 1 ? " open" : ""}`} tabIndex={0} onMouseEnter={() => setOpenCard(1)} onFocus={() => setOpenCard(1)} onClick={() => setOpenCard(openCard === 1 ? null : 1)}>
             <div className="ladder-card-head">
               <span className="ladder-num">1</span>
               <h3 className="ladder-title">{"World Championship"}</h3>
+              <span className="ladder-more">{openCard === 1 ? "View less" : "View more"}</span>
             </div>
             <div className="ladder-detail">
               <p className="ladder-face-cost">{"Planning estimate: about $12,350"}</p>
@@ -62,10 +63,11 @@ export default function HomeVision() {
               <p>{"For a sponsor conversation: the same ten hours in Dubai would cost $4,750 to $6,500 for the air alone, before flights, hotel or food. Moscow is roughly half the cost of this rung."}</p>
             </div>
           </div>
-          <div className={`ladder-card${openCard === 2 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 2 ? null : 2)}>
+          <div className={`ladder-card${openCard === 2 ? " open" : ""}`} tabIndex={0} onMouseEnter={() => setOpenCard(2)} onFocus={() => setOpenCard(2)} onClick={() => setOpenCard(openCard === 2 ? null : 2)}>
             <div className="ladder-card-head">
               <span className="ladder-num">2</span>
               <h3 className="ladder-title">{"Skydiving Progressions"}</h3>
+              <span className="ladder-more">{openCard === 2 ? "View less" : "View more"}</span>
             </div>
             <div className="ladder-detail">
               <p className="ladder-face-cost">{"Planning estimate: $28,149 to $40,854"}</p>
@@ -81,10 +83,11 @@ export default function HomeVision() {
               <p>{"Estimated total: $28,149 to $40,854."}</p>
             </div>
           </div>
-          <div className={`ladder-card${openCard === 3 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 3 ? null : 3)}>
+          <div className={`ladder-card${openCard === 3 ? " open" : ""}`} tabIndex={0} onMouseEnter={() => setOpenCard(3)} onFocus={() => setOpenCard(3)} onClick={() => setOpenCard(openCard === 3 ? null : 3)}>
             <div className="ladder-card-head">
               <span className="ladder-num">3</span>
               <h3 className="ladder-title">{"Wingsuit Research"}</h3>
+              <span className="ladder-more">{openCard === 3 ? "View less" : "View more"}</span>
             </div>
             <div className="ladder-detail">
               <p className="ladder-face-cost">{"Planning estimate: $30,607 to $95,900"}</p>
@@ -100,10 +103,11 @@ export default function HomeVision() {
               <p>{"Estimated total: $30,607 to $95,900."}</p>
             </div>
           </div>
-          <div className={`ladder-card${openCard === 4 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 4 ? null : 4)}>
+          <div className={`ladder-card${openCard === 4 ? " open" : ""}`} tabIndex={0} onMouseEnter={() => setOpenCard(4)} onFocus={() => setOpenCard(4)} onClick={() => setOpenCard(openCard === 4 ? null : 4)}>
             <div className="ladder-card-head">
               <span className="ladder-num">4</span>
               <h3 className="ladder-title">{"Convince the World"}</h3>
+              <span className="ladder-more">{openCard === 4 ? "View less" : "View more"}</span>
             </div>
             <div className="ladder-detail">
               <p className="ladder-face-cost">{"Planning estimate: $45,580 to $73,405"}</p>
@@ -118,10 +122,11 @@ export default function HomeVision() {
               <p>{"Estimated total: $45,580 to $73,405."}</p>
             </div>
           </div>
-          <div className={`ladder-card${openCard === 5 ? " open" : ""}`} tabIndex={0} onClick={() => setOpenCard(openCard === 5 ? null : 5)}>
+          <div className={`ladder-card${openCard === 5 ? " open" : ""}`} tabIndex={0} onMouseEnter={() => setOpenCard(5)} onFocus={() => setOpenCard(5)} onClick={() => setOpenCard(openCard === 5 ? null : 5)}>
             <div className="ladder-card-head">
               <span className="ladder-num">5</span>
               <h3 className="ladder-title">{"Edge of space"}</h3>
+              <span className="ladder-more">{openCard === 5 ? "View less" : "View more"}</span>
             </div>
             <div className="ladder-detail">
               <p className="ladder-face-cost">{"Planning estimate: Not quoted"}</p>
