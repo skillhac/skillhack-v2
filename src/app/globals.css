@@ -4821,7 +4821,7 @@ body {
 .ladder-card.open .ladder-detail p {
   color: var(--black);
 }
-.ladder-more { margin-left: auto; font-size: 0.85rem; font-weight: 600; color: #000; opacity: 0.7; white-space: nowrap;
+.ladder-more { display: block; margin: 0.15rem 0 0; font-size: 0.85rem; font-weight: 600; color: #000; opacity: 0.7; white-space: nowrap;
   background: none; border: 0; padding: 0.2rem 0; font-family: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .ladder-card:hover .ladder-more, .ladder-card:focus .ladder-more, .ladder-card.open .ladder-more { opacity: 1; }
 .ladder-card-head {
@@ -4845,10 +4845,24 @@ body {
   transition: max-height 0.45s ease, opacity 0.35s ease, margin 0.35s ease;
   margin-top: 0;
 }
-.ladder-card.open .ladder-detail {
+.ladder-card.open .ladder-detail,
+.ladder-card:hover .ladder-detail,
+.ladder-card:focus-within .ladder-detail {
   max-height: 3000px;
   opacity: 1;
   margin-top: 0.8rem;
+}
+/* the remainder of the detail only appears on a click */
+.ladder-rest {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.45s ease, opacity 0.35s ease;
+}
+.ladder-card.open .ladder-rest { max-height: 3000px; opacity: 1; }
+/* no pointer, no hover: the summary and View more are simply there */
+@media (hover: none) {
+  .ladder-detail { max-height: 3000px; opacity: 1; margin-top: 0.8rem; }
 }
 .ladder-detail p {
   font-size: 0.98rem;
@@ -7112,3 +7126,10 @@ picture { display: contents; }
 .partner-chip { width: auto !important; min-width: 0 !important; }
 @media (max-width: 1199px) { .partner-track { grid-template-columns: repeat(3, 1fr) !important; } }
 @media (max-width: 700px) { .partner-track { grid-template-columns: 1fr !important; } }
+
+/* Phones and small tablets: one ladder card per row so the summary is readable. */
+@media (max-width: 900px) {
+  .ladder-grid, .ladder-grid.open-1, .ladder-grid.open-2, .ladder-grid.open-3, .ladder-grid.open-4, .ladder-grid.open-5 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
