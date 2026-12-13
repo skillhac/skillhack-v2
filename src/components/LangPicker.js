@@ -17,6 +17,21 @@ function clearCookies() {
   [`googtrans=; path=/; max-age=0`, `googtrans=; path=/; max-age=0; domain=${host}`, `googtrans=; path=/; max-age=0; domain=.${host}`].forEach((c) => (document.cookie = c));
 }
 
+// A visitor who lands with ?lang=en must be able to get out of a stored language.
+// Clear the cookie and the stored choice, then stand on the clean URL so it cannot loop.
+function resetFromQuery() {
+  try {
+    if (!/[?&]lang=en(&|$)/.test(location.search)) return false;
+    clearCookies();
+    try {
+      localStorage.removeItem(KEY);
+      Object.keys(localStorage).forEach((k) => { if (k.indexOf("sk_tr_") === 0) localStorage.removeItem(k); });
+    } catch (e) {}
+    try { location.replace(location.pathname); } catch (e) { location.href = location.pathname; }
+    return true;
+  } catch (e) { return false; }
+}
+
 function protect() {
   document.querySelectorAll(NO_TRANSLATE).forEach((el) => { if (!el.hasAttribute("translate")) el.setAttribute("translate", "no"); });
 }
@@ -63,6 +78,7 @@ function alignPill() {
 
 export default function LangPicker() {
   const [lang, setLang] = useState("en");
+  useEffect(() => { resetFromQuery(); }, []);
 
   useEffect(() => {
     let raf = 0;
