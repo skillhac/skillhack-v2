@@ -7087,3 +7087,8 @@ picture { display: contents; }
 
 /* One logo per bar above phone width: the in-row logo carries the bar. */
 @media (min-width: 641px) { #navbar .nav-logo-mobile { display: none !important; } }
+
+/* Nav row: every item on one line, and a menu button whenever the text links are hidden. */
+#navbar .nav-links > li { flex: 0 0 auto; white-space: nowrap; }
+#navbar .nav-links > li > a, #navbar .nav-links > li > a .nav-hit { white-space: nowrap; }
+@media (max-width: 900px) { #navbar .hamburger { display: flex; } }

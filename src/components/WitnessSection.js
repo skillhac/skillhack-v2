@@ -35,15 +35,6 @@ export default function WitnessSection() {
               <span className="witness-mission-highlight">Life Story</span> Docufiction
             </div>
           </div>
-          <div className="witness-btns">
-            <a 
-              href="https://buymeacoffee.com/skillhace" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="btn-fund-dream-sm"
-            >
-              Fuel my dream
-            </a>          </div>
         </div>
 
         {/* Center Column: Photo with yellow splash */}
@@ -90,9 +81,6 @@ export default function WitnessSection() {
             <div className="witness-mission-item">
               <span className="witness-mission-highlight">Indoor Para Skydiving</span> World Series 2026, France
             </div>
-          </div>
-          <div className="witness-achievement-btn">
-            <Link href="/journey" className="btn-read-story">Read my story</Link>
           </div>
         </div>
 
