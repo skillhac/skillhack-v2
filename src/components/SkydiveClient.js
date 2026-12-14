@@ -5,7 +5,6 @@ import RespImage from "@/components/RespImage";
 import Footer from "@/components/Footer";
 import { useEffect, useState } from "react";
 import DropzoneMap from "@/components/DropzoneMap";
-import PlaceList from "@/components/PlaceList";
 import { SKYDIVE_SECTIONS } from "@/data/skydiveSections";
 
 export default function SkydiveClient({ initialTab = "skydiving" }) {
@@ -164,7 +163,6 @@ export default function SkydiveClient({ initialTab = "skydiving" }) {
         </section>
 
         <DropzoneMap experience={tab} />
-        <PlaceList experience={tab} />
 
         <section className="skydive-section">
           <div className="container skydive-narrow" dangerouslySetInnerHTML={{ __html: SKYDIVE_SECTIONS["What I do, and what I do not"] }} />

@@ -44,33 +44,9 @@ export default async function CountryPage({ params }) {
             <p className="skydive-text"><Link href="/skydive/#map">Back to the map</Link></p>
             <h1 className="skydive-heading">Skydiving and wind tunnels in {longName(c)}</h1>
             <p className="skydive-text">
-              These are the dropzones and wind tunnels we know of in {longName(c)}. Each one links to its own website, which is where
-              you should check prices, dates and what they offer. Locations are by town and approximate. We are not instructors or booking
-              agents, and a listing is not an endorsement.
+              We keep the dropzones and wind tunnels we know of in {longName(c)} in our own records. Locations are by town and
+              approximate. We are not instructors or booking agents, and a listing is not an endorsement.
             </p>
-            {dz.length > 0 && (
-              <>
-                <h2 className="skydive-heading">Dropzones ({dz.length})</h2>
-                <ul className="skydive-list">
-                  {dz.map((d) => (
-                    <li key={d.n}>
-                      <strong>{d.u ? <a href={d.u} target="_blank" rel="noopener">{d.n}</a> : d.n}</strong>
-                      {d.t ? `, ${d.t}` : ""}. {d.tw ? "Tandem mentioned on their site." : "Tandem: check their site."} {d.lr ? "Student training mentioned on their site." : ""}
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-            {tn.length > 0 && (
-              <>
-                <h2 className="skydive-heading">Wind tunnels ({tn.length})</h2>
-                <ul className="skydive-list">
-                  {tn.map((x) => (
-                    <li key={x.n}><strong>{x.u ? <a href={x.u} target="_blank" rel="noopener">{x.n}</a> : x.n}</strong></li>
-                  ))}
-                </ul>
-              </>
-            )}
             <p className="skydive-text" style={{ fontSize: ".85rem", marginTop: ".8rem" }}>
               United States drop zone data is used with permission from{" "}
               <a href="https://www.uspa.org/dzlocator" target="_blank" rel="noopener">USPA, the United States Parachute Association</a>. Their Find a Drop Zone locator is at uspa.org/dzlocator.
