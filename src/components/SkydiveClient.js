@@ -73,7 +73,7 @@ export default function SkydiveClient({ initialTab = "skydiving" }) {
         ) : null}
         {tab === "paragliding" ? (
           <>
-            <section className="skydive-hero">
+            <section className="skydive-hero hero-split">
               <div className="skydive-hero-bg">
                 <RespImage src="/images/paraglide-sky-hero.jpg" alt="Syam Kumar S S paragliding under canopy" sizes="(max-width: 768px) 100vw, 50vw" />
                 <div className="skydive-hero-overlay"></div>
