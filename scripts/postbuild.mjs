@@ -28,6 +28,12 @@ function walk(dir, rel = "") {
   }
 }
 walk(out);
+// /skydive/czechia/ is a redirect stub, not a page to be indexed
+const EXCLUDE = ["https://skillhac.com/skydive/czechia/"];
+for (const u of EXCLUDE) {
+  const i = urls.indexOf(u);
+  if (i >= 0) urls.splice(i, 1);
+}
 const priority = (u) => (u === `${SITE}/` ? "1.0" : u.split("/").length <= 5 ? "0.8" : "0.6");
 const body =
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
@@ -39,6 +45,21 @@ const body =
   "\n</urlset>\n";
 fs.writeFileSync(path.join(out, "sitemap.xml"), body);
 console.log(`postbuild: wrote out/sitemap.xml with ${urls.length} urls`);
+
+// The 404 artifacts must carry noindex and NO canonical, or Google files every missing
+// URL as "Page with redirect" instead of "Not found".
+for (const rel of ["404.html", "404/index.html"]) {
+  const f = path.join(out, rel);
+  if (!fs.existsSync(f)) continue;
+  let html = fs.readFileSync(f, "utf8");
+  const before = (html.match(/<link rel="canonical"[^>]*>/g) || []).length;
+  html = html.replace(/<link rel="canonical"[^>]*>/g, "");
+  if (!/<meta name="robots" content="noindex"/.test(html)) {
+    html = html.replace("</head>", '<meta name="robots" content="noindex"/></head>');
+  }
+  fs.writeFileSync(f, html);
+  console.log(`postbuild: ${rel} canonical links removed: ${before}, noindex kept`);
+}
 
 // Release guard: an operator that must never ship. Scans every built file, so it catches the
 // hub map data, country pages, sitemap and any JSON payload, not just visible text.

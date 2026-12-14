@@ -2,6 +2,10 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Page not found | Syam Kumar S S",
+  // A 404 must not carry a canonical: a canonical to / tells Google the URL is a
+  // duplicate that redirects, which is why /learn/ was filed as "Page with redirect".
+  alternates: {},
+  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {
