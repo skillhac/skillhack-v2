@@ -40,7 +40,7 @@ export default function SkydiveClient({ initialTab = "skydiving" }) {
           <>
             <section className="skydive-hero">
               <div className="skydive-hero-bg">
-                <RespImage src="/images/scubadiving.webp" alt="Syam Kumar S S scuba diving" sizes="(max-width: 768px) 100vw, 50vw" />
+                <RespImage src="/images/scubadiving.webp" alt="Syam Kumar S S scuba diving" sizes="(max-width: 640px) 220vw, 100vw" />
                 <div className="skydive-hero-overlay"></div>
               </div>
               <div className="container skydive-hero-content">
@@ -75,7 +75,7 @@ export default function SkydiveClient({ initialTab = "skydiving" }) {
           <>
             <section className="skydive-hero hero-split">
               <div className="skydive-hero-bg">
-                <RespImage src="/images/paraglide-sky-hero.jpg" alt="Syam Kumar S S paragliding under canopy" sizes="(max-width: 768px) 100vw, 50vw" />
+                <RespImage src="/images/paraglide-sky-hero.jpg" alt="Syam Kumar S S paragliding under canopy" sizes="(max-width: 640px) 350vw, 100vw" />
                 <div className="skydive-hero-overlay"></div>
               </div>
               <div className="container skydive-hero-content">
@@ -136,7 +136,7 @@ export default function SkydiveClient({ initialTab = "skydiving" }) {
           <>
         <section className="skydive-hero">
           <div className="skydive-hero-bg">
-            <RespImage src="/images/skydiving.webp" alt="Syam Kumar S S skydiving" sizes="(max-width: 768px) 100vw, 50vw" />
+            <RespImage src="/images/skydiving.webp" alt="Syam Kumar S S skydiving" sizes="(max-width: 640px) 220vw, 100vw" />
             <div className="skydive-hero-overlay"></div>
           </div>
           <div className="container skydive-hero-content">

@@ -5690,6 +5690,11 @@ body {
   .hero-split .skydive-hero-intro { max-width: 100%; }
 }
 @media (min-width: 641px) and (max-width: 900px) {
+  /* 14 Dec: the copy sits at the bottom of the hero and is a touch tighter, so it always clears the
+     tab pills at the top of the page. */
+  .skydive-hero { align-items: flex-end; }
+  .skydive-hero .skydive-hero-content { gap: 0.8rem; padding: 2rem 5vw 1.5rem; }
+  .skydive-hero .skydive-hero-intro { font-size: 0.95rem; line-height: 1.5; }
   .hero-split { justify-content: flex-end; text-align: left; }
   .hero-split .skydive-hero-bg img { object-position: 100% 50%; }
   .hero-split .skydive-hero-overlay {
@@ -5703,8 +5708,10 @@ body {
   .hero-split .skydive-hero-intro { max-width: 100%; font-size: 1rem; line-height: 1.6; }
 }
 @media (max-width: 640px) {
-  /* 14 Dec: on a phone the paragliding hero needs the extra height so his face stays clear of the
-     copy; skydiving and scuba keep their 3:4 box. */
+  /* 14 Dec: on a phone all three experience heroes take the same height, so they still match each
+     other, and the copy sits at the bottom of the hero so it always clears the tab pills above. */
+  .skydive-hero { aspect-ratio: auto; min-height: 750px; align-items: flex-end; }
+  .skydive-hero .skydive-hero-content { padding: 2rem 1.2rem 1.5rem; }
   .hero-split { align-items: flex-end; aspect-ratio: auto; min-height: 750px; }
   .hero-split .skydive-hero-bg img { object-position: 36% 50%; }
   .hero-split .skydive-hero-overlay {

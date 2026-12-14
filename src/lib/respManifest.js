@@ -1,4 +1,5 @@
 export const RESP = {
+  "paraglide-sky-hero": { "480": ["avif", "webp"], "960": ["avif", "webp"], "1200": ["avif", "webp"], "1600": ["avif", "webp"], },
 "2026-03-13-15-26-39": {
 "320": ["avif", "webp"],
 "640": ["avif", "webp"],
@@ -98,6 +99,8 @@ export const RESP = {
 "scubadiving": {
 "480": ["avif", "webp"],
 "960": ["avif", "webp"],
+"1200": ["avif", "webp"],
+"1600": ["avif", "webp"],
 },
 "skating": {
 "320": ["avif", "webp"],
@@ -106,6 +109,8 @@ export const RESP = {
 "skydiving": {
 "480": ["avif", "webp"],
 "960": ["avif", "webp"],
+"1200": ["avif", "webp"],
+"1600": ["avif", "webp"],
 },
 "skydiving-freefall": {
 "320": ["avif", "webp"],
