@@ -5625,13 +5625,18 @@ body {
 /* ---- I Can Fly Skydiving page ---- */
 .skydive-hero {
   position: relative;
-  min-height: 88vh;
+  /* 14 Dec: one ratio for all three experience heroes, and a dark backing so no white edge can
+     show if an image is ever short. The photo covers the box at every width. */
+  aspect-ratio: 16 / 9;
+  background: #000;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   overflow: hidden;
 }
+@media (max-width: 900px) { .skydive-hero { aspect-ratio: 4 / 3; } }
+@media (max-width: 640px) { .skydive-hero { aspect-ratio: 3 / 4; } }
 .skydive-hero-bg {
   position: absolute;
   inset: 0;
