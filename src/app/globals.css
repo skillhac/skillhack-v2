@@ -7112,11 +7112,6 @@ picture { display: contents; }
 #navbar .nav-links > li > a, #navbar .nav-links > li > a .nav-hit { white-space: nowrap; }
 @media (max-width: 900px) { #navbar .hamburger { display: flex; } }
 
-/* Sponsor rail: the row lives inside the page column, so the first and last cards are never
-   clipped and both ends line up with the section's margins. */
-.partner-rail { width: 100% !important; left: auto !important; margin-left: 0 !important; }
-.partner-track { padding-right: 0.9rem; }
-
 /* Total in return: a narrow bar about 8cm (302px) centred in the section.
    The wrapper stays column-wide and transparent so the opened panel keeps its full width. */
 .partner-total { width: 100% !important; margin: 0.9rem auto 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; display: flex; flex-direction: column; align-items: center; }
@@ -7124,13 +7119,6 @@ picture { display: contents; }
 .partner-total .partner-total-btn { width: min(302px, 100%); background: #ffffff; border: 1px solid rgba(0,0,0,0.12); border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
 .partner-total.is-open .partner-total-btn { background: #f5c400; border-color: #000000; }
 .partner-total .partner-total-body { width: 100%; }
-
-/* PROPOSAL (option b): sponsor row as a still grid that fits the column - nothing clipped. */
-.partner-rail { overflow: visible !important; cursor: default !important; padding-bottom: 0 !important; }
-.partner-track { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 0.9rem !important; width: 100% !important; padding-right: 0 !important; transform: none !important; animation: none !important; }
-.partner-chip { width: auto !important; min-width: 0 !important; }
-@media (max-width: 1199px) { .partner-track { grid-template-columns: repeat(3, 1fr) !important; } }
-@media (max-width: 700px) { .partner-track { grid-template-columns: 1fr !important; } }
 
 /* Phones and small tablets: one ladder card per row so the summary is readable. */
 @media (max-width: 900px) {
@@ -7147,3 +7135,16 @@ picture { display: contents; }
 .gallery-rows { display: flex; flex-direction: column; width: 100%; gap: 12px; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem 3rem; }
 .gallery-row { display: flex; gap: 12px; align-items: flex-start; }
 .gallery-row img { display: block; flex: 0 0 auto; margin: 0; border: 0; border-radius: 0; box-shadow: none; object-fit: cover; }
+
+/* Sponsor marquee (his pick): the row keeps drifting left to right, and a card that runs
+   off the edge fades out instead of being chopped against the page. */
+.partner-rail {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 72px, #000 calc(100% - 72px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 72px, #000 calc(100% - 72px), transparent 100%);
+}
+@media (max-width: 700px) {
+  .partner-rail {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+  }
+}
