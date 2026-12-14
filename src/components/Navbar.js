@@ -196,7 +196,7 @@ export default function Navbar() {
   const getSectionHref = (hash) => pathname === "/" ? hash : `/${hash}`;
 
   return (
-    <header id="navbar" ref={navbarRef}>
+    <header id="navbar" ref={navbarRef} translate="no" className="notranslate">
       <nav className="nav-inner">
         <Link href="/" className="nav-logo nav-logo-mobile" aria-label="Home"><img src="/images/bird-logo-128.png" alt="Let Him Fly" className="nav-logo-badge nav-hit" /></Link>
         <ul className="nav-links">
