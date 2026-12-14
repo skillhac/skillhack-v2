@@ -333,7 +333,7 @@ img {
   transform: translateX(-50%);
   z-index: 1000;
   width: calc(100% - 40px);
-  max-width: 940px;
+  max-width: 1000px;
   transition: top var(--transition);
 }
 
@@ -345,7 +345,7 @@ img {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-radius: var(--radius-pill);
-  padding: 0.55rem 1.2rem;
+  padding: 0.8rem 1.6rem;
   border: 1px solid rgba(255, 255, 255, 0.07);
   box-shadow: 0 6px 28px rgba(0, 0, 0, 0.4);
 }
@@ -6783,7 +6783,10 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 }
 
 /* ---- Hub: Overcome your fear tabs, and nav action pills on the right ---- */
-.hub-tabs { display: flex; justify-content: center; gap: 0.8rem; padding: 6.5rem 1rem 1rem; background: #fff; position: relative; z-index: 4; }
+.hub-tabs { display: flex; justify-content: center; gap: 0.8rem; padding: 6.5rem 1rem 1rem; background: transparent; position: absolute; top: 0; left: 0; right: 0; z-index: 6; }
+/* 2026-12-14: the hero photo runs from the very top of the page and the three tabs sit over it
+   (his line: that white portion must not appear, the photo covers it completely). */
+.skydive-page .skydive-hero-content { padding-top: 13rem; }
 .hub-tab { font-size: 0.95rem; padding: 0.5rem 1.4rem; cursor: pointer; border: 2px solid transparent; opacity: 0.75; }
 .hub-tab.active { opacity: 1; border-color: #000; }
 .skydive-page .learn-embedded .learn-hero-redesign { padding-top: 3rem; }
@@ -6921,9 +6924,10 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
    Below 768 it stays out of the way; the nav still carries Book Now and Fuel my dream. */
 @media (max-width: 768px) { .float-cluster { display: none !important; } }
 
-/* The bar keeps its links; its two action pills hand over to the cluster on scroll. */
+/* The bar keeps its links and its controls at every scroll position (his 14 Dec line:
+   Book Now, Fuel my dream and the globe stay in the bar, never outside it). */
 .nav-pill-item { transition: opacity 0.26s ease, transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1); }
-#navbar.scrolled .nav-pill-item { opacity: 0; transform: translateX(28px); pointer-events: none; }
+#navbar.scrolled .nav-pill-item { opacity: 1; transform: none; pointer-events: auto; }
 
 /* Phones: the places list keeps a right-hand gutter the width of the cluster, so no row
    text runs under it. Nothing moves on the left. */
@@ -6964,9 +6968,9 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
    This overrides the older rule that collapsed the links row on scroll. */
 #navbar.scrolled .nav-inner {
   opacity: 1;
-  max-height: 80px;
-  padding-top: 0.55rem;
-  padding-bottom: 0.55rem;
+  max-height: 96px;
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
   margin: 0;
   border-width: 1px;
   transform: none;
@@ -7068,7 +7072,8 @@ picture { display: contents; }
    so Book Now, Fuel my dream, WhatsApp and the language globe sit in an even rhythm. */
 #navbar .nav-links .nav-pill-item a.nav-act,
 #navbar .nav-links .nav-pill-item button.nav-act {
-  width: 132px; min-width: 132px; box-sizing: border-box;
+  width: 118px; min-width: 118px; box-sizing: border-box;
+  padding: 0 12px;
   justify-content: center; text-align: center;
 }
 #navbar .nav-links .nav-pill-item button.nav-act { border: 0; }
@@ -7087,20 +7092,22 @@ picture { display: contents; }
 @media (max-width: 900px) {
   /* the bar keeps the logo and the four controls; the text links live in the menu */
   #navbar .nav-links > li:not(.nav-logo-item):not(.nav-pill-item):not(.nav-lang-item) { display: none; }
-  #navbar .nav-links { gap: 12px; }
+  #navbar .nav-links { gap: 32px; }
 }
 @media (max-width: 640px) {
   /* phones: the bar keeps the logo, the language globe and the menu button */
-  #navbar .nav-links > li:not(.nav-logo-item):not(.nav-lang-item) { display: none; }
+  #navbar .nav-links > li:not(.nav-logo-item):not(.nav-lang-item):not(.book-wrap) { display: none; }
   /* the globe stays in the bar on phones too - the four controls live only in the navbar */
-  #navbar .nav-links { display: flex; margin-left: auto; justify-content: flex-end; gap: 12px; }
+  #navbar .nav-links { display: flex; margin-left: auto; justify-content: flex-end; gap: 16px; }
   /* one logo per bar: the small one leads on phones, the in-row one everywhere else */
   #navbar .nav-links > .nav-logo-item { display: none; }
   .nav-links .nav-lang-item .lang-pill { position: static; top: auto; bottom: auto; left: auto; right: auto; z-index: auto; }
 }
 
-/* One rhythm in the bar: the row's gap is the only space between the controls. */
-#navbar .nav-links { gap: 24px; }
+/* One rhythm in the bar: the row's gap is the only space between the controls.
+   14 Dec: opened up from 24px to 32px on desktop and tablet, 16px on phones where the room goes elsewhere. */
+#navbar .nav-links { gap: 32px; }
+@media (max-width: 640px) { #navbar .nav-links { gap: 16px; } }
 #navbar .nav-links .nav-pill-item { margin-left: 0 !important; flex: 0 0 auto; }
 #navbar .nav-links .nav-pill-item + .nav-pill-item { margin-left: 0 !important; }
 
@@ -7147,4 +7154,28 @@ picture { display: contents; }
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
     mask-image: linear-gradient(to right, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
   }
+}
+
+
+/* 2026-12-14: testimonials on one line (his line, with his photo of the fourth card wrapping).
+   Four across on desktop, two by two on tablets, one column on phones. Card design, thumbnails
+   and labels are untouched; only the row arrangement changes. */
+@media (min-width: 901px) {
+  .video-section .video-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px; width: 100%; max-width: 1224px; margin: 2rem auto 0; align-items: stretch;
+  }
+  .video-section .video-card { width: 100%; height: auto; min-height: 283px; }
+  .video-section .video-thumb-v2 { width: 100%; height: auto; aspect-ratio: 246 / 184; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .video-section .video-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px; width: 100%; max-width: 552px; margin: 1.6rem auto 0; align-items: stretch;
+  }
+  .video-section .video-card { width: 100%; max-width: 100%; min-height: 0; }
+  .video-section .video-thumb-v2 { width: 100%; height: auto; aspect-ratio: 246 / 184; }
+}
+@media (max-width: 640px) {
+  .video-section .video-grid { display: flex; flex-direction: column; align-items: center; }
 }
