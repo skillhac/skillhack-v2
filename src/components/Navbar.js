@@ -13,14 +13,94 @@ export default function Navbar() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setMounted(true); }, []);
   const bookBtnRef = useRef(null);
-  const openBook = () => {
+  const bookMenuRef = useRef(null);
+  const bookWrapRef = useRef(null);
+  const bookCloseTimer = useRef(null);
+
+  // The trigger and the menu are one region (his 14 Dec report: the menu vanished while he
+  // moved the pointer down to an item). The menu is portalled to body because the bar clips
+  // its overflow, so the two share open state through refs and a short close delay instead
+  // of nesting: leaving either one starts a 400ms timer that the other one cancels.
+  const placeBook = () => {
     const el = bookBtnRef.current;
-    if (el) {
-      const r = el.getBoundingClientRect();
-      setBookPos({ left: Math.round(r.left + r.width / 2), top: Math.round(r.bottom + 8) });
-    }
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    setBookPos({ left: Math.round(r.left + r.width / 2), top: Math.round(r.bottom) });
+  };
+  const cancelBookClose = () => {
+    if (bookCloseTimer.current) { clearTimeout(bookCloseTimer.current); bookCloseTimer.current = null; }
+  };
+  const bookOpenedAt = useRef(0);
+  const openBook = () => {
+    cancelBookClose();
+    placeBook();
+    bookOpenedAt.current = Date.now();
     setBookOpen(true);
   };
+  const bookClosedAt = useRef(0);
+  const closeBook = () => {
+    cancelBookClose();
+    bookClosedAt.current = Date.now();
+    setBookOpen(false);
+  };
+  const scheduleBookClose = () => {
+    cancelBookClose();
+    bookCloseTimer.current = setTimeout(() => {
+      bookCloseTimer.current = null;
+      // Belt and braces: if the pointer is still on the trigger or the menu when the timer
+      // fires, keep it open rather than relying on an enter event that may never arrive.
+      const onTrigger = bookWrapRef.current && bookWrapRef.current.matches(":hover");
+      const onMenu = bookMenuRef.current && bookMenuRef.current.matches(":hover");
+      if (onTrigger || onMenu) return;
+      setBookOpen(false);
+    }, 400);
+  };
+  const bookLinks = () => (bookMenuRef.current ? Array.from(bookMenuRef.current.querySelectorAll("a")) : []);
+  const focusBookLink = (i) => {
+    const links = bookLinks();
+    if (!links.length) return;
+    const n = ((i % links.length) + links.length) % links.length;
+    links[n].focus();
+  };
+  const onBookTriggerKeyDown = (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      openBook();
+      requestAnimationFrame(() => focusBookLink(0));
+    } else if (e.key === "Escape") {
+      closeBook();
+    }
+  };
+  const onBookMenuKeyDown = (e) => {
+    const links = bookLinks();
+    const i = links.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); focusBookLink(i + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); focusBookLink(i - 1); }
+    else if (e.key === "Tab") { e.preventDefault(); focusBookLink(i + (e.shiftKey ? -1 : 1)); }
+    else if (e.key === "Escape") { e.preventDefault(); closeBook(); if (bookBtnRef.current) bookBtnRef.current.focus(); }
+    else if (e.key === "Home") { e.preventDefault(); focusBookLink(0); }
+    else if (e.key === "End") { e.preventDefault(); focusBookLink(links.length - 1); }
+  };
+
+  useEffect(() => {
+    if (!bookOpen) return;
+    const onDocDown = (e) => {
+      const inTrigger = bookWrapRef.current && bookWrapRef.current.contains(e.target);
+      const inMenu = bookMenuRef.current && bookMenuRef.current.contains(e.target);
+      if (!inTrigger && !inMenu) closeBook();
+    };
+    const onScroll = () => placeBook();
+    document.addEventListener("pointerdown", onDocDown, true);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      document.removeEventListener("pointerdown", onDocDown, true);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [bookOpen]);
+
+  useEffect(() => () => cancelBookClose(), []);
   const navbarRef = useRef(null);
   const hamburgerRef = useRef(null);
   const pathname = usePathname();
@@ -125,14 +205,40 @@ export default function Navbar() {
           <li className="nav-logo-item"><Link href="/" className="nav-logo" aria-label="Home"><img src="/images/bird-logo-128.png" alt="Let Him Fly" className="nav-logo-badge nav-hit" /></Link></li>
           <li><Link href={getSectionHref("#gallery")}><span className="nav-hit">Gallery</span></Link></li>
           <li><Link href="/news"><span className="nav-hit">News</span></Link></li>
-          <li className="nav-pill-item book-wrap" onMouseEnter={openBook} onMouseLeave={() => setBookOpen(false)}>
-            <button type="button" ref={bookBtnRef} className="btn-fund nav-act" aria-haspopup="menu" aria-expanded={bookOpen} onClick={() => (bookOpen ? setBookOpen(false) : openBook())}>Book Now</button>
+          <li
+            className="nav-pill-item book-wrap"
+            ref={bookWrapRef}
+            onPointerEnter={(e) => { if (e.pointerType === "mouse") openBook(); }}
+            onPointerLeave={(e) => { if (e.pointerType === "mouse") scheduleBookClose(); }}
+            onBlur={(e) => {
+              const to = e.relatedTarget;
+              const inside = (bookWrapRef.current && bookWrapRef.current.contains(to)) || (bookMenuRef.current && bookMenuRef.current.contains(to));
+              if (!inside) scheduleBookClose();
+            }}
+          >
+            <button type="button" ref={bookBtnRef} className="btn-fund nav-act" aria-haspopup="menu" aria-expanded={bookOpen} onKeyDown={onBookTriggerKeyDown} onFocus={() => {
+                // Escape closes and puts focus back on the trigger; that focus must not reopen it.
+                if (Date.now() - bookClosedAt.current < 300) return;
+                openBook();
+              }} onClick={() => {
+                // A tap or a Tab focus opens it first; that same gesture's click must not close it again.
+                if (bookOpen && Date.now() - bookOpenedAt.current < 400) return;
+                if (bookOpen) closeBook(); else openBook();
+              }}>Book Now</button>
             {bookOpen && bookPos && mounted && createPortal(
-              <ul className="book-menu" role="menu" style={{ left: bookPos.left, top: bookPos.top }}>
-                <li><Link href="/speaking" role="menuitem" onClick={() => setBookOpen(false)}>Storytelling</Link></li>
-                <li><Link href="/skydive" role="menuitem" onClick={() => setBookOpen(false)}>Skydiving</Link></li>
-                <li><Link href="/paragliding" role="menuitem" onClick={() => setBookOpen(false)}>Paragliding</Link></li>
-                <li><Link href="/scuba" role="menuitem" onClick={() => setBookOpen(false)}>Scuba diving</Link></li>
+              <ul
+                className="book-menu"
+                role="menu"
+                ref={bookMenuRef}
+                style={{ left: bookPos.left, top: bookPos.top }}
+                onPointerEnter={(e) => { if (e.pointerType === "mouse") cancelBookClose(); }}
+                onPointerLeave={(e) => { if (e.pointerType === "mouse") scheduleBookClose(); }}
+                onKeyDown={onBookMenuKeyDown}
+              >
+                <li><Link href="/speaking" role="menuitem" onClick={() => closeBook()}>Storytelling</Link></li>
+                <li><Link href="/skydive" role="menuitem" onClick={() => closeBook()}>Skydiving</Link></li>
+                <li><Link href="/paragliding" role="menuitem" onClick={() => closeBook()}>Paragliding</Link></li>
+                <li><Link href="/scuba" role="menuitem" onClick={() => closeBook()}>Scuba diving</Link></li>
               </ul>,
               document.body
             )}
