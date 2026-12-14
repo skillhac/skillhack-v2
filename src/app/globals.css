@@ -5703,11 +5703,9 @@ body {
   .hero-split .skydive-hero-intro { max-width: 100%; font-size: 1rem; line-height: 1.6; }
 }
 @media (max-width: 640px) {
-  /* 14 Dec: on a phone the paragliding hero needs room for his face above the copy, so all three
-     experience heroes take the same height and stay identical to each other. */
-  .skydive-hero { aspect-ratio: auto; min-height: 750px; }
-  .skydive-hero .skydive-hero-content { padding: 3rem 1.2rem 1.5rem; }
-  .hero-split { align-items: flex-end; }
+  /* 14 Dec: on a phone the paragliding hero needs the extra height so his face stays clear of the
+     copy; skydiving and scuba keep their 3:4 box. */
+  .hero-split { align-items: flex-end; aspect-ratio: auto; min-height: 750px; }
   .hero-split .skydive-hero-bg img { object-position: 36% 50%; }
   .hero-split .skydive-hero-overlay {
     background: linear-gradient(180deg, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.04) 30%, rgba(0,0,0,0.78) 50%, rgba(0,0,0,0.93) 100%);
