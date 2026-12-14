@@ -5706,6 +5706,7 @@ body {
   /* 14 Dec: on a phone the paragliding hero needs room for his face above the copy, so all three
      experience heroes take the same height and stay identical to each other. */
   .skydive-hero { aspect-ratio: auto; min-height: 750px; }
+  .skydive-hero .skydive-hero-content { padding: 3rem 1.2rem 1.5rem; }
   .hero-split { align-items: flex-end; }
   .hero-split .skydive-hero-bg img { object-position: 36% 50%; }
   .hero-split .skydive-hero-overlay {
