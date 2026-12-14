@@ -12,6 +12,10 @@ function setCookie(value) {
   const base = "googtrans=" + value + "; path=/; max-age=31536000; SameSite=Lax";
   document.cookie = base;
 }
+function cookieLang() {
+  const m = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/([A-Za-z-]+)/);
+  return m ? m[1] : null;
+}
 function clearCookies() {
   const host = location.hostname;
   [`googtrans=; path=/; max-age=0`, `googtrans=; path=/; max-age=0; domain=${host}`, `googtrans=; path=/; max-age=0; domain=.${host}`].forEach((c) => (document.cookie = c));
@@ -108,8 +112,11 @@ export default function LangPicker() {
   }, []);
 
   useEffect(() => {
+    // The stored choice can be missing while the cookie survives (private windows, cleared
+    // storage), and the cookie can be missing while the choice survives. Read both.
     let saved = "en";
-    try { saved = localStorage.getItem(KEY) || "en"; } catch {}
+    try { saved = localStorage.getItem(KEY) || ""; } catch {}
+    if (!saved) saved = cookieLang() || "en";
     if (saved === "en") return;
     setLang(saved);
     setCookie(`/en/${saved}`);
@@ -118,9 +125,21 @@ export default function LangPicker() {
     Node.prototype.removeChild = function (child) { if (child.parentNode !== this) return child; return rm.apply(this, arguments); };
     const ib = Node.prototype.insertBefore;
     Node.prototype.insertBefore = function (n, ref) { if (ref && ref.parentNode !== this) return n; return ib.apply(this, arguments); };
+    // Drive the widget's own select once it exists. The cookie alone is not enough on every
+    // browser, and the widget only builds its select after the script has run, so wait for it.
+    let tries = 0;
+    const applyLang = () => {
+      const combo = document.querySelector("select.goog-te-combo");
+      if (!combo) { if (tries++ < 40) setTimeout(applyLang, 250); return; }
+      if (combo.value !== saved) {
+        combo.value = saved;
+        combo.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    };
     window.skTranslateInit = () => {
       protect();
       new window.google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "google_translate_element");
+      setTimeout(applyLang, 300);
     };
     const mo = new MutationObserver(() => protect());
     mo.observe(document.body, { childList: true, subtree: true });
@@ -128,6 +147,9 @@ export default function LangPicker() {
     s.src = "https://translate.google.com/translate_a/element.js?cb=skTranslateInit";
     s.async = true;
     document.head.appendChild(s);
+    // The widget may already be on the page (a reload after a pick), so drive it either way.
+    setTimeout(applyLang, 1500);
+    setTimeout(applyLang, 4000);
     return () => mo.disconnect();
   }, []);
 
@@ -148,7 +170,7 @@ export default function LangPicker() {
           {LANGUAGES.map(([c, n, en]) => <option key={c} value={c}>{n} ({en})</option>)}
         </select>
       </label>
-      <div id="google_translate_element" style={{ display: "none" }} />
+      <div id="google_translate_element" aria-hidden="true" style={{ position: "fixed", top: 0, left: "-9999px", width: "1px", height: "1px", overflow: "hidden", opacity: 0, pointerEvents: "none" }} />
     </div>
   );
 }
