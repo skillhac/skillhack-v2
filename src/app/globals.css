@@ -5703,7 +5703,10 @@ body {
   .hero-split .skydive-hero-intro { max-width: 100%; font-size: 1rem; line-height: 1.6; }
 }
 @media (max-width: 640px) {
-  .hero-split { align-items: flex-end; aspect-ratio: auto; min-height: 750px; }
+  /* 14 Dec: on a phone the paragliding hero needs room for his face above the copy, so all three
+     experience heroes take the same height and stay identical to each other. */
+  .skydive-hero { aspect-ratio: auto; min-height: 750px; }
+  .hero-split { align-items: flex-end; }
   .hero-split .skydive-hero-bg img { object-position: 36% 50%; }
   .hero-split .skydive-hero-overlay {
     background: linear-gradient(180deg, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.04) 30%, rgba(0,0,0,0.78) 50%, rgba(0,0,0,0.93) 100%);
