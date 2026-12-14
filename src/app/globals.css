@@ -7070,10 +7070,13 @@ picture { display: contents; }
 
 /* Navbar controls: the two pills share one width and the row's 32px gap sets every space,
    so Book Now, Fuel my dream, WhatsApp and the language globe sit in an even rhythm. */
+/* 14 Dec: both labels set at the same size and weight, so the two pills read as one size.
+   Book Now is a <button> and was taking the base .btn-fund 16px type; it now matches Fuel my dream. */
 #navbar .nav-links .nav-pill-item a.nav-act,
 #navbar .nav-links .nav-pill-item button.nav-act {
-  width: 118px; min-width: 118px; box-sizing: border-box;
-  padding: 0 12px;
+  width: 126px; min-width: 126px; box-sizing: border-box;
+  height: 2rem; padding: 0 14px;
+  font-family: var(--font-head); font-size: 0.8rem; font-weight: 700; line-height: 1;
   justify-content: center; text-align: center;
 }
 #navbar .nav-links .nav-pill-item button.nav-act { border: 0; }
