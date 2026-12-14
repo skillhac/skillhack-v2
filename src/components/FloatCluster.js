@@ -53,7 +53,7 @@ export default function FloatCluster() {
         Book Now
       </Link>
       <Link href="/" className="cluster-home" aria-label="Home" tabIndex={on ? 0 : -1}>
-        <img src="/images/let-him-fly-logo.webp" alt="Let Him Fly" />
+        <img src="/images/bird-logo-128.png" alt="Let Him Fly" />
       </Link>
     </div>
   );

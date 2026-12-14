@@ -40,8 +40,8 @@ export const metadata = {
     images: [
       {
         url: "/images/highlight-image.png",
-        width: 1200,
-        height: 1200,
+        width: 713,
+        height: 889,
         alt: "Syam Kumar S S, a para skydiver from India",
       },
     ],
@@ -54,11 +54,16 @@ export const metadata = {
     images: ["/images/highlight-image.png"],
   },
   icons: {
+    // 14 Dec: one mark everywhere, the yellow disc with the bird (his line). Every size is
+    // generated from /icon-512.png, never upscaled from a small one.
     icon: [
+      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon-144.png", sizes: "144x144", type: "image/png" },
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/images/let-him-fly-logo.png", sizes: "256x256", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },

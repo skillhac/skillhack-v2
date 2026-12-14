@@ -1,8 +1,8 @@
 // Shared SEO bits so every page carries canonical, OG url/image and Twitter card consistently.
 const IMG = {
   url: "/images/highlight-image.png",
-  width: 1200,
-  height: 1200,
+  width: 713,
+  height: 889,
   alt: "Syam Kumar S S, a para skydiver from India",
 };
 

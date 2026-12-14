@@ -118,11 +118,11 @@ export default function Navbar() {
   return (
     <header id="navbar" ref={navbarRef}>
       <nav className="nav-inner">
-        <Link href="/" className="nav-logo nav-logo-mobile" aria-label="Home"><img src="/images/let-him-fly-logo.webp" alt="Let Him Fly" className="nav-logo-badge nav-hit" /></Link>
+        <Link href="/" className="nav-logo nav-logo-mobile" aria-label="Home"><img src="/images/bird-logo-128.png" alt="Let Him Fly" className="nav-logo-badge nav-hit" /></Link>
         <ul className="nav-links">
           <li><Link href="/skydive"><span className="nav-hit">Overcome your fear</span></Link></li>
           <li><Link href="/journey"><span className="nav-hit">My Journey</span></Link></li>
-          <li className="nav-logo-item"><Link href="/" className="nav-logo" aria-label="Home"><img src="/images/let-him-fly-logo.webp" alt="Let Him Fly" className="nav-logo-badge nav-hit" /></Link></li>
+          <li className="nav-logo-item"><Link href="/" className="nav-logo" aria-label="Home"><img src="/images/bird-logo-128.png" alt="Let Him Fly" className="nav-logo-badge nav-hit" /></Link></li>
           <li><Link href={getSectionHref("#gallery")}><span className="nav-hit">Gallery</span></Link></li>
           <li><Link href="/news"><span className="nav-hit">News</span></Link></li>
           <li className="nav-pill-item book-wrap" onMouseEnter={openBook} onMouseLeave={() => setBookOpen(false)}>
