@@ -129,10 +129,10 @@ export default function Navbar() {
             <button type="button" ref={bookBtnRef} className="btn-fund nav-act" aria-haspopup="menu" aria-expanded={bookOpen} onClick={() => (bookOpen ? setBookOpen(false) : openBook())}>Book Now</button>
             {bookOpen && bookPos && mounted && createPortal(
               <ul className="book-menu" role="menu" style={{ left: bookPos.left, top: bookPos.top }}>
+                <li><Link href="/speaking" role="menuitem" onClick={() => setBookOpen(false)}>Storytelling</Link></li>
                 <li><Link href="/skydive" role="menuitem" onClick={() => setBookOpen(false)}>Skydiving</Link></li>
-                <li><Link href="/skydive" role="menuitem" onClick={() => setBookOpen(false)}>Paragliding</Link></li>
-                <li><Link href="/skydive" role="menuitem" onClick={() => setBookOpen(false)}>Scuba diving</Link></li>
-                <li><Link href="/skydive" role="menuitem" onClick={() => setBookOpen(false)}>Speaker</Link></li>
+                <li><Link href="/paragliding" role="menuitem" onClick={() => setBookOpen(false)}>Paragliding</Link></li>
+                <li><Link href="/scuba" role="menuitem" onClick={() => setBookOpen(false)}>Scuba diving</Link></li>
               </ul>,
               document.body
             )}

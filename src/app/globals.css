@@ -6916,8 +6916,10 @@ a, button, select, summary, label, [role="button"] { touch-action: manipulation;
 /* My Vision: everything outside the brackets is bold so the difference is visible (his line 188). */
 .vis-out { font-weight: 800; }
 .vis-in { font-weight: 400; }
-.book-menu { position: fixed; transform: translateX(-50%); list-style: none; margin: 0; padding: 6px; display: flex; flex-direction: column; gap: 6px; background: #111; border: 2px solid var(--yellow); border-radius: 14px; z-index: 1200; min-width: 168px; }
-.book-menu a { display: block; padding: 0.45rem 0.8rem; border-radius: 999px; background: var(--yellow); color: #000; font-weight: 600; font-size: 0.85rem; text-align: center; text-decoration: none; }
+/* 14 Dec: the menu is the pills themselves, no panel behind them and no outline around it
+   (his line on the open Book Now dropdown). */
+.book-menu { position: fixed; transform: translateX(-50%); list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; background: transparent; border: 0; border-radius: 0; z-index: 1200; min-width: 168px; }
+.book-menu a { display: block; padding: 0.5rem 0.9rem; border-radius: 999px; background: var(--yellow); border: 0; outline: 0; color: #000; font-weight: 700; font-size: 0.85rem; text-align: center; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,0.35); }
 .book-menu a:hover { background: var(--yellow-dark); }
 
 /* Phones: the floating pair covered page content (his report, live commit 70b2bbafb).
