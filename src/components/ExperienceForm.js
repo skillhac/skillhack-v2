@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { submitForm, fallbackLinks, WHATSAPP_GROUP, ACCESS_KEYS } from "@/lib/submitForm";
+import {submitForm, fallbackLinks, ACCESS_KEYS} from "@/lib/submitForm";
 import { joinNames } from "@/lib/rowtext";
 
 const LABEL = { scuba: "Scuba diving", paragliding: "Paragliding", skydiving: "Skydiving" };
@@ -75,7 +75,6 @@ export default function ExperienceForm({ experience, chosen = [] }) {
           <span>I understand that this form sends my enquiry and the details I enter to Syam through Web3Forms for delivery to his email. This is an enquiry, not a booking.</span>
         </label>
         <button type="submit" className="btn-fund skydive-submit" disabled={sending || !picked}>{sending ? "Sending..." : "Send enquiry"}</button>
-        <a className="btn-fund skydive-submit" href={WHATSAPP_GROUP} target="_blank" rel="noopener noreferrer" style={{ marginLeft: "0.8rem" }}>Send on WhatsApp</a>
         {!picked && <p className="skydive-sending" role="status">Pick a place in the list above first. The enquiry goes out about that place.</p>}
         {sending && <p className="skydive-sending" role="status">Sending your message. This can take up to a minute, so please do not send it twice.</p>}
         {failed && (
