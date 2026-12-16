@@ -28,7 +28,7 @@ export default function HomeVision() {
             <div className="ladder-detail">
               <p className="ladder-face-cost">{"Planning estimate: about $12,350"}</p>
               <p className="ladder-face-when">{"February and March 2027"}</p>
-              <p>{"In March 2027 the indoor para skydiving world championships come to Munich, and I am aiming to be on that start line. Indoor para skydiving is a new discipline, and I was selected for its 2026 world series. This is the rung that proves the level before the ladder gets taller: judged, timed and scored, with the country's name on my back."}</p>
+              <p>{"In March 2027 the indoor para skydiving world championships come to Munich, and I am working towards being on that start line. I am not entered: provisional registration is listed for 1 January 2027 and final for 7 February 2027, and entry depends on my Aero Club of India membership and my sporting licence. Indoor para skydiving is a new discipline, and I was selected for its 2026 world series. This is the rung that proves the level before the ladder gets taller: judged, timed and scored, with the country's name on my back."}</p>
               <p>{"When and cost: February and March 2027, sixteen days on the ground, ten hours of tunnel in Moscow and nine days in Munich."}</p>
               <button type="button" className="ladder-more" aria-expanded={openCard === 1}
                 onClick={(e) => { e.stopPropagation(); setOpenCard(openCard === 1 ? null : 1); }}>
@@ -37,7 +37,7 @@ export default function HomeVision() {
             </div>
             <div className="ladder-rest">
               <p>{"Russia, ten coached tunnel hours, door to door: about $7,340."}</p>
-              <p>{"Munich championship trip, 12-21 March: about $5,010."}</p>
+              <p>{"Munich trip, 12-21 March, if I am entered: about $5,010."}</p>
               <p>{"Estimated total: about $12,350."}</p>
               <p>{"For a sponsor conversation: the same ten hours in Dubai would cost $4,750 to $6,500 for the air alone, before flights, hotel or food. Moscow is roughly half the cost of this rung."}</p>
             </div>
@@ -101,7 +101,7 @@ export default function HomeVision() {
               <p className="ladder-face-cost">{"Planning estimate: $45,580 to $73,405"}</p>
               <p className="ladder-face-when">{"2027 to 2029"}</p>
               <p>{"With these wings, prove that a body like mine can fly a wingsuit from 43,000 ft. The road there has two heights, and I take them in order."}</p>
-              <p>{"The first is the HALO stage, at 36,000 to 41,000 ft. The same oxygen discipline, the same cold, the same thin air, at a height where every system and my own body can be measured, repeated and read. A recording pulse and blood oxygen meter on my body for the whole flight and an oxygen jumpmaster watching it from the climb to under canopy. This is where preparation becomes evidence."}</p>
+              <p>{"The first is the HALO stage, at 36,000 to 43,000 ft. The same oxygen discipline, the same cold, the same thin air, at a height where every system and my own body can be measured, repeated and read. A recording pulse and blood oxygen meter on my body for the whole flight and an oxygen jumpmaster watching it from the climb to under canopy. This is where preparation becomes evidence."}</p>
               <p>{"The second is the exit at 43,000 ft. Oxygen on the climb, pure oxygen before the door opens, bailout oxygen in freefall, thermal protection against stratospheric cold and validation jumps that go higher one at a time, every test done in public. Documented, measured, undeniable."}</p>
               <p>{"When and cost: 2027 to 2029, two trips of seven days each in the United States, one for the HALO stage and one for the exit."}</p>
               <button type="button" className="ladder-more" aria-expanded={openCard === 4}
@@ -111,7 +111,7 @@ export default function HomeVision() {
             </div>
             <div className="ladder-rest">
               <p>{"Travel, accommodation and food, two trips of seven days: $4,540 to $6,380."}</p>
-              <p>{"Gear and jumps: the HALO stage at 36,000 ft, quoted by the operator and the 43,000 ft exit at the planning estimate, because no operator has quoted that altitude yet: $40,650 to $66,500. At 41,000 ft instead of 36,000 ft, add $5,000."}</p>
+              <p>{"Gear and jumps: the HALO stage at 36,000 ft, quoted by the operator and the 43,000 ft exit at the planning estimate, because no operator has quoted that altitude yet: $40,650 to $66,500. At 43,000 ft instead of 36,000 ft, add $5,000."}</p>
               <p>{"Insurance, visa and fees: the US visa and interview trip and high altitude insurance on both trips: $390 to $525."}</p>
               <p>{"Estimated total: $45,580 to $73,405."}</p>
             </div>

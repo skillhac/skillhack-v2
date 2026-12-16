@@ -20,7 +20,7 @@ export default function WitnessSection() {
           <h3 className="witness-col-title">My Mission</h3>
           <div className="witness-mission-list">
             <div className="witness-mission-item">
-              <span className="witness-mission-highlight">World Championships</span> Munich, March 2027 (aiming to compete)
+              <span className="witness-mission-highlight">World Championships</span> Munich, March 2027 (planned target, not entered)
             </div>
             <div className="witness-mission-item">
               <span className="witness-mission-highlight">FAI Indoor Skydiving</span> World Championship &amp; World Cups

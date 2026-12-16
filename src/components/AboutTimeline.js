@@ -68,7 +68,7 @@ export default function AboutTimeline() {
       title: "The Next Summits",
       text: (
         <>
-          <p>{"First, Munich. In March 2027 I am aiming to compete at the Indoor Para Skydiving World Championships near Munich, with entry through the Aero Club of India, carrying the mission onto the sport's biggest stage."}</p>
+          <p>{"First, Munich. In March 2027 I am aiming to compete at the Indoor Para Skydiving World Championships near Munich, carrying the mission onto the sport's biggest stage. I am not entered: provisional registration is listed for 1 January 2027 and final for 7 February 2027, and entry depends on my Aero Club of India membership and my sporting licence."}</p>
           <p>{"After Munich, the plan is the C license and then the wingsuit. The target is a wingsuit flight from 43,000 ft. The path there is engineering, not willpower: a thermal life support suit, redundant oxygen and validation jumps that go higher one at a time, every test done in public."}</p>
           <p>{"Along the way, a cinematic cliff jump in Norway on the motocross impact leg will put the proof on film: undeniable evidence that a body like mine can go where the sport said no body could. The plan is a docufiction about the mission, built around an action-film-style cliff jump, and the film will carry the mission to the world. I hold a skydiving license, I ride motocross, and once I have the C license and have practised BASE jumps I will be able to perform a sequence like that."}</p>
           <p>{"Every system built for these jumps becomes a blueprint any adaptive athlete can use."}</p>
