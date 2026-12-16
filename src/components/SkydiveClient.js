@@ -54,7 +54,7 @@ export default function SkydiveClient({ initialTab = "skydiving" }) {
                   diving, you can ask me here. I am not an instructor, and I do not
                   teach or certify anyone.
                 </p>
-                <a href="/speaking" className="btn-fund skydive-book-cta">Ask me about diving</a>
+                <a href="/speaking/" className="btn-fund skydive-book-cta">Ask me about diving</a>
               </div>
             </section>
             <DropzoneMap experience="scuba" />
@@ -90,7 +90,7 @@ export default function SkydiveClient({ initialTab = "skydiving" }) {
                   can ask me here. I am not an instructor, and I do not teach or
                   license anyone. Training is done only by qualified instructors.
                 </p>
-                <a href="/speaking" className="btn-fund skydive-book-cta">Ask me about paragliding</a>
+                <a href="/speaking/" className="btn-fund skydive-book-cta">Ask me about paragliding</a>
               </div>
             </section>
             <DropzoneMap experience="paragliding" />
@@ -125,7 +125,7 @@ export default function SkydiveClient({ initialTab = "skydiving" }) {
                   price, place, date or batch. Nothing is a booking until it is
                   confirmed to you in writing. Paragliding is dangerous and can cause
                   serious injury or death. Please read the{" "}
-                  <a href="/skydiving-risk">Risk and Medical Notice</a> and talk to
+                  <a href="/skydiving-risk/">Risk and Medical Notice</a> and talk to
                   your own doctor before you decide.
                 </p>
               </div>
