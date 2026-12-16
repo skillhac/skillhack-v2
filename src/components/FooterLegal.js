@@ -4,10 +4,10 @@ import { TermsBody, PrivacyBody, RiskBody, RefundBody } from "@/components/Legal
 
 const ITEMS = [
   { key: "copy", label: "\u00A9 2026 Syam Kumar S S. All rights reserved.", href: null },
-  { key: "terms", label: "Terms and Conditions", href: "/terms", Body: TermsBody },
-  { key: "privacy", label: "Privacy Policy", href: "/privacy", Body: PrivacyBody },
-  { key: "risk", label: "Risk and Medical Notice", href: "/skydiving-risk", Body: RiskBody },
-  { key: "refund", label: "Refund and Return Policy", href: "/refund-and-return", Body: RefundBody },
+  { key: "terms", label: "Terms and Conditions", href: "/terms/", Body: TermsBody },
+  { key: "privacy", label: "Privacy Policy", href: "/privacy/", Body: PrivacyBody },
+  { key: "risk", label: "Risk and Medical Notice", href: "/skydiving-risk/", Body: RiskBody },
+  { key: "refund", label: "Refund and Return Policy", href: "/refund-and-return/", Body: RefundBody },
 ];
 
 export default function FooterLegal() {
