@@ -27,7 +27,7 @@ const coveredByYourGrace = Covered_By_Your_Grace({
 export const metadata = {
   title: "Syam Kumar S S | Para Skydiver from India",
   description:
-    "Syam Kumar S S is a para skydiver from India, an International Book of Records entry holder and TEDx speaker. Born with spina bifida, he survived 16 surgeries and a kidney transplant. Now he is preparing to fly a wingsuit from 43,000 ft on a prosthetic leg.",
+    "Syam Kumar S S is a para skydiver from India. Born with spina bifida, he skydives on a prosthetic leg and is preparing a wingsuit flight from 43,000 ft.",
   metadataBase: new URL("https://skillhac.com"),
   alternates: { canonical: "https://skillhac.com/" },
   openGraph: {
