@@ -75,7 +75,7 @@ const personJsonLd = {
   name: "Syam Kumar S S",
   alternateName: "Syam Kumar",
   description:
-    "Indian para skydiver, International Book of Records entry holder and TEDx speaker. Born with spina bifida, survived 16 surgeries and a kidney transplant, and now preparing to fly a wingsuit from 43,000 ft on a prosthetic leg.",
+    "Skydiver and paraglider who flies without a prosthetic limb. Building a leg for a wingsuit flight toward the edge of space.",
   url: "https://skillhac.com",
   image: "https://skillhac.com/images/highlight-image.png",
   jobTitle: "Para Skydiver",
