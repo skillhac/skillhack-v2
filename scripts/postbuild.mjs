@@ -29,7 +29,7 @@ function walk(dir, rel = "") {
 }
 walk(out);
 // /skydive/czechia/ is a redirect stub, not a page to be indexed
-const EXCLUDE = ["https://skillhac.com/skydive/czechia/"];
+const EXCLUDE = ["https://skillhac.com/skydive/czechia/", "https://skillhac.com/skydive/uae/"];
 for (const u of EXCLUDE) {
   const i = urls.indexOf(u);
   if (i >= 0) urls.splice(i, 1);
