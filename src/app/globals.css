@@ -5863,6 +5863,21 @@ body {
   font-size: 1.05rem;
   margin-bottom: 1.2rem;
 }
+/* 30 Dec: the India requirements block is a list of conditions, so it gets markers and reads
+   left-aligned. Scoped to that block only; the site-wide list reset is untouched. */
+#india-requirements .india-req-list {
+  list-style: disc outside;
+  padding-left: 1.6rem;
+  margin: 0 auto 1.4rem;
+  max-width: 44rem;
+  text-align: left;
+}
+#india-requirements .india-req-list li {
+  margin: 0 0 0.6rem;
+  padding-left: 0.35rem;
+}
+#india-requirements .india-req-list li::marker { color: #000; }
+
 .skydive-list {
   list-style: none;
   padding: 0;
