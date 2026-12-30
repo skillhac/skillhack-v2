@@ -285,6 +285,20 @@ export default function DropzoneMap({ experience = "skydiving" }) {
             </div>
         )}
         {other && chosen.length > 0 && <ExperienceForm experience={experience} chosen={chosen} />}
+        {!other && (
+          <section className="skydive-section" id="india-requirements">
+            <div className="container skydive-narrow">
+              <h2 className="skydive-heading">Requirements in India</h2>
+              <p className="skydive-text">Skydiving and other air sports in India fall under the National Air Sports Guidelines issued by the Ministry of Civil Aviation. Before you jump in India:</p>
+              <ul className="skydive-text">
+                <li>Register as required under the National Air Sports Guidelines.</li>
+                <li>Hold a valid Aero Club of India (ACI) membership. ACI is India&apos;s National Airsport Control.</li>
+                <li>Hold the right licence for what you are doing. ACI issues FAI Sporting Licences, FAI IPC licences and national skydiving licences through its online system: <a href="https://aeroclubofindia.com/airsports/skydiving-parachuting?tab=licence" target="_blank" rel="noopener noreferrer">Aero Club of India: licensing</a></li>
+              </ul>
+              <p className="skydive-text">Information for general guidance, sourced from the Aero Club of India. ACI has not reviewed, endorsed or approved this page, and there is no affiliation, collaboration or partnership between ACI and For Your Fear.</p>
+            </div>
+          </section>
+        )}
         {!other && <EnquiryForm mode={mode} country={pickCountry} setCountry={setPickCountry} cards={cards} where={where} me={me} selected={selected} setSelected={setSelected} vplace={vplace} />}
         {!other && (<>
         <p className="fmap-note">
@@ -310,4 +324,4 @@ export default function DropzoneMap({ experience = "skydiving" }) {
       </div>
     </section>
   );
-}
+              }
