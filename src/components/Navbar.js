@@ -116,9 +116,10 @@ export default function Navbar() {
       const y = window.scrollY;
       const scrolled = y > 60;
       nb.classList.toggle("scrolled", scrolled);
+      // scrolling up hides the bar, scrolling down brings it back
       if (y > 140 && y < lastY - 6) {
         nb.style.top = "-180px";
-      } else if (y < lastY + 6) {
+      } else if (y > lastY + 6 || y <= 140) {
         nb.style.top = scrolled ? "6px" : "16px";
       }
       lastY = y;
