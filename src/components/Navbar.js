@@ -107,15 +107,32 @@ export default function Navbar() {
   const router = useRouter();
 
   useEffect(() => {
+    // He asked for the bar to go away while scrolling up and come back when scrolling
+    // down or when the cursor moves near the top of the window.
+    let lastY = window.scrollY;
     const handleScroll = () => {
-      if (navbarRef.current) {
-        const scrolled = window.scrollY > 60;
-        navbarRef.current.style.top = scrolled ? "6px" : "16px";
-        navbarRef.current.classList.toggle("scrolled", scrolled);
+      const nb = navbarRef.current;
+      if (!nb) return;
+      const y = window.scrollY;
+      const scrolled = y > 60;
+      nb.classList.toggle("scrolled", scrolled);
+      if (y > 140 && y < lastY - 6) {
+        nb.style.top = "-180px";
+      } else if (y < lastY + 6) {
+        nb.style.top = scrolled ? "6px" : "16px";
       }
+      lastY = y;
+    };
+    const handleMove = (e) => {
+      const nb = navbarRef.current;
+      if (nb && e.clientY < 90) nb.style.top = window.scrollY > 60 ? "6px" : "16px";
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("mousemove", handleMove, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("mousemove", handleMove);
+    };
   }, []);
 
   // Line the three action pills up with the links bar below:

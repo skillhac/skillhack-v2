@@ -4867,9 +4867,12 @@ body {
   transition: max-height 0.45s ease, opacity 0.35s ease;
 }
 .ladder-card.open .ladder-rest { max-height: 3000px; opacity: 1; }
-/* no pointer, no hover: the summary and View more are simply there */
+/* no pointer, no hover: keep the card collapsed and let a tap open it,
+   which is what he asked for: the rest appears only when View more is pressed */
 @media (hover: none) {
-  .ladder-detail { max-height: 3000px; opacity: 1; margin-top: 0.8rem; }
+  .ladder-detail { max-height: 0; opacity: 0; margin-top: 0; }
+  .ladder-card.open .ladder-detail { max-height: 3000px; opacity: 1; margin-top: 0.8rem; }
+  .ladder-more { opacity: 1; }
 }
 .ladder-detail p {
   font-size: 0.98rem;
