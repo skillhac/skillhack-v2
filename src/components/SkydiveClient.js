@@ -148,7 +148,7 @@ export default function SkydiveClient({ initialTab = "skydiving" }) {
               <span className="skydive-h1-sub">Skydiving enquiries</span>
             </h1>
             <p className="skydive-hero-intro">
-              I am Syam Kumar S S, a para skydiver from India. Doctors told my
+              I am Syam Kumar S S, a skydiver without a limb from India. Doctors told my
               mother I would not live past sixteen. Skydiving is where I learned to
               face instinctive fear instead of running from it, and it changed what
               I believed my body could do. If you want to try it, or to become a

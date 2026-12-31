@@ -28,7 +28,7 @@ export default function HomeVision() {
             <div className="ladder-detail">
               <p className="ladder-face-cost">{"Planning estimate: about $12,350"}</p>
               <p className="ladder-face-when">{"February and March 2027"}</p>
-              <p>{"In March 2027 the indoor para skydiving world championships come to Munich, and I am working towards being on that start line. I am not entered: provisional registration is listed for 1 January 2027 and final for 7 February 2027, and entry depends on my Aero Club of India membership and my sporting licence. Indoor para skydiving is a new discipline, and I was selected for its 2026 world series. This is the rung that proves the level before the ladder gets taller: judged, timed and scored, with the country's name on my back."}</p>
+              <p>{"In March 2027 the FAI World Indoor Skydiving Championships come to Munich, and I am working towards being on that start line. I am not entered: provisional registration is listed for 1 January 2027 and final for 7 February 2027, and entry depends on my Aero Club of India membership and my sporting licence. Indoor skydiving is a new discipline, and I was selected for its 2026 world series. This is the rung that proves the level before the ladder gets taller: judged, timed and scored, with the country's name on my back."}</p>
               <p>{"When and cost: February and March 2027, sixteen days on the ground, ten hours of tunnel in Moscow and nine days in Munich."}</p>
               <button type="button" className="ladder-more" aria-expanded={openCard === 1}
                 onClick={(e) => { e.stopPropagation(); setOpenCard(openCard === 1 ? null : 1); }}>

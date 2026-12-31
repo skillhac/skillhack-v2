@@ -52,7 +52,7 @@ export default function SpeakingClient() {
               <span className="skydive-h1-sub">Bring my story to your stage</span>
             </h1>
             <p className="skydive-hero-intro">
-              I am Syam Kumar S S, a para skydiver from India. I speak about fear,
+              I am Syam Kumar S S, a skydiver without a limb from India. I speak about fear,
               and about what a person can still do when the body they were born with
               does not get the final word. I was born with spina bifida and told I
               would not live past sixteen. I have had sixteen major surgeries, I lost

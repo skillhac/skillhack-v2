@@ -44,7 +44,7 @@ export default function WitnessSection() {
             <img
               className="kerala-map-img"
               src="/images/vector.png"
-              alt="Kerala state outline map"
+              alt="Keralam state outline map"
             />
           </div>
           <div className="witness-photo-container">
@@ -79,7 +79,7 @@ export default function WitnessSection() {
               <span className="witness-mission-highlight">1,000 km</span> Cycling in 6 days
             </div>
             <div className="witness-mission-item">
-              <span className="witness-mission-highlight">Indoor Para Skydiving</span> World Series 2026, France
+              <span className="witness-mission-highlight">Indoor Skydiving</span> World Series 2026, France
             </div>
           </div>
         </div>

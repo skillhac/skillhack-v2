@@ -25,13 +25,13 @@ const coveredByYourGrace = Covered_By_Your_Grace({
 });
 
 export const metadata = {
-  title: "Syam Kumar S S | Para Skydiver from India",
+  title: "Syam Kumar S S | Skydiver without a limb",
   description:
     "Skydiver and paraglider who flies without a prosthetic limb. Building a leg for a wingsuit flight toward the edge of space.",
   metadataBase: new URL("https://skillhac.com"),
   alternates: { canonical: "https://skillhac.com/" },
   openGraph: {
-    title: "Syam Kumar S S | Para Skydiver from India",
+    title: "Syam Kumar S S | Skydiver without a limb",
     description:
       "Skydiver and paraglider who flies without a prosthetic limb. Building a leg for a wingsuit flight toward the edge of space.",
     url: "https://skillhac.com",
@@ -42,13 +42,13 @@ export const metadata = {
         url: "/images/highlight-image.png",
         width: 713,
         height: 889,
-        alt: "Syam Kumar S S, a para skydiver from India",
+        alt: "Syam Kumar S S, a skydiver without a limb from India",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Syam Kumar S S | Para Skydiver from India",
+    title: "Syam Kumar S S | Skydiver without a limb",
     description:
       "Skydiver and paraglider who flies without a prosthetic limb. Building a leg for a wingsuit flight toward the edge of space.",
     images: ["/images/highlight-image.png"],
@@ -78,7 +78,7 @@ const personJsonLd = {
     "Skydiver and paraglider who flies without a prosthetic limb. Building a leg for a wingsuit flight toward the edge of space.",
   url: "https://skillhac.com",
   image: "https://skillhac.com/images/highlight-image.png",
-  jobTitle: "Para Skydiver",
+  jobTitle: "Skydiver without a limb",
   nationality: "Indian",
   sameAs: [
     "https://www.youtube.com/@skillhac",

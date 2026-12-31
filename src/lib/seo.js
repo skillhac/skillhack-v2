@@ -3,7 +3,7 @@ const IMG = {
   url: "/images/highlight-image.png",
   width: 713,
   height: 889,
-  alt: "Syam Kumar S S, a para skydiver from India",
+  alt: "Syam Kumar S S, a skydiver without a limb from India",
 };
 
 export function seo({ title, description, path }) {
