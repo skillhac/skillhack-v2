@@ -52,6 +52,19 @@ function topTier() {
   return small ? "720" : "1080";
 }
 
+// What the current video actually achieved, from the browser's own resource timing. More honest
+// than navigator.connection, which under-reports on many phones and makes the ladder climb every rung.
+function measuredMbps(video) {
+  try {
+    const src = video.currentSrc || video.src;
+    if (!src) return null;
+    const e = performance.getEntriesByName(src).find((x) => x.transferSize > 0 && x.duration > 0);
+    if (!e) return null;
+    const mbps = (e.transferSize * 8) / (e.duration / 1000) / 1e6;
+    return Number.isFinite(mbps) && mbps > 0 ? mbps : null;
+  } catch { return null; }
+}
+
 // Quiet background upgrade: once the page is loaded and the video plays, fetch the next better encode in a
 // hidden element. When it is fully buffered, swap it in at the same position (same paused state).
 function upgrader(video, base, getTier, setTier) {
@@ -63,7 +76,11 @@ function upgrader(video, base, getTier, setTier) {
     const cur = TIERS.indexOf(getTier());
     const top = TIERS.indexOf(topTier());
     if (cur <= top || cur < 0 || TIERS[cur] === "none") return stop();
-    const target = TIERS[cur - 1];
+    // 31 Dec: jump straight to the best encode this screen is allowed when the link can carry it,
+    // instead of downloading every rung on the way up. A slow link keeps stepping one rung at a time.
+    const NEED = { "1080": 18, "720": 4.2, "480": 1.8, "240": 0.35 };
+    const speed = measuredMbps(video) ?? estimateMbps();
+    const target = (speed !== null && speed >= (NEED[TIERS[top]] || 0)) ? TIERS[top] : TIERS[cur - 1];
     if (document.hidden || video.readyState < 3) { timer = setTimeout(next, 4000); return; }
     const ctl = new AbortController();
     probe = { removeAttribute() { ctl.abort(); }, load() {} };
