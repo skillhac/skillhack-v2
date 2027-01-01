@@ -7349,8 +7349,8 @@ picture { display: contents; }
   transition: transform 0.28s ease, box-shadow 0.28s ease;
   will-change: transform;
 }
-#navbar.scrolled .nav-act {
-  transform: translateY(2px) scale(1.07);
+#navbar.scrolled .nav-links .nav-pill-item .nav-act {
+  transform: translateY(2px) scale(1.07) !important;
   box-shadow: 0 8px 22px rgba(255, 211, 19, 0.45);
 }
 #navbar.scrolled .nav-pill-item { margin: 0 2px; }
