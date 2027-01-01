@@ -7393,3 +7393,55 @@ picture { display: contents; }
 }
 @keyframes sk-ring { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .social-strip-toggle::before { animation: none; } }
+
+
+/* 129-135 and 140: one content width everywhere, 1224px, 24px minimum side padding on a phone */
+:root { --content-w: 1224px; }
+@media (min-width: 1500px) { :root { --content-w: 1224px; } }
+@media (min-width: 1900px) { :root { --content-w: 1224px; } }
+.container,
+.about-syam-section,
+.supporters-section,
+.news-year-group,
+.roadmap-section,
+.about-timeline-container {
+  width: min(1224px, calc(100% - 48px)) !important;
+  max-width: 1224px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box;
+}
+@media (max-width: 640px) {
+  .container,
+  .about-syam-section,
+  .supporters-section,
+  .news-year-group,
+  .roadmap-section,
+  .about-timeline-container {
+    width: calc(100% - 48px) !important;
+    max-width: none !important;
+  }
+}
+
+/* 109: less scrolling in the gallery, every tile 4:3 and the wide ones 16:9 */
+.gallery-row {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.gallery-row picture { display: block; width: 100%; }
+.gallery-row img,
+.gallery-item {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 3 !important;
+  object-fit: cover;
+  border-radius: 18px;
+}
+.gallery-wide { aspect-ratio: 16 / 9; height: auto !important; }
+.gallery-main { aspect-ratio: 16 / 9; }
+@media (max-width: 640px) {
+  .gallery-row { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); }
+}
