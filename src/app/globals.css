@@ -6253,7 +6253,7 @@ body {
   .social-strip-icons { min-width: 176px; }
 }
 
-.social-strip-icons { left: auto; right: 0; transform-origin: bottom right; }
+.social-strip-icons { left: auto; right: calc(100% + 12px); top: 50%; transform-origin: right center; }
 .social-strip.align-left .social-strip-icons { left: 0; right: auto; }
 
 /* Social panel: count on the left, icon on the right, no visible labels */
