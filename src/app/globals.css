@@ -1297,8 +1297,7 @@ img {
    VIDEO SECTION
 ==================================================== */
 .video-section {
-  background: rgba(255, 211, 19, 0.1);
-  /* #FFD3131A */
+  background: #ffffff;
   padding: 110px 5vw;
   min-height: 483px;
   text-align: center;
