@@ -7323,10 +7323,10 @@ picture { display: contents; }
   position: absolute;
   left: 10%;
   right: 10%;
-  top: 4%;
-  height: 68%;
+  top: 2%;
+  height: 92%;
   background: url("/images/vector.png") center / contain no-repeat;
-  opacity: 0.18;
+  opacity: 0.3;
   filter: sepia(1) saturate(5) hue-rotate(2deg) brightness(1.02);
   pointer-events: none;
   z-index: 0;
@@ -7336,7 +7336,7 @@ picture { display: contents; }
   z-index: 1;
   padding: 22px;
   border-radius: 26px;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.58);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
 }
 @media (max-width: 640px) {
