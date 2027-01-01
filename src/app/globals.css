@@ -7314,3 +7314,32 @@ picture { display: contents; }
   transform: translateX(-50%) translateY(0);
 }
 @media (max-width: 900px) { .fuel-hover { display: none; } }
+
+
+/* Testimonials: the yellow Keralam map behind the cards, and the cards in a box (item 150) */
+.video-section-content { position: relative; }
+.video-section-content::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 4%;
+  height: 68%;
+  background: url("/images/vector.png") center / contain no-repeat;
+  opacity: 0.18;
+  filter: sepia(1) saturate(5) hue-rotate(2deg) brightness(1.02);
+  pointer-events: none;
+  z-index: 0;
+}
+.video-grid {
+  position: relative;
+  z-index: 1;
+  padding: 22px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+}
+@media (max-width: 640px) {
+  .video-section-content::before { left: 2%; right: 2%; opacity: 0.14; }
+  .video-grid { padding: 14px; border-radius: 20px; }
+}
