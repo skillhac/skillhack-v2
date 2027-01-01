@@ -7457,3 +7457,30 @@ picture { display: contents; }
 }
 #navbar.scrolled .nav-lang-item .lang-label { width: 30px !important; height: 30px !important; }
 #navbar.scrolled .nav-lang-item .lang-globe { width: 16px !important; height: 16px !important; }
+
+
+/* 113: the cost breakdown for Moscow and Munich, every line labelled an estimate */
+.ladder-cost-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  margin: 0.4rem 0 0.6rem;
+}
+.ladder-cost-table caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  opacity: 0.75;
+  padding-bottom: 6px;
+}
+.ladder-cost-table th,
+.ladder-cost-table td {
+  text-align: left;
+  padding: 5px 6px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  vertical-align: top;
+}
+.ladder-cost-table th { font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.ladder-cost-table td:last-child { white-space: nowrap; text-align: right; }
+.ladder-cost-table .ladder-cost-total td { font-weight: 800; border-bottom: 0; }

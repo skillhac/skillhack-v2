@@ -36,9 +36,18 @@ export default function HomeVision() {
               </button>
             </div>
             <div className="ladder-rest">
-              <p>{"Russia, ten coached tunnel hours, door to door: about $7,340."}</p>
-              <p>{"Munich trip, 12-21 March, if I am entered: about $5,010."}</p>
-              <p>{"Estimated total: about $12,350."}</p>
+              <table className="ladder-cost-table">
+                <caption>Cost breakdown, Moscow and Munich. Every figure is my own estimate from research in November 2026, not a quote.</caption>
+                <thead>
+                  <tr><th scope="col">Line</th><th scope="col">Estimate</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Russia block, ten coached tunnel hours, door to door</td><td>about $7,340</td></tr>
+                  <tr><td>Munich trip, 12 to 21 March, if I am entered</td><td>about $5,010</td></tr>
+                  <tr><td>Competition entry and licence</td><td>not yet quoted</td></tr>
+                  <tr className="ladder-cost-total"><td>Total</td><td>about $12,350</td></tr>
+                </tbody>
+              </table>
               <p>{"For a sponsor conversation: the same ten hours in Dubai would cost $4,750 to $6,500 for the air alone, before flights, hotel or food. Moscow is roughly half the cost of this rung."}</p>
             </div>
           </div>
