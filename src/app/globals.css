@@ -2804,13 +2804,16 @@ img {
 
 .footer-huge-text {
   font-family: var(--font-head);
-  font-size: clamp(40px, 15vw, 240px);
+  font-size: clamp(30px, 10.5vw, 168px);
   font-weight: 800;
-  line-height: 0.8;
-  letter-spacing: -0.04em;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
   color: var(--black);
   text-align: center;
   width: 100%;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
   margin-top: auto;
   padding-bottom: 0;
   position: relative;
@@ -4948,28 +4951,25 @@ body {
 .social-strip-toggle:hover { transform: scale(1.15); }
 .social-strip-icons {
   position: absolute;
-  top: calc(100% + 10px);
-  left: 0;
+  top: 50%;
+  right: calc(100% + 12px);
+  left: auto;
+  bottom: auto;
   display: flex;
   flex-direction: column;
   gap: 10px;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-6px) scale(0.9);
-  transform-origin: top center;
+  transform: translateY(-50%) translateX(6px) scale(0.96);
+  transform-origin: right center;
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
-}
-.social-strip.drop-up .social-strip-icons {
-  top: auto;
-  bottom: calc(100% + 10px);
-  transform-origin: bottom center;
 }
 .social-strip:hover .social-strip-icons,
 .social-strip.open .social-strip-icons {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0) scale(1);
+  transform: translateY(-50%) translateX(0) scale(1);
   pointer-events: auto;
 }
 .social-strip a {
