@@ -7445,3 +7445,15 @@ picture { display: contents; }
 @media (max-width: 640px) {
   .gallery-row { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); }
 }
+
+
+/* 47: on scroll the language globe drops below Fuel my dream, into the second row */
+#navbar.scrolled .nav-lang-item {
+  position: absolute;
+  right: 14px;
+  top: 54px;
+  margin: 0;
+  z-index: 6;
+}
+#navbar.scrolled .nav-lang-item .lang-label { width: 30px !important; height: 30px !important; }
+#navbar.scrolled .nav-lang-item .lang-globe { width: 16px !important; height: 16px !important; }
