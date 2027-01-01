@@ -7342,3 +7342,18 @@ picture { display: contents; }
   .video-section-content::before { left: 2%; right: 2%; opacity: 0.14; }
   .video-grid { padding: 14px; border-radius: 20px; }
 }
+
+
+/* Action pills pop and grow once the page is scrolled (item 40) */
+#navbar .nav-act {
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  will-change: transform;
+}
+#navbar.scrolled .nav-act {
+  transform: translateY(2px) scale(1.07);
+  box-shadow: 0 8px 22px rgba(255, 211, 19, 0.45);
+}
+#navbar.scrolled .nav-pill-item { margin: 0 2px; }
+@media (prefers-reduced-motion: reduce) {
+  #navbar .nav-act { transition: none; }
+}
