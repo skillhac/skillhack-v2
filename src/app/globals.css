@@ -7357,3 +7357,39 @@ picture { display: contents; }
 @media (prefers-reduced-motion: reduce) {
   #navbar .nav-act { transition: none; }
 }
+
+
+/* ---- Approved set, 1 Jan ---- */
+/* 41: nav words bigger, 16px to 18px */
+.nav-links a:not(.btn-fund) { font-size: 18px; }
+
+/* 90: the two action pills bigger, with a soft glow */
+#navbar .nav-links .nav-pill-item a.nav-act,
+#navbar .nav-links .nav-pill-item button.nav-act {
+  width: 140px; min-width: 140px; height: 36px; font-size: 0.88rem;
+}
+#navbar .nav-links .nav-pill-item .nav-act { box-shadow: 0 6px 18px rgba(255, 211, 19, 0.35); }
+
+/* 137: an iPhone-style glass top bar */
+#navbar .nav-inner,
+#navbar.scrolled .nav-inner {
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(16px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+/* 138: a yellow-black-yellow ring turning around the SK button, once every 3 seconds */
+.social-strip-toggle { position: relative; }
+.social-strip-toggle::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #ffd313 0deg, #000 120deg, #ffd313 240deg, #ffd313 360deg);
+  animation: sk-ring 3s linear infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+@keyframes sk-ring { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .social-strip-toggle::before { animation: none; } }
