@@ -261,7 +261,7 @@ export default function Navbar() {
               document.body
             )}
           </li>
-          <li className="nav-pill-item"><a href="https://buymeacoffee.com/skillhace" target="_blank" rel="noopener noreferrer" className="btn-fund nav-act">Fuel my dream</a></li>
+          <li className="nav-pill-item fuel-wrap"><a href="https://buymeacoffee.com/skillhace" target="_blank" rel="noopener noreferrer" className="btn-fund nav-act">Fuel my dream<span className="fuel-hover" aria-hidden="true"><strong>I want to inspire the whole world</strong><em>This is the purpose of my life: for a child born tomorrow with these conditions, I become a hope.</em></span></a></li>
 
           <li className="nav-pill-item nav-lang-item"><LangPicker /></li>
         </ul>
